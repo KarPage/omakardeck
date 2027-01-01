@@ -1,0 +1,10 @@
+{
+  "name": "oma-kar-deck",
+  "version": "0.7.35",
+  "private": true,
+  "description": "OmaKarDeck: a bespoke, local-first home dashboard. Vanilla JS, no dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "start": "node dev-server.mjs", "vercel-headers": "node tools/gen-vercel.mjs" },
+  "engines": { "node": ">=18" }
+}

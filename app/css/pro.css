@@ -1,0 +1,1152 @@
+/* OmaKarDeck 0.5.0 · PRO board. Full-screen 16:10 landscape: one strict grid, no dead panels, desk-distance type.
+   Active on html[data-pro="1"][data-layout=standard] (standard landscape, >= 1200 CSS px wide); ?classic keeps the 0.4 layout. Loaded last; additive only. */
+html[data-pro="1"][data-layout=standard]{--lab:max(12.5px,.8rem);--lab2:max(13px,.86rem);--val:max(15px,1rem)}
+html[data-pro="1"][data-layout=standard] .grid{gap:.8rem;grid-auto-flow:row;
+  grid-template-columns:repeat(9,minmax(0,1fr)) minmax(26rem,27%)!important;
+  grid-template-rows:repeat(12,minmax(0,1fr))!important;
+  grid-template-areas:
+    "clk clk clk clk wld wld wld wld wld xh"
+    "clk clk clk clk wld wld wld wld wld xh"
+    "clk clk clk clk wld wld wld wld wld xh"
+    "clk clk clk clk wld wld wld wld wld xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "mus mus mus mus oy  oy  mkt mkt mkt xh"
+    "mus mus mus mus oy  oy  mkt mkt mkt xh"
+    "mus mus mus mus oy  oy  mkt mkt mkt xh"!important}/* ?xwin=1 (launcher): the real X Home window is tiled to the right of the deck by Hyprland, so the deck drops its X column */
+
+html[data-pro="1"][data-layout=standard][data-xwin="1"] .grid{grid-template-columns:repeat(9,minmax(0,1fr)) 0!important;column-gap:.8rem}
+html[data-pro="1"][data-layout=standard][data-xwin="1"] .grid>.p.w-x{display:none!important}
+html[data-pro="1"][data-layout=standard] .grid>.p.w-clock{grid-area:clk!important}
+html[data-pro="1"][data-layout=standard] .grid>.p.w-world{grid-area:wld!important}
+html[data-pro="1"][data-layout=standard] .grid>.p.w-chart{grid-area:cht!important}
+html[data-pro="1"][data-layout=standard] .grid>.p.w-markets{grid-area:mkt!important}
+
+html[data-pro="1"][data-layout=standard] .grid>.p.w-todo{grid-area:oy!important}
+html[data-pro="1"][data-layout=standard] .grid>.p.w-x{grid-area:xh!important}
+html[data-pro="1"][data-layout=standard] .grid>.p.w-frame,html[data-pro="1"][data-layout=standard] .grid>.p.w-ctl{display:none!important}/* Kar Page = header launcher (K); controls live in the header */   
+html[data-pro="1"][data-layout=standard] .hbtn.pro-only{display:flex}
+.hbtn.pro-only{display:none}/* desk-distance type: every micro label >= 12.5 px, values bigger */
+
+html[data-pro="1"][data-layout=standard] .ph{height:2.5rem;font-size:var(--lab2)!important}
+html[data-pro="1"][data-layout=standard] .p>.ph .ttl{color:var(--ink);letter-spacing:.16em}
+html[data-pro="1"][data-layout=standard] .whint,html[data-pro="1"][data-layout=standard] .yhint,html[data-pro="1"][data-layout=standard] .tile[aria-pressed=true]::after,html[data-pro="1"][data-layout=standard] .wtile[aria-pressed=true]::after{display:none}
+html[data-pro="1"][data-layout=standard] .hd .sub{display:none}/* 01 hero clock */
+
+html[data-pro="1"][data-layout=standard] .w-clock .digits{font-size:9.4rem}
+html[data-pro="1"][data-layout=standard] .w-clock .secs{font-size:3.6rem}
+html[data-pro="1"][data-layout=standard] .dow,html[data-pro="1"][data-layout=standard] .dm{font-size:2.3rem}
+html[data-pro="1"][data-layout=standard] .ci b{font-size:var(--val)}
+html[data-pro="1"][data-layout=standard] .w-clock .sess{display:none}/* 02 world clocks: one readable band, 3 x 2 cards */
+
+html[data-pro="1"][data-layout=standard] .w-world .body{--cols:3!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:minmax(0,1fr)!important;overflow:hidden!important;gap:.6rem;padding:.6rem}
+html[data-pro="1"][data-layout=standard] .city{font-size:1.25rem}
+html[data-pro="1"][data-layout=standard] .wtime{font-size:3.1rem}/* 03 chart: big; stats row readable */
+
+html[data-pro="1"][data-layout=standard] .stat b{font-size:1.15rem}/* 04 markets: a clean table, one row per symbol */
+
+html[data-pro="1"][data-layout=standard] .grid .w-markets .body{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:minmax(0,1fr);gap:.35rem;padding:.5rem}
+html[data-pro="1"][data-layout=standard] .grid .w-markets .body .tile:not(.addtile):not(.x){display:grid!important;grid-template-columns:minmax(5.6rem,auto) minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;grid-template-rows:auto auto;column-gap:.9rem;align-items:center;padding:.35rem .8rem;min-height:0}
+html[data-pro="1"][data-layout=standard] .w-markets .tile .t-top{grid-column:1;grid-row:1;display:flex;align-items:center;gap:.4rem}
+html[data-pro="1"][data-layout=standard] .w-markets .tile .tname{grid-column:1;grid-row:2;margin:0}
+html[data-pro="1"][data-layout=standard] .w-markets .tile .spark{grid-column:2;grid-row:1 / span 2;width:100%;height:2.2rem;position:static!important}
+html[data-pro="1"][data-layout=standard] .w-markets .tile .price{grid-column:3;grid-row:1;justify-self:end;font-size:1.7rem;margin:0}
+html[data-pro="1"][data-layout=standard] .w-markets .tile .chg{grid-column:3;grid-row:2;justify-self:end;margin:0;font-size:var(--lab2)}
+html[data-pro="1"][data-layout=standard] .w-markets .tile .tidx{display:none}
+html[data-pro="1"][data-layout=standard] .w-markets .sym{font-size:1.25rem}
+html[data-pro="1"][data-layout=standard] .w-markets .tile>:not(.t-top,.tname,.spark,.price,.chg){display:none}
+html[data-pro="1"][data-layout=standard] .w-markets .addtile{display:none}/* 06 music: compact transport + now playing (video pops out with P) */
+
+/* 09 Oma Year: a small status tile */
+
+html[data-pro="1"][data-layout=standard] .chk-t{font-size:var(--val)}/* 07 X Home slot (placeholder until the docked X window covers it) */
+
+.xslot{flex:1;display:flex;flex-direction:column;gap:1rem;justify-content:center;padding:1.6rem;position:relative;
+  background:repeating-linear-gradient(0deg,transparent 0 3.2rem,color-mix(in srgb,var(--acc) 6%,transparent) 3.2rem calc(3.2rem + 1px))}
+.xslot .xs-k{font-family:BSS,var(--sans);font-weight:700;font-size:3rem;letter-spacing:.1em;color:var(--acc)}
+.xslot .xs-t{font-family:var(--mono);font-size:var(--lab2,.86rem);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);line-height:1.7}
+.xslot .xs-f{font-family:var(--mono);font-size:var(--lab,.8rem);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.xslot ol{margin:0;padding-left:1.4rem;font-family:var(--mono);font-size:var(--lab,.8rem);letter-spacing:.08em;color:var(--mut);line-height:1.9;text-transform:uppercase}/* fixes after first render */
+
+html[data-pro="1"][data-layout=standard] .grid>.p.w-todo{display:flex!important}
+
+html[data-pro="1"][data-layout=standard] .w-chart .bx *{font-size:var(--lab)!important;letter-spacing:.06em}
+html[data-pro="1"][data-layout=standard] .w-chart .bx b{font-size:var(--val)!important}
+html[data-pro="1"][data-layout=standard] .w-world .body{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html[data-pro="1"][data-layout=standard] .w-world .body>.wtile{grid-column:span 2}
+html[data-pro="1"][data-layout=standard] .w-world .body>.wtile:nth-child(4):nth-last-child(2),html[data-pro="1"][data-layout=standard] .w-world .body>.wtile:nth-child(5):nth-last-child(1){grid-column:span 3}
+html[data-pro="1"][data-layout=standard] .w-todo .chk-s{display:none}
+html[data-pro="1"][data-layout=standard] .w-todo .chk-t{white-space:normal;overflow:visible;line-height:1.2}
+html[data-pro="1"][data-layout=standard] .w-todo .ph .ser{display:none}/* 0.5.0 fixes: no clipped timezone label beside the clock (docked view); chart stats on 2 rows so labels are never cut */
+
+html[data-pro="1"][data-layout=standard] .w-clock .tzlab{display:none}
+html[data-pro="1"][data-layout=standard] .w-chart .bx{grid-template-columns:repeat(5,minmax(0,1fr))}
+html[data-pro="1"][data-layout=standard] .w-chart .bx-c label{letter-spacing:.04em}
+html[data-pro="1"][data-layout=standard] .w-chart .bx-c small{letter-spacing:.02em}/* 0.5.1 header menu: square MENU button + sharp jade dropdown (PRO board only) */
+
+.menu-btn{display:flex;align-items:center;gap:.45rem;height:2.1rem;padding:0 .7rem;border:1px solid var(--acc-d);background:#050c0a;color:var(--ink);cursor:pointer;border-radius:0}
+.menu-btn .menu-ic{font-size:1.15rem;line-height:1;color:var(--acc)}
+.menu-btn:hover,.menu-btn[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
+.menu-btn:focus-visible,.hd-menu .hbtn:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
+.hd-menu{position:absolute;right:1.1rem;top:calc(100% + .35rem);z-index:80;display:flex;flex-direction:column;gap:.3rem;min-width:15rem;padding:.4rem;border:1px solid var(--acc);background:#04100c;box-shadow:0 0 0 1px #000,0 .6rem 1.4rem rgba(0,0,0,.6);border-radius:0}
+.hd-menu[hidden]{display:none}
+.hd-menu .hbtn{display:flex;justify-content:flex-start;gap:.6rem;width:100%;height:2.2rem;padding:0 .7rem;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;border-radius:0}
+.hd-menu .hbtn:hover,.hd-menu .hbtn:focus-visible{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--panel2))}
+.hd-menu .hbtn .kc{margin-left:auto}
+.hd-menu .hbtn.bld{display:none}
+html[data-edit] .hd-menu .hbtn.bld{display:flex}/* 0.5.3 chart: BTC dashboard as one sideways-scrolling row on the PRO board (rows 2+3 merged), chart gets the freed height */
+
+.bx-ind{display:none}
+html[data-pro="1"][data-layout=standard] .w-chart .bx{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-behavior:auto}
+html[data-pro="1"][data-layout=standard] .w-chart .bx[hidden]{display:none}
+html[data-pro="1"][data-layout=standard] .w-chart .bx::-webkit-scrollbar{display:none}
+html[data-pro="1"][data-layout=standard] .w-chart .bx>.bx-c{flex:0 0 calc((100% - 1.4rem) / 5);min-width:0}
+html[data-pro="1"][data-layout=standard] .w-chart .bx:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
+html[data-pro="1"][data-layout=standard] .w-chart .bx.more-r{mask-image:linear-gradient(90deg,#000 calc(100% - 2.2rem),transparent)}
+html[data-pro="1"][data-layout=standard] .w-chart .bx.more-l{mask-image:linear-gradient(90deg,transparent,#000 2.2rem)}
+html[data-pro="1"][data-layout=standard] .w-chart .bx.more-l.more-r{mask-image:linear-gradient(90deg,transparent,#000 2.2rem,#000 calc(100% - 2.2rem),transparent)}
+html[data-pro="1"][data-layout=standard] .w-chart .bx-ind{display:block;flex:none;height:3px;margin-top:3px;background:var(--line);border-radius:0}
+html[data-pro="1"][data-layout=standard] .w-chart .bx-ind[hidden]{display:none}
+html[data-pro="1"][data-layout=standard] .w-chart .bx-ind i{display:block;height:3px;background:var(--acc);border-radius:0}/* 0.5.4 (Kar Page): Oma Year checks off the PRO board (widget code kept for classic + settings); Music Station takes its space */
+
+html[data-pro="1"][data-layout=standard] .grid{grid-template-areas:
+    "clk clk clk clk wld wld wld wld wld xh"
+    "clk clk clk clk wld wld wld wld wld xh"
+    "clk clk clk clk wld wld wld wld wld xh"
+    "clk clk clk clk wld wld wld wld wld xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "mus mus mus mus mus mus mkt mkt mkt xh"
+    "mus mus mus mus mus mus mkt mkt mkt xh"
+    "mus mus mus mus mus mus mkt mkt mkt xh"!important}
+html[data-pro="1"][data-layout=standard] .grid>.p.w-todo{display:none!important}/* Music Station: source buttons on the middle row, timer (elapsed + END) on its own row under them, progress bar beside it */
+
+/* 0.5.4: wide screens (>=1800 px) flatten the Music body into a grid; keep the docked pro arrangement: no well column, controls left, knob right *//* 0.5.5 (Kar Page): Music Station: elapsed timer on its own spot at the top of the
+   source column, RAPTOR / YT / AUDIO URL stacked clear below it; the duplicate END time under the timer is dropped (END stays on the ruler) */
+
+/* 0.5.5 (Kar Page): header: feed status shrinks to its status lamp + the N pause key; LIVE moves into the menu; the ticker takes all freed width */
+
+html[data-pro="1"][data-layout=standard] .hd .w-news .nr{padding:0 .45rem;gap:.4rem}
+html[data-pro="1"][data-layout=standard] .hd .w-news .nr>span:not(.chip-st){display:none}
+html[data-pro="1"][data-layout=standard] .hd .w-news .nr .chip-st{font-size:0!important;gap:0;padding:.2rem;border-color:transparent}
+html[data-pro="1"][data-layout=standard] .hd-menu>.hbtn:not(button){display:flex;align-items:center;gap:.5rem;justify-content:flex-start;height:1.8rem;padding:0 .7rem;border:0;border-top:1px solid var(--line);background:none;cursor:default}/* 0.5.6 (Kar Page): visualizer label moved off the LED bars onto the source line, right after the source text (small, dim tag), so the bars span
+   the whole meter area again. The label element is moved there on the PRO board only (golf.js); classic keeps it on the visualizer. */
+
+/* ===== 0.6.0 / 0.6.1 (Kar Page): market tape row between the top band and the chart / markets row, plus the focus timer under the big clock ===== */
+
+html[data-pro="1"][data-layout=standard] .grid{grid-template-rows:repeat(4,minmax(0,1fr)) calc(4.6rem + 2 * var(--ct-extra, 0rem)) repeat(5,minmax(0,.8fr)) repeat(3,minmax(0,1fr))!important;
+  grid-template-areas:
+    "clk clk clk clk wld wld wld wld wld xh"
+    "clk clk clk clk wld wld wld wld wld xh"
+    "clk clk clk clk wld wld wld wld wld xh"
+    "clk clk clk clk wld wld wld wld wld xh"
+    "tpe tpe tpe tpe tpe tpe tpe tpe tpe xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "cht cht cht cht cht cht mkt mkt mkt xh"
+    "mus mus mus mus mus mus mkt mkt mkt xh"
+    "mus mus mus mus mus mus mkt mkt mkt xh"
+    "mus mus mus mus mus mus mkt mkt mkt xh"!important}
+.tape{display:none}/* --- 0.6.1 (Kar Page): market tape = one edge-to-edge LED bar, numbers and symbols only, nothing static --- */
+
+html[data-pro="1"][data-layout=standard] .grid>.tape{display:flex;grid-area:tpe;position:relative;align-items:stretch;min-width:0;min-height:0;overflow:hidden;
+  border:1px solid var(--line2);background:#010403;
+  box-shadow:inset 0 0 0 .14rem #030807,inset 0 0 0 calc(.14rem + 1px) var(--line),inset 0 0 1.6rem rgba(0,0,0,.9);
+  --tp-up:#2dff7a;--tp-dn:#ff3b30}/* LED dot matrix over the lit digits */
+
+html[data-pro="1"][data-layout=standard] .tape::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 .2rem,rgba(1,3,2,.38) .22rem .26rem),repeating-linear-gradient(0deg,transparent 0 .22rem,rgba(1,3,2,.38) .22rem .26rem)}
+.tape:focus-visible{outline:1px solid var(--amber);outline-offset:2px}
+.tp-track{flex:1;min-width:0;overflow:hidden;position:relative;display:flex;align-items:center}
+.tp-run{display:flex;align-items:center;width:max-content;height:100%;will-change:transform}
+.tp-g{display:flex;align-items:center;flex:none;height:100%}
+.tp-sep{flex:none;width:.55rem;height:.55rem;margin:0 2.4rem;background:var(--amber);box-shadow:0 0 .5rem rgba(245,181,68,.7)}
+.tp-q{display:flex;align-items:center;gap:1.1rem;white-space:nowrap}
+.tp-l{font-family:BSS,var(--sans);font-weight:700;font-size:2.3rem;letter-spacing:.12em;line-height:1;color:var(--amber);text-shadow:0 0 .6rem rgba(245,181,68,.55)}
+.tp-p{font-size:2.3rem;line-height:1.25;color:#ffffff;letter-spacing:.04em;text-shadow:0 0 .3rem rgba(255,255,255,.9),0 0 .9rem rgba(200,255,235,.55)}
+.tp-c{display:flex;align-items:center;gap:.5rem;font-size:1.9rem;line-height:1.25;color:var(--mut);letter-spacing:.04em;text-shadow:0 0 .4rem color-mix(in srgb,currentColor 70%,transparent),0 0 1.1rem color-mix(in srgb,currentColor 40%,transparent)}
+.tp-q[data-dir=up] .tp-c{color:var(--tp-up)}
+.tp-q[data-dir=dn] .tp-c{color:var(--tp-dn)}
+.tp-tri{display:block;width:1.25rem;height:1.05rem;align-self:center;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 0 .35rem currentColor)}
+.tp-q[data-dir=dn] .tp-tri{clip-path:polygon(0 0,100% 0,50% 100%)}
+.tp-q[data-big="1"] .tp-c{animation:tpbig 1s steps(2) infinite}
+.tp-q[data-big="1"]{outline:1px solid currentColor;outline-offset:.35rem}
+.tp-q[data-big="1"][data-dir=up]{color:var(--tp-up)}
+.tp-q[data-big="1"][data-dir=dn]{color:var(--tp-dn)}
+@keyframes tpbig{50%{opacity:.35}}
+.tape.paused .tp-sep{background:var(--mut2);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.tp-q[data-big="1"] .tp-c{animation:none}}/* the big clock is a size container: its digits scale with the panel */
+
+html[data-pro="1"][data-layout=standard] .w-clock{container-type:size;container-name:clk}
+html[data-pro="1"][data-layout=standard] .w-clock .bigclock{grid-template-columns:minmax(0,1fr)}/* --- 0.6.2 (Kar Page): 1D / 24H tags, compact two-line context stat cells per symbol, MACRO CALENDAR section --- */
+
+.tp-d{align-self:flex-start;margin:.15rem 0 0 -.6rem;font-family:var(--mono);font-size:.85rem;font-weight:700;letter-spacing:.08em;line-height:1;color:var(--mut);opacity:.85}
+.tp-cells{display:flex;align-items:center;gap:.55rem;margin-left:1.3rem;flex:none}
+.tp-cell{display:flex;flex-direction:column;justify-content:center;gap:.22rem;flex:none;padding:.28rem .6rem .3rem;border:1px solid var(--line2);background:rgba(6,16,12,.6);white-space:nowrap}
+.tp-cl{font-family:var(--mono);font-size:.82rem;font-weight:700;letter-spacing:.1em;line-height:1;color:var(--mut);text-transform:uppercase}
+.tp-cv{font-family:BSS,var(--sans);font-weight:700;font-size:1.55rem;line-height:1.2;letter-spacing:.04em;color:#cfe3d8;text-shadow:0 0 .35rem currentColor}
+.tp-cell[data-tone=up] .tp-cv{color:var(--tp-up)}
+.tp-cell[data-tone=dn] .tp-cv{color:var(--tp-dn)}
+.tp-cell[data-tone=warn] .tp-cv{color:#ffc23a}
+.tp-cell[data-tone=hot] .tp-cv{color:var(--amber)}
+.tp-cell[data-tone=dim] .tp-cv{color:#9fb3a8}
+.tp-cell[data-tone=warn]{border-color:rgba(255,194,58,.45)}
+.tp-cell[data-tone=hot]{border-color:rgba(245,181,68,.5)}
+.tp-macro{font-family:Archivo,var(--sans);font-weight:700;letter-spacing:.12em}
+.tp-ev .tp-cl{display:flex;gap:.45rem}
+.tp-ev .tp-cl b{color:#e8f0ea;font-weight:700}
+.tp-ev .tp-cv{display:flex;align-items:baseline;gap:.5rem;color:#fff}
+.tp-imp{font-family:var(--mono);font-style:normal;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-shadow:none}
+.tp-ev[data-imp=HIGH] .tp-imp{color:#ff4a3d}
+.tp-ev[data-imp=MED] .tp-imp{color:#ffc23a}
+.tp-ev[data-imp=HIGH]{border-color:rgba(255,74,61,.45)}
+.tp-ev[data-imp=MED]{border-color:rgba(255,194,58,.4)}
+.tp-ev[data-today="1"]{animation:tptoday 1.2s steps(2) infinite;border-color:var(--amber);box-shadow:0 0 .9rem rgba(245,181,68,.55),inset 0 0 .6rem rgba(245,181,68,.25)}
+@keyframes tptoday{50%{background:rgba(245,181,68,.28)}}
+@media (prefers-reduced-motion:reduce){.tp-ev[data-today="1"]{animation:none;background:rgba(245,181,68,.22)}}/* --- 0.6.3 (Kar Page): NYSE session section on the market tape (state + countdown; green open, amber pre / after, dim red closed) --- */
+
+.tp-ses .tp-cl{color:#cfe3d8}
+.tp-ses[data-st=open]{border-color:rgba(45,255,122,.45)}
+.tp-ses[data-st=open] .tp-cl{color:var(--tp-up);text-shadow:0 0 .4rem rgba(45,255,122,.5)}
+.tp-ses[data-st=pre],.tp-ses[data-st=after]{border-color:rgba(255,194,58,.45)}
+.tp-ses[data-st=pre] .tp-cl,.tp-ses[data-st=after] .tp-cl{color:#ffc23a;text-shadow:0 0 .4rem rgba(255,194,58,.5)}
+.tp-ses[data-st=closed]{border-color:rgba(200,80,72,.4)}
+.tp-ses[data-st=closed] .tp-cl{color:#c8584e;text-shadow:0 0 .4rem rgba(200,88,78,.4)}/* --- 0.6.3 (Kar Page): Music Station shorter: the full-width transport + LOOP row goes; prev / play / next / LOOP become a compact 2 x 2 cluster
+   on the right, left of the VOL knob. The freed height goes to the chart. Same buttons, same keys. PRO board only. --- */
+
+html[data-pro="1"][data-layout=standard] .grid{grid-template-rows:repeat(4,minmax(0,1fr)) calc(4.6rem + 2 * var(--ct-extra, 0rem)) repeat(5,minmax(0,.93fr)) repeat(3,minmax(0,.783fr))!important}
+
+/* --- 0.6.3 (Kar Page): panel header status labels (NOMINAL / ALERT tag, status chip, OMARAPTOR BRIDGE, panel IDs) smaller, dimmer and secondary:
+   ~78% size, no filled blocks; the small state lamp stays as the colour accent, ALERT keeps a thin amber outline --- */
+
+html[data-pro="1"][data-layout=standard] .p>.ph .chip-st{font-size:calc(var(--lab) * .78)!important;padding:0 .3rem 0 0;gap:.28rem;border-color:color-mix(in srgb,var(--acc-d) 55%,transparent);color:color-mix(in srgb,var(--acc) 62%,var(--mut));background:transparent}
+html[data-pro="1"][data-layout=standard] .p>.ph .chip-st::before{background:transparent;color:color-mix(in srgb,var(--acc) 58%,var(--mut));font-weight:600;padding:0 .28rem;margin-right:0;border-right:1px solid color-mix(in srgb,var(--acc-d) 55%,transparent);letter-spacing:.1em}
+html[data-pro="1"][data-layout=standard] .p>.ph .chip-st .lamp{width:.26rem;height:.26rem;box-shadow:none;opacity:.8}
+html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=stale],html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=sim]{border-color:color-mix(in srgb,var(--amber) 55%,transparent);color:color-mix(in srgb,var(--amber) 78%,var(--mut))}
+html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=stale]::before,html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=sim]::before{background:transparent;color:var(--amber);border-right-color:color-mix(in srgb,var(--amber) 55%,transparent)}
+html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=stale] .lamp,html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=sim] .lamp{opacity:1;box-shadow:0 0 .25rem rgba(245,181,68,.55)}
+html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=offline],html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=error]{border-color:color-mix(in srgb,var(--rust) 60%,transparent);color:var(--rust)}
+html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=offline]::before,html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=error]::before{background:transparent;color:var(--rust)}
+html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=connecting]::before,html[data-pro="1"][data-layout=standard] .p>.ph .chip-st[data-st=off]::before{background:transparent;color:var(--mut)}
+
+html[data-pro="1"][data-layout=standard] .p>.ph .ser{font-size:calc(var(--lab) * .78)!important;color:var(--mut2);opacity:.85}/* --- 0.6.4 / 0.6.5 (Kar Page): bar frame = session indicator. Slot m (the focused market, NYSE by default): left edge + top/bottom lines over the left ~2/3; slots a / b: right end (top / bottom half).
+   Sessions are PINNED, never scroll: a block at the left end (slot m) and tags notched into the top (a) and bottom (b) lines at the right end. Sharp corners, subtle glow, no height change. --- */
+
+.tape{--fm:#c8584e;--fa:#c8584e;--fb:#c8584e}
+.tp-frame{position:absolute;inset:0;z-index:5;pointer-events:none}
+.tp-fs{position:absolute;display:block;pointer-events:auto;cursor:pointer}
+.tp-fs::before{content:"";position:absolute;inset:-4px}
+.tp-fs-m-l{left:0;top:0;bottom:0;width:2px;background:var(--fm);box-shadow:0 0 .5rem var(--fm),inset 0 0 .9rem color-mix(in srgb,var(--fm) 35%,transparent)}
+.tp-fs-m-t,.tp-fs-m-b{left:0;width:66.67%;height:2px;background:linear-gradient(90deg,var(--fm),color-mix(in srgb,var(--fm) 70%,transparent));box-shadow:0 0 .5rem color-mix(in srgb,var(--fm) 80%,transparent)}
+.tp-fs-m-t{top:0}.tp-fs-m-b{bottom:0}
+.tp-fs-a-t{left:66.67%;right:0;top:0;height:2px;background:var(--fa);box-shadow:0 0 .45rem var(--fa)}
+.tp-fs-a-r{right:0;top:0;height:50%;width:2px;background:var(--fa);box-shadow:0 0 .45rem var(--fa)}
+.tp-fs-b-r{right:0;top:50%;bottom:0;width:2px;background:var(--fb);box-shadow:0 0 .45rem var(--fb)}
+.tp-fs-b-b{left:66.67%;right:0;bottom:0;height:2px;background:var(--fb);box-shadow:0 0 .45rem var(--fb)}/* 0.6.6 (Kar Page): the tape scrolls the full bar width; the pinned NYSE block and the two right-end tags float over it as sharp angled tabs (clip-path), so the scroll stays visible around and between them */
+
+.tp-track{margin:0}
+.tp-pin{--pc:#c8584e;position:absolute;pointer-events:auto;cursor:pointer;margin:0;border:0;border-radius:0;background:#010403;font-family:var(--mono);text-transform:uppercase;white-space:nowrap;color:var(--pc)}
+.tp-pin:focus-visible{outline:1px solid var(--amber);outline-offset:-3px}
+.tp-pin small{font-size:inherit}
+.tp-pin-m{left:3px;top:3px;height:2.75rem;width:10.2rem;display:flex;align-items:flex-start;gap:.4rem;padding:.22rem .7rem .22rem .5rem;background:transparent;isolation:isolate}
+.tp-pin-m::before,.tp-pin-m::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 0,100% 0,100% calc(100% - .8rem),calc(100% - .8rem) 100%,0 100%)}
+.tp-pin-m::before{background:color-mix(in srgb,var(--pc) 80%,#000)}
+.tp-pin-m::after{inset:1px;background:#010403;clip-path:polygon(0 0,100% 0,100% calc(100% - .76rem),calc(100% - .76rem) 100%,0 100%)}
+.tp-pin-m .tp-pl{flex:none;align-self:center;font-family:BSS,var(--sans);font-weight:700;font-size:1.35rem;letter-spacing:.08em;line-height:1;color:var(--amber);text-shadow:0 0 .6rem rgba(245,181,68,.55)}
+.tp-pin-m .tp-pt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;align-self:stretch;gap:.14rem;min-width:0;flex:1}
+.tp-pin-m .tp-ps{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:.58rem;letter-spacing:.14em;line-height:1;text-shadow:0 0 .4rem color-mix(in srgb,var(--pc) 60%,transparent)}
+.tp-pin-m .tp-pw{display:flex;flex-direction:column;align-items:flex-start;gap:.14rem;line-height:1}
+.tp-pin-m .tp-pv{font-style:normal;font-size:.5rem;letter-spacing:.1em;opacity:.8}
+.tp-pin-m .tp-pc{font-size:1.05rem;letter-spacing:.03em;text-shadow:0 0 .4rem color-mix(in srgb,var(--pc) 70%,transparent),0 0 1rem color-mix(in srgb,var(--pc) 35%,transparent)}
+.tp-pin-a,.tp-pin-b{right:3px;width:14.3rem;height:1.55rem;display:flex;align-items:center;gap:.4rem;padding:0 .6rem;font-size:.6rem;letter-spacing:.08em;line-height:1;background:transparent;isolation:isolate;color:color-mix(in srgb,var(--pc) 82%,#000)}
+.tp-pin-a::before,.tp-pin-a::after,.tp-pin-b::before,.tp-pin-b::after{content:"";position:absolute;inset:0;z-index:-1}
+.tp-pin-a::before,.tp-pin-b::before{background:color-mix(in srgb,var(--pc) 80%,#000)}
+.tp-pin-a::after,.tp-pin-b::after{inset:1px;background:#010403}
+.tp-pin-a::before{clip-path:polygon(0 0,100% 0,100% 100%,.6rem 100%,0 calc(100% - .6rem))}
+.tp-pin-a::after{clip-path:polygon(0 0,100% 0,100% 100%,.62rem 100%,0 calc(100% - .58rem))}
+.tp-pin-b::before{clip-path:polygon(0 0,.6rem 0,0 .6rem,0 100%,100% 100%,100% 0)}
+.tp-pin-b::after{clip-path:polygon(0 0,.58rem 0,0 .62rem,0 100%,100% 100%,100% 0)}
+.tp-pin-a{top:2px}
+.tp-pin-b{bottom:2px}
+.tp-pin-a .tp-pt,.tp-pin-b .tp-pt,.tp-pin-a .tp-pw,.tp-pin-b .tp-pw{display:contents}
+.tp-pin-a .tp-pl,.tp-pin-b .tp-pl{flex:none;color:var(--pc);font-weight:700}
+.tp-pin-a .tp-ps,.tp-pin-b .tp-ps{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.tp-pin-a .tp-pv,.tp-pin-b .tp-pv{display:none}
+.tp-pin-a .tp-pc,.tp-pin-b .tp-pc{flex:none}
+.tp-pin-a:hover,.tp-pin-b:hover,.tp-pin-a:focus-visible,.tp-pin-b:focus-visible{color:var(--pc)}/* 0.6.6: the BTC HALVING cell is a little wider than the other BTC row cells so its countdown fits (the row already scrolls sideways) *//* 0.6.6: T-minus sign in the big NYSE block: DSEG7 has no minus glyph, so draw the LED bar (same weight as a segment) */
+
+.tp-pin-m .tp-pc::first-letter{color:transparent}
+.tp-pin-m .tp-pc{position:relative}
+.tp-pin-m .tp-pc::before{content:"";position:absolute;left:.08em;top:50%;width:.5em;height:max(2px,.1em);margin-top:calc(max(2px,.1em) / -2);background:currentColor;box-shadow:0 0 .4rem color-mix(in srgb,var(--pc) 70%,transparent)}/* 0.6.6 (Kar Page): transitional states (pre-market, after-hours, pre-open, lunch) draw the frame segment and the tab outline as a subtle, dim broken hazard line,
+   with a small square state dot that breathes; the final 5 min before a change crossfade softly between the current and the next state colour, then ease into the new steady colour.
+   Calm, never an alarm. Classes are set by the 1 s tick. */
+
+@property --hz{syntax:"<color>";inherits:false;initial-value:#ffc23a}
+.tp-pd{display:none;width:.34rem;height:.34rem;background:currentColor;vertical-align:.02rem;margin-right:.12rem}
+.tp-pin.tp-tr .tp-pd{display:inline-block;animation:tpbreathe 2.8s ease-in-out infinite}
+.tp-pin-m .tp-pd{width:.3rem;height:.3rem}
+@keyframes tpbreathe{0%,100%{opacity:.6}50%{opacity:1}}
+.tp-fs{transition:background 1s ease,opacity 1s ease}
+.tp-fs-m-l.tp-tr,.tp-fs-a-r.tp-tr,.tp-fs-b-r.tp-tr{background:repeating-linear-gradient(0deg,rgba(255,194,58,.62) 0 .28rem,rgba(255,194,58,.12) .28rem .5rem)!important;box-shadow:none}
+.tp-fs-m-t.tp-tr,.tp-fs-m-b.tp-tr,.tp-fs-a-t.tp-tr,.tp-fs-b-b.tp-tr{background:repeating-linear-gradient(90deg,rgba(255,194,58,.62) 0 .28rem,rgba(255,194,58,.12) .28rem .5rem)!important;box-shadow:none}
+.tp-pin-m::before,.tp-pin-a::before,.tp-pin-b::before{transition:background 1s ease}
+.tp-pin-m.tp-tr::before,.tp-pin-a.tp-tr::before,.tp-pin-b.tp-tr::before{background:repeating-linear-gradient(135deg,rgba(255,194,58,.6) 0 .2rem,rgba(255,194,58,.14) .2rem .38rem),#010403}
+.tp-fs::after{content:"";position:absolute;inset:0;background:var(--pn);opacity:0;transition:opacity 1s ease;pointer-events:none}
+.tp-fs.tp-soon::after{animation:tpxfade 2.8s ease-in-out infinite alternate}
+.tp-pin-m.tp-soon::before,.tp-pin-a.tp-soon::before,.tp-pin-b.tp-soon::before{animation:tpxcol 2.8s ease-in-out infinite alternate}
+/* 0.7.6 (Kar Page): NYSE close warning stays amber all the way: steady amber from 30 min before the close, then in the last 5 min the same pulse breathes within amber (toward a deeper amber), never back to green. */
+.tp-fs.tp-warn{--fm:#ffc23a;--fa:#ffc23a;--fb:#ffc23a}
+.tp-pin.tp-warn{--pc:#ffc23a!important}
+.tp-fs.tp-warn.tp-soon,.tp-pin.tp-warn.tp-soon{--pn:#ff9a1f!important}
+@keyframes tpxfade{to{opacity:.9}}
+@keyframes tpxcol{to{background:var(--pn)}}
+.tp-fs.tp-soon{animation:tpunder 2.8s ease-in-out infinite}
+.tp-pin.tp-soon::before{animation-duration:2.8s}
+@keyframes tpunder{0%,100%{filter:brightness(1)}50%{filter:brightness(.82)}}
+@media (prefers-reduced-motion:reduce){.tp-fs.tp-soon::after,.tp-pin.tp-soon::before,.tp-fs.tp-soon,.tp-pin.tp-tr .tp-pd{animation:none}.tp-fs,.tp-fs::after,.tp-pin-m::before,.tp-pin-a::before,.tp-pin-b::before{transition:none}}/* 0.6.6: drag-scrub on the tape */
+
+.tp-track{cursor:grab;touch-action:pan-y}
+.tape.scrub .tp-track,.tape.scrub .tp-fs{cursor:grabbing}/* --- 0.6.7 (Kar Page): world clocks, "$1 = <local currency>" + 1D change on non-US clocks; absolute, so tile size and layout never change --- */
+
+html[data-pro="1"] .wtile .wfx{position:absolute;right:.8rem;bottom:1.15rem;display:inline-flex;align-items:center;gap:.25rem;font-family:var(--mono);font-size:.56rem;letter-spacing:.06em;line-height:1;white-space:nowrap;color:var(--mut)}
+html[data-pro="1"] .wtile .wfx[hidden]{display:none}
+html[data-pro="1"] .wtile .wfx .fx-r{color:var(--gold, #f5b544)}
+html[data-pro="1"] .wtile .wfx .fx-tri{display:block;width:.4rem;height:.34rem;background:currentColor}
+html[data-pro="1"] .wtile .wfx[data-dir=up] .fx-tri{clip-path:polygon(50% 0,100% 100%,0 100%)}
+html[data-pro="1"] .wtile .wfx[data-dir=dn] .fx-tri{clip-path:polygon(0 0,100% 0,50% 100%)}
+html[data-pro="1"] .wtile .wfx[data-dir=up] .fx-c,html[data-pro="1"] .wtile .wfx[data-dir=up] .fx-tri{color:var(--tp-up)}
+html[data-pro="1"] .wtile .wfx[data-dir=dn] .fx-c,html[data-pro="1"] .wtile .wfx[data-dir=dn] .fx-tri{color:var(--tp-dn)}/* --- 0.6.8 (Kar Page): clock FX line bigger and brighter, its own row under the time. Only tiles that carry a line tighten their spacing, so the tile size and the time digits stay the same --- */
+
+html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx){gap:0}
+html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx) .w-r{padding-top:.15rem;padding-bottom:.15rem}
+html[data-pro="1"][data-layout=standard] .wtile .wfx{position:static;order:3;align-self:stretch;justify-content:center;gap:.4rem;margin:.1rem 0 0;font-size:1.05rem;letter-spacing:.04em;color:var(--ink)}
+html[data-pro="1"][data-layout=standard] .wtile .wfx .fx-r{color:var(--ink);font-weight:600}
+html[data-pro="1"][data-layout=standard] .wtile .wfx .fx-tri{width:.55rem;height:.46rem}
+html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx) .w-sub{order:4}
+html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx) .daybar{order:5;margin-top:0}/* --- 0.6.9 (Kar Page): lead-in gap at the start of every tape loop, as wide as the NYSE tab + a small margin, so labels start clear of the tab and emerge from under it cleanly --- */
+
+html[data-pro="1"] .tp-lead{flex:none;display:block;width:11rem;height:1px}/* 0.6.9: index futures (ES / NQ) right after the index quote, same quote style, slightly smaller */
+
+html[data-pro="1"] .tp-fut{margin-left:1.6rem;gap:.8rem}
+html[data-pro="1"] .tp-fut .tp-l{font-size:1.7rem}
+html[data-pro="1"] .tp-fut .tp-p{font-size:1.9rem;color:#fff;text-shadow:0 0 .3rem rgba(255,255,255,.9),0 0 .9rem rgba(200,255,235,.55)}/* 0.6.10 (Kar Page): futures price = same size + brightness as its change, a step under the index price *//* --- 0.6.11 (Kar Page): clock FX line moves to its own third row at the bottom of the text block (below TOMORROW, or below the GMT/offset row), centred, above the SR/SS day bar; ISO codes; change coloured (the 0.6.7 colours used --tp-up/--tp-dn, which only exist on the tape, so they never applied) --- */   
+
+html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx) .w-sub{order:3}
+html[data-pro="1"][data-layout=standard] .wtile .wfx{order:4;margin:.15rem 0 .1rem;--fx-up:#2dff7a;--fx-dn:#ff3b30}
+html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx) .daybar{order:5}
+html[data-pro="1"] .wtile .wfx[data-dir=up] .fx-c,html[data-pro="1"] .wtile .wfx[data-dir=up] .fx-tri{color:var(--fx-up,#2dff7a)}
+html[data-pro="1"] .wtile .wfx[data-dir=dn] .fx-c,html[data-pro="1"] .wtile .wfx[data-dir=dn] .fx-tri{color:var(--fx-dn,#ff3b30)}
+html[data-pro="1"] .wtile .wfx[data-dir=flat] .fx-c,html[data-pro="1"] .wtile .wfx[data-dir=na] .fx-c{color:var(--mut)}/* --- 0.6.12 (Kar Page, full-screen fix): height-aware PRO board. One shared layout for the Linux deck and the web deck.
+   The root size follows the viewport HEIGHT as well as the width (the board needs about 71 rem of height), the grid rows have rem minimums so
+   no panel can be squashed (the chart is the flexible one), the markets list shows fewer rows instead of half rows, and the tape tags are opaque. --- */
+
+html[data-pro="1"][data-layout=standard]{font-size:min(calc(100vw / 120),calc(100vh / var(--hr,71)))}
+html[data-pro="1"][data-layout=standard] .grid{grid-template-rows:repeat(4,minmax(var(--rt,5.7rem),1fr)) calc(4.6rem + 2 * var(--ct-extra, 0rem)) repeat(5,minmax(var(--rc,2.5rem),.93fr)) repeat(3,minmax(var(--rm,3.9rem),.783fr))!important}/* tape tags and the NYSE tab sit above the sliding tape, opaque */
+
+html[data-pro="1"] .tape .tp-pin{z-index:6}
+html[data-pro="1"] .tape .tp-track{z-index:1}/* markets: fixed minimum row height, rows that do not fit are hidden by markets.js (never half rows) */
+
+html[data-pro="1"][data-layout=standard] .grid .w-markets .body .tile.mk-off:not(.addtile):not(.x){display:none!important}/* music: the knob is a circle at any panel height (it was squashed by the flex column) */
+
+/* short laptop windows: the px floors for the micro labels come down so the board still fits (tiled and tall windows keep 12.5 px) */
+
+@media (max-height:940px),(min-aspect-ratio:169/100){html[data-pro="1"][data-layout=standard]{--lab:max(10.5px,.8rem);--lab2:max(11px,.86rem);--val:max(13px,1rem)}}/* world clock sub-line: never wider than its tile */
+
+html[data-pro="1"][data-layout=standard] .wtile .w-sub .wcode,html[data-pro="1"][data-layout=standard] .wtile .w-sub .wcode2{font-size:min(var(--lab),1rem)!important;letter-spacing:.03em!important}/* chart price axis keeps room for its labels at any label size */
+
+html[data-pro="1"][data-layout=standard] .w-chart .chart-wrap{margin-right:var(--plw)}/* footer: key hints that do not fit are dropped by main.js, never clipped */
+
+.ft .k.ft-off{display:none!important}/* WebKit/Safari: deck.css sets the spark height as a % (55% / 62%) with higher specificity than the rem height above; Safari resolves that % against the content and blows the row up, so pin it in rem */
+
+html[data-pro="1"][data-layout=standard] .grid .w-markets .body .tile:not(.addtile):not(.x) .spark{height:2.2rem!important;max-height:2.2rem;min-height:0;align-self:center}/* timer alert lanes (market tape + header news): note repeats, small yellow triangle before each, short yellow/black 45° hazard-tape block between repeats */
+
+.ta-g{display:flex;align-items:center;flex:none;height:100%}
+.ta-item{display:inline-flex;align-items:center;gap:.7rem;flex:none;height:100%;padding-left:1.1rem;white-space:nowrap}
+.ta-tri{width:1.25rem;height:1.15rem;flex:none;display:block}
+.ta-txt{font-family:var(--mono);font-weight:700;font-size:1.25rem;letter-spacing:.16em;text-transform:uppercase;color:#f5c518;text-shadow:0 0 .35rem rgba(245,197,24,.35)}
+.ta-hz{display:block;flex:none;width:3.2rem;height:100%;margin-left:.4rem;border-left:1px solid #f5c518;border-right:1px solid #f5c518;background:repeating-linear-gradient(45deg,#f5c518 0 .45rem,#0b0b06 .45rem .9rem)}
+.tape.tm-alert .tp-track,.w-news.tm-alert .track{background:#0a0904}/* --- 0.6.14 (Kar Page): world clocks, day/night icon left of the city name, day-offset tag inline after the city; GMT line starts flush left. --- */
+
+html[data-pro="1"][data-layout=standard]:not([data-side="1"]) .w-world .wtile .w-top{align-items:baseline;gap:.45rem}
+html[data-pro="1"][data-layout=standard]:not([data-side="1"]) .w-world .wtile .w-top>.wic{align-self:center;margin-right:-.05rem}
+html[data-pro="1"][data-layout=standard]:not([data-side="1"]) .w-world .wtile .w-top>.wic .sm-ic{display:block;width:.95em;height:.95em;font-size:1.25rem}
+html[data-pro="1"][data-layout=standard]:not([data-side="1"]) .w-world .wtile .w-top>.wdd{font-family:var(--mono);font-size:min(var(--lab),1rem);letter-spacing:.03em;text-transform:uppercase;color:var(--amber);line-height:1;white-space:nowrap}
+html[data-pro="1"][data-layout=standard]:not([data-side="1"]) .w-world .wtile .w-top>.wdd:empty{display:none}/* 0.6.15: short day-offset tag (TMRW / YDAY) only when the full word would crowd the .NN index; city name trims with an ellipsis only if still short. */
+
+html[data-pro="1"][data-layout=standard]:not([data-side="1"]) .w-world .wtile .w-top>.wdd.short{font-size:0!important}
+html[data-pro="1"][data-layout=standard]:not([data-side="1"]) .w-world .wtile .w-top>.wdd.short::before{font-size:min(var(--lab),1rem);letter-spacing:.03em}
+html[data-pro="1"][data-layout=standard]:not([data-side="1"]) .w-world .wtile .w-top>.wdd.short::before{content:attr(data-short)}
+html[data-pro="1"][data-layout=standard]:not([data-side="1"]) .w-world .wtile .w-top{min-width:0}
+html[data-pro="1"][data-layout=standard]:not([data-side="1"]) .w-world .wtile .w-top>.city{overflow:hidden;text-overflow:ellipsis;min-width:0}/* ===== 0.6.17: the TIMER is its own deck panel; the clock panel is clock-only again ===== *//* 18-column board: every old column is two, so the other panels keep their geometry and the timer can take a share.
+   The timer shares the bottom row with Music Station (option A). */
+
+html[data-pro="1"][data-layout=standard] .grid{grid-template-columns:repeat(18,minmax(0,1fr)) minmax(26rem,27%)!important;grid-template-areas:
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld xh"
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld xh"
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld xh"
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld xh"
+    "tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt mkt xh"
+    "tmr tmr tmr tmr tmr tmr tmr mus mus mus mus mus mkt mkt mkt mkt mkt mkt xh"
+    "tmr tmr tmr tmr tmr tmr tmr mus mus mus mus mus mkt mkt mkt mkt mkt mkt xh"
+    "tmr tmr tmr tmr tmr tmr tmr mus mus mus mus mus mkt mkt mkt mkt mkt mkt xh"!important}
+html[data-pro="1"][data-layout=standard][data-xwin="1"] .grid{grid-template-columns:repeat(18,minmax(0,1fr)) 0!important}
+.grid>.p.w-timer{display:none!important}
+html[data-pro="1"][data-layout=standard] .grid>.p.w-timer{display:flex!important;grid-area:tmr!important}/* clock-only panel: the digits use the height the timer used to take (width-capped so HH:MM + seconds always fit) */
+
+html[data-pro="1"][data-layout=standard] .w-clock .clk-card{justify-content:center}
+html[data-pro="1"][data-layout=standard] .w-clock .digits{font-size:clamp(4.2rem,min(calc(100cqh - 13rem),15.5cqw),12rem)}
+html[data-pro="1"][data-layout=standard] .w-clock .secs{font-size:clamp(1.6rem,calc(min(calc(100cqh - 13rem),15.5cqw) * .383),4.6rem)}/* --- the control component (.kb): one button for mode, minutes, pulse, style and sound. Sharp corners, 33 px tall and 12 px labels at 1920.
+   OFF = dark fill, dim text, dark lamp. ON = lit jade fill, bright text, glowing lamp. Disabled = dashed outline, faded. Keyboard focus = amber ring. --- */
+
+.kb{display:inline-flex;align-items:center;justify-content:center;gap:.42rem;height:2.2rem;min-width:2.2rem;padding:0 .6rem;box-sizing:border-box;font-family:var(--mono);font-size:.82rem;font-weight:600;letter-spacing:.07em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#7f958d;background:#040b09;border:1px solid #2a3f37;border-radius:0;cursor:pointer;transition:background-color .12s,border-color .12s,color .12s}
+.kb .kl{flex:none;display:block;width:.5rem;height:.5rem;box-sizing:border-box;background:#0a1512;border:1px solid #344c43}
+.kb:hover:not(:disabled){color:#d6e6df;border-color:#62857a;background:#0a1612}
+.kb[aria-pressed=true]{color:#f2fff9;background:#11533f;border-color:#46e0ac}
+.kb[aria-pressed=true] .kl{background:#7dffc9;border-color:#d4fff0;box-shadow:0 0 .4rem #3fd8a4}
+.kb[aria-pressed=true]:hover:not(:disabled){background:#17654c;border-color:#8affd2;color:#fff}
+.kb:focus-visible{outline:2px solid #ffd27a;outline-offset:2px;position:relative;z-index:2}
+.kb:active:not(:disabled){transform:translateY(1px)}
+.kb:disabled{cursor:not-allowed;color:#45574f;background:transparent;border-style:dashed;border-color:#24352f}
+.kb:disabled .kl{opacity:.4}
+.kb[aria-pressed=true]:disabled{color:#a7c7bb;background:#0d3328;border-style:solid;border-color:#2b6e58}
+.kb[aria-pressed=true]:disabled .kl{opacity:.75;box-shadow:none}
+.kb svg{flex:none;display:block;width:.95rem;height:.95rem}
+.kb.kb-push{font-size:.9rem}/* primary START / PAUSE: outlined, never a solid block, so it never outweighs the readout */
+
+.kb.kb-go{color:#62f0bd;border-color:#3fd8a4;background:rgba(63,216,164,.07);font-weight:700}
+.kb.kb-go:hover:not(:disabled){color:#b4ffe3;background:rgba(63,216,164,.15);border-color:#8affd2}
+.kb.kb-go[data-run="1"]{color:#ffd27a;border-color:#f5b544;background:rgba(245,181,68,.07)}
+.kb.kb-go[data-run="1"]:hover:not(:disabled){color:#ffe6b0;border-color:#ffd27a;background:rgba(245,181,68,.14)}
+.kb.kb-alert,.kb.kb-alert:hover:not(:disabled){color:#1a1205;background:#f5b544;border-color:#f5b544;border-style:solid}/* --- TIMER panel: hero (readout, then START · RESET · NOTE) and settings (MODE, MINUTES or LAP, PULSE, STYLE + SOUND) --- */
+
+html[data-pro="1"][data-layout=standard] .w-timer{container-type:size;container-name:tw}
+html[data-pro="1"][data-layout=standard] .w-timer .body{padding:0}
+.tw{position:absolute;inset:0;display:grid;gap:.45rem 1rem;padding:.55rem .75rem;box-sizing:border-box;min-height:0}
+.tw-read{grid-area:read}.tw-act{grid-area:act}.tw-modes{grid-area:mode}.tw-slot{grid-area:min}.tg-pulse{grid-area:pulse}.tg-sty{grid-area:sty}
+.tw-modes{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.6rem;align-self:center}/* 0.6.19: guarded toggle switch between COUNTDOWN and STOPWATCH: square guard frame, square lever that sits on the active side */
+
+.tw-ml{font-family:var(--mono);font-size:.82rem;font-weight:600;letter-spacing:.1em;color:#5f756d;text-transform:uppercase;white-space:nowrap;cursor:pointer;user-select:none}
+.tw-ml[data-v=down]{text-align:right}.tw-ml.on{color:#f2fff9;text-shadow:0 0 .45rem rgba(125,255,201,.35)}
+.tw-sw{display:flex;align-items:center;justify-content:center;height:2.2rem;padding:0 .3rem;background:transparent;border:0;border-radius:0;cursor:pointer}
+.tw-swg{position:relative;display:block;width:3.6rem;height:1.7rem;box-sizing:border-box;background:#040b09;border:2px solid #3a544a;box-shadow:inset 0 0 .5rem rgba(0,0,0,.8)}
+.tw-swg::before,.tw-swg::after{content:"";position:absolute;top:-.32rem;width:.55rem;height:.28rem;background:#3a544a}
+.tw-swg::before{left:-2px}.tw-swg::after{right:-2px}
+.tw-swl{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 3px);box-sizing:border-box;background:#1d7a5c;border:1px solid #7dffc9;box-shadow:0 0 .4rem rgba(63,216,164,.45);transition:left .12s}
+.tw-sw[aria-checked=true] .tw-swl{left:calc(50% + 1px)}
+.tw-sw:hover:not(:disabled) .tw-swg{border-color:#62857a}
+.tw-sw:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+.tw-sw:disabled{cursor:not-allowed;opacity:.55}
+.tw-modes:has(.tw-sw:disabled) .tw-ml{cursor:default}
+.tw-act{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.7fr);gap:.3rem;align-self:center}
+.tg{display:flex;align-items:center;gap:.55rem;min-width:0;align-self:center}
+.tgl{flex:none;width:4.9rem;font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.12em;color:#9fb3ab;text-transform:uppercase}
+.tgb{display:flex;align-items:center;gap:.3rem;min-width:0;flex:1}
+.tg-gap{flex:none;width:.6rem}
+.tw-slot{display:grid;min-width:0;align-self:center}
+.tw-slot>.tg{grid-area:1/1}
+.tw-off{visibility:hidden}
+.tw-laps{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:#9fc6dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}/* NOTE: one field in the action row, its label inside the frame */
+
+.tw-nbox{display:flex;align-items:stretch;min-width:0;height:2.2rem;box-sizing:border-box;background:#040b09;border:1px solid #2a3f37}
+.tw-nbox:hover{border-color:#62857a}
+.tw-nbox:focus-within{outline:2px solid #ffd27a;outline-offset:2px}
+.tw-nlab{flex:none;display:flex;align-items:center;padding:0 .5rem;font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.12em;color:#9fb3ab;border-right:1px solid #22352e;cursor:text}
+.tw-note{flex:1;min-width:0;padding:0 .5rem;font-family:var(--mono);font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);background:transparent;border:0;border-radius:0;outline:0}
+.tw-note::placeholder{color:#55695f;text-transform:none;letter-spacing:.02em}/* readout: the hero, in its own ice-blue type (not the clock's amber segments) */
+
+.tw-read{container-type:size;display:flex;flex-direction:column;min-width:0;min-height:0;padding:.3rem .8rem .2rem;background:linear-gradient(180deg,#02070a,#051016);border:1px solid #23414d;box-shadow:inset 0 0 .9rem rgba(0,0,0,.75)}
+.tw-st{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.12em;color:#86a8b9;white-space:nowrap}
+.tw-mtxt{overflow:hidden;text-overflow:ellipsis}
+.tw-state{flex:none;display:inline-flex;align-items:center;gap:.4rem}
+.tw-state .kl{width:.5rem;height:.5rem;background:#0b1820;border:1px solid #35505e}
+.tw[data-state=running] .tw-state{color:#d8f0ff}
+.tw[data-state=running] .tw-state .kl{background:#8fd8ff;border-color:#d8f2ff;box-shadow:0 0 .4rem #59bdf0}
+.tw[data-state=paused] .tw-state{color:#ffd27a}
+.tw[data-state=paused] .tw-state .kl{background:#f5b544;border-color:#ffe2a6}
+.tw[data-state=done] .tw-state{color:#f5b544}
+.tw-digbox{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;container-type:size}
+.tw-dig{flex:none;display:block;min-height:0;font-size:min(78cqh,21cqw);line-height:1;letter-spacing:.02em;color:#9cb7c9}/* 0.6.18: segment readout. Rest and running in the ice-blue family; ghost segments and ghost colon dots in a dim ice-blue. */
+
+.tw-dig.seg7{position:relative}
+.tw-dig.seg7 .ghost{color:#13262f}
+.tw-dig .live .colon::before,.tw-dig .live .colon::after{--cdot:#9cb7c9;--cglow:transparent}
+.tw-dig .ghost .colon::before,.tw-dig .ghost .colon::after{--cdot:#13262f;--cglow:transparent}
+.tw[data-run="1"] .tw-dig .live .colon::before,.tw[data-run="1"] .tw-dig .live .colon::after{--cdot:#eef8ff;--cglow:rgba(120,200,255,.35)}
+.tw[data-st=warn] .tw-dig .live .colon::before,.tw[data-st=warn] .tw-dig .live .colon::after{--cdot:#ffd27a;--cglow:rgba(255,190,80,.3)}
+.tw[data-st=crit] .tw-dig .live .colon::before,.tw[data-st=crit] .tw-dig .live .colon::after{--cdot:#ff8a73;--cglow:rgba(255,110,90,.3)}
+.tw[data-st=done] .tw-dig .live .colon::before,.tw[data-st=done] .tw-dig .live .colon::after{--cdot:#f5b544;--cglow:transparent}
+.tw[data-run="1"] .tw-dig{color:#eef8ff;text-shadow:0 0 .7rem rgba(120,200,255,.35)}
+.tw[data-st=warn] .tw-dig{color:#ffd27a;text-shadow:0 0 .6rem rgba(255,190,80,.3)}
+.tw[data-st=crit] .tw-dig{color:#ff8a73;text-shadow:0 0 .6rem rgba(255,110,90,.3)}
+.tw[data-st=done] .tw-dig{color:#f5b544;animation:twpulse 1.2s ease-in-out infinite}
+@keyframes twpulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.tw[data-st=done] .tw-dig{animation:none}}/* A: one wide panel. Left: readout over START · RESET · NOTE. Right (behind a hairline): MODE, MINUTES, PULSE, STYLE. */
+
+html[data-pro="1"][data-layout=standard] .tw{grid-template-columns:minmax(0,22.5rem) minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr));grid-template-areas:"read mode" "read min" "read pulse" "act sty";
+  background:linear-gradient(#1c2e28,#1c2e28) no-repeat calc(.75rem + 22.5rem + .5rem) .55rem / 1px calc(100% - 1.1rem)}/* narrower panels (A on a 1321 deck): the same controls, a little tighter */
+
+@container tw (max-width:46rem){
+  .tw{column-gap:.75rem;padding:.5rem .6rem}
+  .tgl{width:4.3rem;letter-spacing:.08em}
+  .tg{gap:.4rem}.tgb{gap:.25rem}
+  .kb{padding:0 .45rem;gap:.35rem}
+  .tg-gap{width:.35rem}}/* WAVE: a fixed low-resolution canvas, only shown while a pulse plays; CALM: one soft glow breathes in and out */
+
+.tw-wave{position:fixed;inset:0;width:100%;height:100%;z-index:9998;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:screen}
+.tw-wave.on{opacity:1}/* Music Station is narrower beside the timer; its dim "LED bars · Idle" source tag goes (no room) */
+
+/* 0.6.17: on narrow decks (1321) the Music Station title column is ~59 px, too narrow for "Nothing playing".
+   While idle it shows IDLE there (a whole word, no mid-word ellipsis), and the idle source line drops to YOUTUBE (golf.js) so it no longer runs under 0:00. */
+
+/* 0.6.18: at 0 the timer readout box alternates 00:00 with the NOTE (or TIME'S UP), in sharp bold type sized to fit the box. Steady note under reduced motion. */
+
+.tw-digbox{position:relative}
+.tw-msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:0 .5rem;box-sizing:border-box;overflow:hidden;overflow-wrap:anywhere;font-family:var(--mono);font-weight:700;line-height:1.08;letter-spacing:.06em;text-transform:uppercase;color:#ffd27a;text-shadow:0 0 .5rem rgba(255,190,80,.35)}
+.tw[data-st=done] .tw-msg{display:flex;animation:twmsgon 2.4s steps(1,end) infinite}
+.tw[data-st=done] .tw-dig{animation:twdigoff 2.4s steps(1,end) infinite}
+.tw-read.tw-done{cursor:pointer}
+@keyframes twdigoff{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes twmsgon{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tw[data-st=done] .tw-dig{animation:none;opacity:0}.tw[data-st=done] .tw-msg{animation:none;opacity:1}}/* 0.6.20 (Kar Page): CRUDE (CL=F, NYMEX WTI front month): CL + FUT sticker in the ES futures style, then CONTRACT / EXCHANGE / LAST TRADE cells */
+
+html[data-pro="1"] .tp-clf{margin-left:1.3rem}
+/* ---------- 0.7.2 · FUT · CME GLOBEX: a small steel-blue sticker tab on the tape's top edge, about a third of the way across (0.7.1 had a full frame in the row that ate a third of the ticker).
+   Absolute, so the tape height and the ticker lane are untouched; it sits in the band above the ticker digits and the gap over the tape. ---------- */
+html[data-pro="1"][data-layout=standard] .grid>.tape{overflow:visible}
+html[data-pro="1"][data-layout=standard] .tape .tp-track{overflow:hidden;clip-path:inset(0)}
+.tp-gx{--fc:#62c4ff;position:absolute;left:33.3%;top:0;transform:translateY(-58%);z-index:8;box-sizing:border-box;height:max(13px,.92rem);display:flex;align-items:center;gap:.38rem;padding:0 .42rem 0 0;white-space:nowrap;line-height:1;
+  font-family:var(--mono);text-transform:uppercase;color:var(--fc);background:#010403;border:1px solid color-mix(in srgb,var(--fc) 60%,#000);box-shadow:0 0 .35rem color-mix(in srgb,var(--fc) 25%,transparent);pointer-events:auto;cursor:default}
+.tf-tag{align-self:stretch;display:flex;align-items:center;font-style:normal;font-weight:700;font-size:max(8px,.5rem);letter-spacing:.1em;padding:0 .3rem;color:#04101a;background:var(--fc)}
+.tf-st{font-style:normal;font-weight:700;font-size:max(8.5px,.54rem);letter-spacing:.08em;color:var(--fc)}
+.tf-hr{font-size:max(8px,.5rem);letter-spacing:.06em;color:color-mix(in srgb,var(--fc) 70%,#9ab 30%)}
+.tf-cd{font-weight:700;font-size:max(8.5px,.54rem);letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#e3f4ff}
+.tp-gx[data-st=day]{--fc:#62c4ff}
+.tp-gx[data-st=overnight]{--fc:#4f9bd6}
+.tp-gx[data-st=late]{--fc:#7fb4e6}
+.tp-gx[data-st=break]{--fc:#6f8fb0;border-style:dashed}
+.tp-gx[data-st=closed]{--fc:#52677a;box-shadow:none}
+.tp-gx[data-st=closed] .tf-cd{color:#9db3c4}
+.tp-gx.tf-soon .tf-cd{animation:tpbreathe 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tp-gx.tf-soon .tf-cd{animation:none}}
+/* phones: same sticker on the top edge of the sticky session strip; the hours drop on narrow screens */
+html[data-layout=mobile] .tape .tp-frame .tp-gx{position:absolute;left:33.3%;top:0;transform:translateY(-50%);grid-column:auto;grid-row:auto;width:auto;height:1.05rem;padding:0 .4rem 0 0;gap:.36rem;flex-direction:row;box-shadow:none}
+html[data-layout=mobile] .tape .tp-frame .tp-gx .tf-hr{display:none}
+
+/* 0.7.2: world clock slot temperature, right-aligned in the header row before the slot number */
+.wwx{display:inline-flex;align-items:center;margin-left:auto;flex:none;font-family:var(--mono);font-size:max(9px,.62rem);letter-spacing:.03em;color:#9fd8c4;white-space:nowrap;line-height:1;font-variant-numeric:tabular-nums;padding-right:1.7rem}
+.wwx[hidden]{display:none}
+.wwx[data-t=cold]{color:#6cc4ff}.wwx[data-t=mild]{color:#efe4c8}.wwx[data-t=warm]{color:#f5b544}   /* 0.7.3 temperature colour */
+.wwx .wx-ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em;margin-right:.3em;overflow:visible;color:#cfe3ee}
+.wwx .wx-ic .wx-sun,.wwx .wx-ic .wx-bolt{stroke:#f5b544}
+.wwx .wx-ic .wx-moon{stroke:#9fb6d6}
+html[data-layout=mobile] .wwx{padding-right:0;font-size:.7rem}
+
+/* =====================================================================
+   0.7.4 TIMER: the 05 TIMER becomes a sibling rack unit of the military World Radio: same matte olive powder-coated faceplate,
+   stencil labels, flat corner screws, model plate strip (OMA · TM-0005 · INTERVAL TIMER) with READY / RUN / PULSE lamps,
+   the countdown in the same smoked VFD glass with seven-segment digits, and piano-key groups (MODE, RUN, MINUTES, PULSE, OUTPUT)
+   with START as the hero key. Strip, glass and key row share the radio's heights and baselines.
+   ===================================================================== */
+html[data-pro="1"][data-layout=standard] .tw.twm{container-type:size;container-name:tm;
+  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"st st st st st" "read read read note note" "mo rn mn pu ou";column-gap:.6rem;row-gap:.36rem;padding:.34rem .9rem .42rem;position:absolute;
+  font-family:var(--mono);color:#d9dcc4;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(255,255,255,.025) 0 .5px,transparent .8px) 0 0/3px 3px,
+    radial-gradient(circle at 70% 60%,rgba(0,0,0,.08) 0 .5px,transparent .8px) 1px 1px/4px 4px,
+    linear-gradient(180deg,#46503a 0,#3c4533 8%,#343d2c 60%,#2c3426 100%);
+  box-shadow:inset 0 1px 0 rgba(226,232,200,.16),inset 0 -.6rem .9rem -.5rem rgba(0,0,0,.55),inset 0 -1px 0 #12160e}
+.twm .tw-strip{grid-area:st;display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-width:0;padding-bottom:.26rem;
+  border-bottom:1px solid rgba(0,0,0,.5);box-shadow:0 1px 0 rgba(226,232,200,.07);text-shadow:0 -1px 0 rgba(0,0,0,.7),0 1px 0 rgba(226,232,200,.08)}
+.twm .tw-lamps{display:flex;gap:.8rem;flex:none}
+.twm .tw-lamp{display:inline-flex;align-items:center;gap:.3rem;font-family:BSS,"Arial Narrow",var(--mono);font-size:max(7.5px,.5rem);letter-spacing:.22em;color:#8f977f;
+  text-shadow:0 -1px 0 rgba(0,0,0,.7),0 1px 0 rgba(226,232,200,.08);transition:color .2s}
+.twm .tw-lamp i{width:.4rem;height:.4rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a4030,#1b1f15);box-shadow:inset 0 0 1px #000,0 0 0 1px rgba(0,0,0,.55)}
+.twm .tw-lamp.on{color:#eef0dc}
+.twm .tw-lamp[data-l=ready].on i{background:radial-gradient(circle at 35% 30%,#e8ffd8,#7fe39a 55%,#2d7a45);box-shadow:0 0 .4rem #7fe39a,0 0 0 1px rgba(0,0,0,.6)}
+.twm .tw-lamp[data-l=run].on i{background:radial-gradient(circle at 35% 30%,#eafff6,#74f4d0 55%,#1d8a6c);box-shadow:0 0 .4rem #74f4d0,0 0 0 1px rgba(0,0,0,.6)}
+.twm .tw-lamp[data-l=pulse].on i{background:radial-gradient(circle at 35% 30%,#fff1d0,#ffb03a 55%,#a3620a);box-shadow:0 0 .4rem #ffb03a,0 0 0 1px rgba(0,0,0,.6)}
+
+/* smoked VFD glass */
+.twm .tw-read{grid-area:read;padding:.22rem .7rem .18rem;background:linear-gradient(180deg,#0b0d0e,#050607 60%,#070809);
+  border:1px solid #060805;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 .3rem .7rem rgba(0,0,0,.95),0 1px 0 rgba(226,232,200,.07)}
+.twm .tw-st{font-family:BSS,"Arial Narrow",var(--mono);font-size:max(7.5px,.52rem);letter-spacing:.2em;color:#7fc7b2}
+.twm .tw-state .kl{background:#0a1512;border-color:#2d4a40}
+.twm .tw-dig{color:#74f4d0;text-shadow:0 0 .45rem rgba(116,244,208,.4)}
+.twm .tw-dig.seg7 .ghost{color:#0e2a22}
+.twm .tw-dig .live .colon::before,.twm .tw-dig .live .colon::after{--cdot:#74f4d0;--cglow:rgba(116,244,208,.35)}
+.twm .tw-dig .ghost .colon::before,.twm .tw-dig .ghost .colon::after{--cdot:#0e2a22;--cglow:transparent}
+.twm[data-run="1"] .tw-dig{color:#a8ffe6;text-shadow:0 0 .7rem rgba(116,244,208,.5)}
+.twm[data-run="1"] .tw-dig .live .colon::before,.twm[data-run="1"] .tw-dig .live .colon::after{--cdot:#a8ffe6;--cglow:rgba(116,244,208,.4)}
+.twm[data-st=warn] .tw-dig{color:#ffd27a;text-shadow:0 0 .6rem rgba(255,190,80,.3)}
+.twm[data-st=crit] .tw-dig{color:#ff8a73;text-shadow:0 0 .6rem rgba(255,110,90,.3)}
+.twm[data-st=done] .tw-dig{color:#f5b544}
+
+/* NOTE: a recessed plate beside the glass */
+.twm .tw-act{display:contents}
+.twm .tw-nbox{grid-area:note;align-self:center;height:2.2rem;background:#040805;border:1px solid #10140c;box-shadow:inset 0 1px 3px rgba(0,0,0,.95),0 1px 0 rgba(226,232,200,.07)}
+.twm .tw-nbox:hover{border-color:#5d674f}
+.twm .tw-nlab{font-family:BSS,"Arial Narrow",var(--mono);font-size:max(8px,.56rem);letter-spacing:.2em;color:#d6d9bf;border-right-color:#2a3122}
+.twm .tw-note{color:#e6e3cc}
+.twm .tw-note::placeholder{color:#6f7a62}
+
+/* key row: groups with stencil labels above, like the radio */
+.twm{display:grid}
+html[data-pro="1"][data-layout=standard] .tw.twm{grid-template-columns:auto auto auto auto auto;justify-content:space-between}
+html[data-pro="1"][data-layout=standard] .tw.twm{grid-template-rows:auto minmax(0,1fr) auto}
+.twm .tw-modes,.twm .tg,.twm .tw-slot{align-self:end}
+.twm .tg,.twm .tw-modes{display:flex;flex-direction:column;align-items:stretch;gap:.2rem;min-width:0}
+.twm .tw-modes{grid-template-columns:none}
+.twm .tgl{width:auto;text-align:center;font-family:BSS,"Arial Narrow",var(--mono);font-size:max(7.5px,.5rem);letter-spacing:.26em;color:#d6d9bf;white-space:nowrap;
+  padding-bottom:.12rem;border-bottom:1px solid #5d674f;box-shadow:0 1px 0 rgba(0,0,0,.45);text-shadow:0 -1px 0 rgba(0,0,0,.7),0 1px 0 rgba(226,232,200,.08)}
+.twm .tgb{display:flex;align-items:flex-end;gap:.22rem;min-width:0;flex:none}
+.twm .tg-run .tgb,.twm .tw-act{}
+
+/* piano keys */
+.twm .kb{position:relative;height:1.5rem;min-width:1.7rem;padding:0 .34rem;gap:.26rem;font-size:max(7px,.5rem);font-weight:700;letter-spacing:.08em;
+  background:linear-gradient(180deg,#f1eedb 0,#ddd9c0 42%,#c4c0a6 100%);color:#1d2317;border:1px solid #0c0f09;
+  box-shadow:inset 0 1px 0 #fbf9ec,inset 0 -2px 0 rgba(0,0,0,.22),0 2px 0 #0a0d07,0 3px 4px rgba(0,0,0,.5)}
+.twm .kb .kl{width:.34rem;height:.34rem;background:#7d8168;border:0;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
+.twm .kb:hover:not(:disabled){background:linear-gradient(180deg,#fbf9ec 0,#e8e4cc 42%,#cfcaae 100%);color:#0f140b;border-color:#0c0f09}
+.twm .kb[aria-pressed=true]{background:linear-gradient(180deg,#e2dfc9 0,#cbc7af 42%,#b3af97 100%);color:#0f140b;border-color:#0c0f09;box-shadow:inset 0 1px 2px rgba(0,0,0,.35),0 1px 0 #0a0d07}
+.twm .kb[aria-pressed=true] .kl{background:#2fbf8a;border:0;box-shadow:0 0 .3rem #3fd8a4}
+.twm .kb[aria-pressed=true]:hover:not(:disabled){background:linear-gradient(180deg,#eae7d3 0,#d4d0b8 42%,#bcb8a0 100%);color:#0f140b}
+.twm .kb:disabled{color:#6d7259;background:linear-gradient(180deg,#b9b7a2 0,#a5a48f 45%,#92917d 100%);border-style:solid;border-color:#0c0f09;opacity:.72;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 0 #0a0d07}
+.twm .kb:disabled .kl{opacity:.5}
+.twm .kb[aria-pressed=true]:disabled{color:#2c3324;background:linear-gradient(180deg,#cfcdb8 0,#bbb9a3 45%,#a7a590 100%);border-color:#0c0f09}
+.twm .kb svg{width:.7rem;height:.7rem}
+/* PULSE + OUTPUT: olive keys like the radio's SELECT / FUNCTION */
+.twm .tg-pulse .kb,.twm .tg-sty .kb{background:linear-gradient(180deg,#5a6549 0,#434c36 45%,#333b29 100%);color:#ecebd6;
+  box-shadow:inset 0 1px 0 rgba(230,236,206,.22),inset 0 -2px 0 rgba(0,0,0,.35),0 2px 0 #0a0d07,0 3px 4px rgba(0,0,0,.5)}
+.twm .tg-pulse .kb .kl,.twm .tg-sty .kb .kl{background:#2a3122}
+.twm .tg-pulse .kb:hover:not(:disabled),.twm .tg-sty .kb:hover:not(:disabled){background:linear-gradient(180deg,#677356 0,#4d5740 45%,#3a4330 100%);color:#fff}
+.twm .tg-pulse .kb[aria-pressed=true],.twm .tg-sty .kb[aria-pressed=true]{background:linear-gradient(180deg,#4a5340 0,#38402e 45%,#2a3122 100%);color:#fff;box-shadow:inset 0 1px 2px rgba(0,0,0,.5),0 1px 0 #0a0d07}
+.twm .tg-pulse .kb[aria-pressed=true] .kl,.twm .tg-sty .kb[aria-pressed=true] .kl{background:#9dffb0;box-shadow:0 0 .3rem #6fe89a}
+.twm .tg-pulse .kb:disabled,.twm .tg-sty .kb:disabled{color:#8d957c}
+/* RUN: dark olive transport keys, START the hero */
+.twm .tg-run .kb{background:linear-gradient(180deg,#2f372a 0,#1f251b 45%,#141810 100%);color:#ecebd6;border-color:#070905;
+  box-shadow:inset 0 1px 0 rgba(230,236,206,.18),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 0 #050703,0 3px 4px rgba(0,0,0,.55)}
+.twm .tg-run .kb:hover:not(:disabled){background:linear-gradient(180deg,#3a4333 0,#272e22 45%,#1a1f15 100%);color:#fff}
+.twm .kb.kb-go{min-width:4.6rem;height:calc(1.5rem + .28rem);color:#9dffb0;border-color:#2f6b4c}
+.twm .kb.kb-go:hover:not(:disabled){color:#d4ffe6;border-color:#5fd39a}
+.twm .kb.kb-go[data-run="1"]{color:#ffd27a;border-color:#8a6a2a;background:linear-gradient(180deg,#3a3426 0,#26221a 45%,#181510 100%)}
+.twm .kb.kb-go:disabled{color:#6f7a62}
+.twm .kb.kb-alert,.twm .kb.kb-alert:hover:not(:disabled){color:#1a1205;background:linear-gradient(180deg,#ffd27a,#f5b544 60%,#d99a2c);border-color:#3a2a08}
+.twm .kb:focus-visible,.twm .tw-sw:focus-visible,.twm .tw-nbox:focus-within{outline:2px solid #ffd27a;outline-offset:2px}
+/* the old guarded switch stays in the DOM (same role, arrows, disabled state) but only as its focus ring target: the two MODE keys replace its look */
+.twm .tw-sw{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);opacity:0}
+.twm .tw-modes{position:relative}
+.twm .tw-modes:has(.tw-sw:focus-visible) .tgb{outline:2px solid #ffd27a;outline-offset:2px}
+.twm .tw-laps{font-size:max(7px,.5rem);color:#cfe6d8;align-self:center;padding:0 .2rem}
+.twm .tw-modes{grid-area:mo}.twm .tg-run{grid-area:rn}.twm .tw-slot{grid-area:mn}.twm .tg-pulse{grid-area:pu}.twm .tg-sty{grid-area:ou}
+html[data-pro="1"][data-layout=standard] .tw.twm{grid-template-columns:auto auto minmax(0,1.35fr) minmax(0,1fr) auto;justify-content:stretch;column-gap:.7rem}
+.twm .tgb{justify-content:center}
+
+/* 0.7.4 TIMER fit: groups keep their natural width; compact keys (state shown by the lit lamp + brighter face, small lamps) so all five groups fit one row at 1024-1920 */
+.twm .tg,.twm .tw-modes,.twm .tw-slot{min-width:max-content}
+html[data-pro="1"][data-layout=standard] .tw.twm{grid-template-columns:max-content max-content max-content max-content max-content;justify-content:space-between;column-gap:.45rem}
+.twm .kb{height:1.65rem;min-width:1.25rem;padding:0 .2rem;gap:.2rem;letter-spacing:.05em}
+.twm .kb .kl{width:.28rem;height:.28rem}
+.twm .tgb{gap:.16rem}
+.twm .kb.kb-go{min-width:4.2rem;height:calc(1.65rem + .28rem)}
+.twm .tw-ml .kt{letter-spacing:.06em}
+@container tm (max-width:44rem){
+  html[data-pro="1"][data-layout=standard] .tw.twm{column-gap:.3rem;padding-left:.7rem;padding-right:.7rem}
+  .twm .kb{padding:0 .14rem;gap:.16rem;letter-spacing:.03em}
+  .twm .tgb{gap:.12rem}
+  .twm .kb.kb-go{min-width:3.6rem}
+}
+/* 0.7.4 TIMER: small tiles (1024-1321): the 7 px font floor stops keys shrinking with the tile, so drop the key lamps and tighten padding */
+@media (max-width:1500px){
+  .twm .kb .kl{display:none}
+  .twm .kb{padding:0 .16rem;gap:.1rem}
+  .twm .tgb{gap:.12rem}
+  html[data-pro="1"][data-layout=standard] .tw.twm{column-gap:.3rem;padding-left:.6rem;padding-right:.6rem}
+}
+@media (max-width:1150px){
+  .twm .kb{padding:0 .1rem;letter-spacing:.02em}
+  .twm .tgb{gap:.09rem}
+  .twm .kb.kb-go{min-width:2.9rem}
+  html[data-pro="1"][data-layout=standard] .tw.twm{column-gap:.22rem;padding-left:.5rem;padding-right:.5rem}
+}
+@media (max-width:1150px){.twm .tg-sty .kb,.twm .tg-pulse .kb{padding:0 .06rem}}
+/* START stays the hero key: wider than its neighbours */
+.twm .kb.kb-go{min-width:4.4rem}
+@media (max-width:1500px){.twm .kb.kb-go{min-width:3.8rem}}
+@media (max-width:1150px){.twm .kb.kb-go{min-width:3.2rem}}
+@media (max-width:1150px){html[data-pro="1"][data-layout=standard] .tw.twm{padding-left:.42rem;padding-right:.42rem}.twm .tw-ml .kt{letter-spacing:.02em}}
+
+/* ---------- 0.7.4 preview4 (Kar Page, 8:46 PM): the blue FUT sticker moves from the top middle to the bottom-left corner of the tape,
+   attached to the bottom edge the way it was attached to the top edge, and thinner. Nothing else in the ticker changes. ---------- */
+html[data-pro="1"][data-layout=standard] .tape>.tp-gx{left:3px;top:auto;bottom:0;transform:translateY(58%);height:max(10px,.68rem);gap:.3rem;padding-right:.34rem}
+html[data-pro="1"][data-layout=standard] .tape>.tp-gx .tf-tag{font-size:max(7px,.44rem);padding:0 .26rem}
+html[data-pro="1"][data-layout=standard] .tape>.tp-gx .tf-st,html[data-pro="1"][data-layout=standard] .tape>.tp-gx .tf-cd{font-size:max(7.5px,.47rem)}
+html[data-pro="1"][data-layout=standard] .tape>.tp-gx .tf-hr{font-size:max(7px,.44rem)}
+
+/* FUT preview (Kar Page, Dec 15, 2026): while the futures DAY session runs (the same hours as NYSE), a green outline around the blue FUT sticker says "open".
+   The sticker itself stays blue, so it does not blend into the green NYSE frame. Other futures states keep the blue look. */
+.tp-gx[data-st=day]{outline:1px solid #2dff7a;outline-offset:1px;box-shadow:0 0 .35rem rgba(45,255,122,.45)}
+
+/* 0.7.7 (Kar Page, Dec 15): after-hours NYSE label was getting lost. Keep the broken warning-tape line he likes, but make its dashes full-strength amber and the tab outline a touch thicker; make AFTER-HOURS / AH ENDS brighter and heavier. After-hours only; pre-market, pre-open and lunch unchanged. */
+.tp-pin-m[data-tone=after].tp-tr::before,.tp-pin-a[data-tone=after].tp-tr::before,.tp-pin-b[data-tone=after].tp-tr::before{background:repeating-linear-gradient(135deg,#ffc23a 0 .22rem,rgba(255,194,58,.3) .22rem .42rem),#010403}
+.tp-pin-m[data-tone=after].tp-tr::after{inset:2px;clip-path:polygon(0 0,100% 0,100% calc(100% - .72rem),calc(100% - .72rem) 100%,0 100%)}
+.tp-fs-m-l[data-tone=after].tp-tr,.tp-fs-a-r[data-tone=after].tp-tr,.tp-fs-b-r[data-tone=after].tp-tr{background:repeating-linear-gradient(0deg,#ffc23a 0 .28rem,rgba(255,194,58,.28) .28rem .5rem)!important;box-shadow:0 0 .4rem rgba(255,194,58,.45)}
+.tp-fs-m-t[data-tone=after].tp-tr,.tp-fs-m-b[data-tone=after].tp-tr,.tp-fs-a-t[data-tone=after].tp-tr,.tp-fs-b-b[data-tone=after].tp-tr{background:repeating-linear-gradient(90deg,#ffc23a 0 .28rem,rgba(255,194,58,.28) .28rem .5rem)!important;box-shadow:0 0 .4rem rgba(255,194,58,.45)}
+.tp-pin-m[data-tone=after] .tp-ps{font-weight:700;color:#ffd35c;text-shadow:0 0 .35rem rgba(255,194,58,.55)}
+.tp-pin-m[data-tone=after] .tp-pv{opacity:1;font-weight:600;color:#ffd35c}
+.tp-pin-a[data-tone=after],.tp-pin-b[data-tone=after]{color:#ffc23a;font-weight:600}
+
+/* 0.7.8 (Kar Page, Dec 15): world clock temperature (C and F) moves off the top line to its own centred line under the currency line, so the city name shows in full; PRO board only */
+html[data-pro="1"][data-layout=standard] .wtile > .wwx{order:5;align-self:center;margin:.12rem 0 0;padding-right:0;font-size:max(9px,.72rem)}
+html[data-pro="1"][data-layout=standard] .wtile > .daybar,html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx) > .daybar{order:6}
+
+/* 0.7.11 (Kar Page, Dec 15): NYSE tab frame 1px thicker in every state; dashed stays dashed, same colours, sharp corners. */
+.tp-pin-m::after{inset:2px;clip-path:polygon(0 0,100% 0,100% calc(100% - .72rem),calc(100% - .72rem) 100%,0 100%)}
+.tp-pin-m[data-tone=after].tp-tr::after{inset:3px;clip-path:polygon(0 0,100% 0,100% calc(100% - .68rem),calc(100% - .68rem) 100%,0 100%)}
+
+/* 0.7.11 (Kar Page, Dec 15): futures OVERNIGHT turns the whole FUT sticker green, with a solid green FUT badge and dark letters. Day session and other futures states unchanged (blue). */
+.tp-gx[data-st=overnight]{--fc:#2dff7a;border-color:color-mix(in srgb,#2dff7a 60%,#000);box-shadow:0 0 .35rem rgba(45,255,122,.35)}
+.tp-gx[data-st=overnight] .tf-cd{color:#d8ffe6}
+.tp-gx[data-st=overnight] .tf-tag{color:#04140a;background:#2dff7a}
+
+/* 0.7.13 (Kar Page, Dec 15): LONDON, FRANKFURT / HONG KONG corner tags as a progress sequence: [current state, filled = on] › [upcoming state, outline in its colour] › [countdown to it].
+   Names spelled out: LONDON, FRANKFURT / HONG KONG. Tags grow leftwards only as far as their content needs; same height, place on the right edge, sharp corners. */
+.tp-pin-a,.tp-pin-b{background:#010403;color:var(--pc);gap:.45rem;padding:0 .45rem 0 .55rem;width:19.6rem;justify-content:flex-end}
+.tp-pin-a::after,.tp-pin-b::after{background:#010403}
+.tp-pin-a .tp-pl,.tp-pin-b .tp-pl{color:color-mix(in srgb,var(--pc) 78%,#fff);padding-right:.45rem;background:linear-gradient(color-mix(in srgb,var(--pc) 60%,#000),color-mix(in srgb,var(--pc) 60%,#000)) right center / 1px 58% no-repeat;display:flex;align-items:center;letter-spacing:.1em;margin-right:auto}
+.tp-pin-a .tp-ps,.tp-pin-b .tp-ps{flex:none;display:flex;align-items:center;gap:.3rem;letter-spacing:.06em;overflow:visible}
+.tp-pin-a .tp-sn,.tp-pin-b .tp-sn{font-weight:700;color:#080302;background:var(--pc);padding:.2rem .34rem .17rem;line-height:1;box-shadow:0 0 .35rem color-mix(in srgb,var(--pc) 45%,transparent)}
+.tp-pin-a .tp-sv,.tp-pin-b .tp-sv{font-weight:600;color:color-mix(in srgb,var(--pn,var(--pc)) 62%,#fff);padding:.16rem .3rem .13rem;line-height:1;outline:1px solid color-mix(in srgb,var(--pn,var(--pc)) 70%,transparent);outline-offset:-1px}
+.tp-pin-a .tp-sx,.tp-pin-b .tp-sx{flex:none;width:.24rem;height:.24rem;border-top:1px solid color-mix(in srgb,var(--pc) 55%,#fff);border-right:1px solid color-mix(in srgb,var(--pc) 55%,#fff);transform:rotate(45deg);margin:0 .02rem}
+.tp-pin-a .tp-pc,.tp-pin-b .tp-pc{font-weight:700;color:color-mix(in srgb,var(--pn,var(--pc)) 30%,#fff);letter-spacing:.04em;padding-left:.42rem;display:flex;align-items:center}
+.tp-pin-a .tp-pc::before,.tp-pin-b .tp-pc::before{content:"›";margin-right:.3rem;font-weight:400;color:color-mix(in srgb,var(--pn,var(--pc)) 70%,#fff)}
+.tp-pin-a.tp-tr .tp-pd,.tp-pin-b.tp-tr .tp-pd{margin-right:0}
+
+/* 0.7.14 (Kar Page, Dec 15): overnight futures sticker reads FUTURES MARKETS · OPEN OVERNIGHT · 3PM–6:30AM PT · countdown LEFT. Same solid green badge with dark letters and green outline; overnight only; hours stay visible on phones. */
+.tp-gx[data-st=overnight] .tf-tag{letter-spacing:.08em;padding:0 .34rem}
+.tp-gx[data-st=overnight] .tf-st{letter-spacing:.06em}
+.tp-gx[data-st=overnight] .tf-hr{letter-spacing:.05em;color:#b9ffd2}
+.tp-gx[data-st=overnight] .tf-cd{letter-spacing:.04em;font-variant-numeric:tabular-nums}
+html[data-layout=mobile] .tape .tp-frame .tp-gx[data-st=overnight] .tf-hr{display:inline}
+/* 0.7.15 (Kar Page, Dec 15): the NYSE tab's countdown was touching the bottom border stripes and its bottom edge looked eaten. The tab is 0.3rem taller with a roomier bottom padding, so the digits sit clear of the frame in every state.
+   On the yellow/black striped tab (tp-tr) the countdown also gets a solid dark backing and a dark outline instead of the amber glow, so it no longer blends into the stripes. Sharp corners. */
+.tp-pin-m{height:3.05rem;padding-bottom:.42rem}
+.tp-pin-m.tp-tr .tp-pc{background:#010403;padding:.06rem .22rem .06rem 0;margin-left:-.02rem;box-shadow:0 0 0 .14rem #010403;text-shadow:1px 0 0 #010403,-1px 0 0 #010403,0 1px 0 #010403,0 -1px 0 #010403}
+
+/* 0.7.15 (Kar Page, Dec 15): the coin's real logo sits in front of its short name on the market bar (BTC, ETH, ADA, ...), in the coin's brand colour with a soft glow, so it reads without the ticker. */
+.tp-l .tp-logo{display:inline-block;width:.98em;height:.98em;margin-right:.32em;vertical-align:-.14em;fill:var(--lc);filter:drop-shadow(0 0 .22rem color-mix(in srgb,var(--lc) 55%,transparent))}
+
+/* NYSE-HK preview (Kar Page, Dec 15, t4898u): the striped NYSE tab (pre-market / after-hours) drops its own left and top frame and joins the main ticker frame, so the main frame's top and left side are the tab's frame. The tab sits in the corner (0,0); only its right and bottom (notched) stripes remain. The content moves 2px up and 2px left of where it was and now clears every border. Open / closed (solid outline) are unchanged. Sharp corners. */
+.tp-pin-m.tp-tr{left:0;top:0;width:calc(10.2rem + 3px);height:calc(3.05rem + 3px);padding:calc(.22rem + 2px) .7rem .42rem calc(.5rem + 2px)}
+.tp-pin-m.tp-tr::before{inset:2px 0 0 2px}
+.tp-pin-m.tp-tr::after{inset:2px 2px 2px 2px}
+.tp-pin-m[data-tone=after].tp-tr::after{inset:2px 3px 3px 2px}
+
+/* NYSE-HK preview (Kar Page, t4898u): LONDON, FRANKFURT / HONG KONG tags fit their content (no fixed 19.6rem slack, so HONG KONG no longer floats away from CLOSED), still growing leftwards from the right edge. Both tags use the same gaps.
+   A thin 1px line runs from the upcoming-state box (OPENS / PRE-OPEN) to the arrow and the countdown, in that state's own colour, so the run reads as one chain. Sharp corners, no pills. */
+.tp-pin-a,.tp-pin-b{width:max-content}
+.tp-pin-a .tp-pl,.tp-pin-b .tp-pl{margin-right:0}
+.tp-pin-a .tp-pc,.tp-pin-b .tp-pc{margin-left:-.45rem;padding-left:.8rem;background:linear-gradient(color-mix(in srgb,var(--pn,var(--pc)) 75%,transparent),color-mix(in srgb,var(--pn,var(--pc)) 75%,transparent)) left center / .8rem 1px no-repeat}
+
+
+/* pre-open amber preview (Kar Page, Dec 15, t4911u): a corner tag (HONG KONG / LONDON, FRANKFURT) that is CLOSED with PRE-OPEN coming up keeps its name and CLOSED box red. The right part, from the small arrow before the PRE-OPEN box through the countdown, turns solid amber, and the tag outline on that side turns solid amber too. No stripes. Over the last hour before pre-open the amber brightens slightly (--pob 0 -> 1, set each second). Colours only: no size, spacing or layout change. Sharp corners. */
+.tp-pin-a[data-po],.tp-pin-b[data-po]{--poa:color-mix(in srgb,#ffc23a,#ffe08a calc(var(--pob,0) * 45%))}
+.tp-pin-a[data-po]::before{background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 80%,#000) 0 57%,var(--poa) 57% 100%)}
+.tp-pin-b[data-po]::before{background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 80%,#000) 0 57%,var(--poa) 57% 100%)}
+.tp-pin-a[data-po] .tp-sx,.tp-pin-b[data-po] .tp-sx{border-color:var(--poa)}
+.tp-pin-a[data-po] .tp-sv,.tp-pin-b[data-po] .tp-sv{color:var(--poa);outline-color:var(--poa)}
+.tp-pin-a[data-po] .tp-pc,.tp-pin-b[data-po] .tp-pc{color:var(--poa);background-image:linear-gradient(var(--poa),var(--poa))}
+.tp-pin-a[data-po] .tp-pc::before,.tp-pin-b[data-po] .tp-pc::before{color:var(--poa)}
+/* last 5 min: the existing crossfade animation on the tag outline would repaint the whole outline; keep the red/amber split steady instead */
+.tp-pin-a[data-po].tp-soon::before,.tp-pin-b[data-po].tp-soon::before{animation:none}
+
+/* clock-sun preview: sunrise / sunset group inside the local-clock LCD, right of the amber seconds. Absolute, so the digits and seconds keep their place. Cool steel-cyan, smaller than the seconds, so it stays secondary to the green time and amber seconds. */
+.lcd-sun{display:none}
+html[data-pro="1"][data-layout=standard] .w-clock .bigclock .lcd .lcd-sun{position:absolute;right:.9rem;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:auto auto;align-items:center;column-gap:.6rem;row-gap:.22rem;padding-left:0;font-family:var(--mono);text-transform:uppercase;white-space:nowrap;pointer-events:none;--sun:#86c3d6;--sun-d:#5d8f9f}
+html[data-pro="1"][data-layout=standard] .w-clock .bigclock .lcd .lcd-sun[hidden]{display:none}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-sun .ls-row{display:contents}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-sun .ls-ic{width:.95rem;height:.95rem;color:var(--sun-d)}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-sun .ls-k{font-size:.62rem;letter-spacing:.1em;color:var(--sun-d);font-weight:500}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-sun b{font-size:.98rem;letter-spacing:.04em;color:var(--sun);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-sun .ls-next{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.2rem;padding-top:.32rem;border-top:1px solid var(--line2);font-size:.62rem;letter-spacing:.1em;text-align:center;color:var(--sun);font-weight:600}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-sun .ls-next .ls-ic{width:.9rem;height:.9rem;color:var(--sun)}
+html[data-pro="1"][data-layout=standard] .w-clock .body.city-mode .lcd-sun{display:none}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-sun .ls-next.two .ls-nt{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;line-height:1.1}
+
+/* ---- 0.7.22 (Kar Page): local clock calendar line brighter + bigger; left-side square 24H / AM-PM toggle (digits a touch smaller to make room) ---- */
+.w-clock .dateline .dmeta{color:#cfe0d8;font-weight:500}
+.w-clock .dateline .dmeta b{color:#f3d48c;font-weight:700}
+html[data-layout=standard] .w-clock .dateline .dmeta{font-size:.72rem;letter-spacing:.15em}
+html[data-layout=standard] .w-clock .dateline .dmeta>span:last-of-type::before{color:#7f9a8f}
+.wap[hidden]{display:none!important}
+.lcd-hf{display:none}
+html[data-pro="1"][data-layout=standard] .w-clock .bigclock .lcd .lcd-hf{display:flex;flex-direction:column;align-self:center;flex:none;gap:0;margin:0 .45rem 0 0;padding:0;border:1px solid var(--line2);background:#030a09;font-family:var(--mono);cursor:pointer;border-radius:0;position:relative;z-index:2}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-hf .hf-c{display:block;min-width:2rem;padding:.28rem .22rem;font-size:.62rem;font-weight:600;letter-spacing:.12em;line-height:1;text-align:center;color:#5f7a70;border-radius:0}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-hf .hf-12{border-top:1px solid var(--line2)}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-hf[data-mode="24"] .hf-24,html[data-pro="1"][data-layout=standard] .w-clock .lcd-hf[data-mode="12"] .hf-12{color:var(--acc-ink);background:var(--acc)}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-hf[data-mode="24"] .hf-12{color:#9fb8ad}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-hf:hover{border-color:var(--acc)}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-hf:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
+html[data-pro="1"][data-layout=standard] .w-clock .digits{font-size:clamp(4.2rem,min(calc(100cqh - 13rem),13.55cqw),10.6rem)}
+html[data-pro="1"][data-layout=standard] .w-clock .bigclock .lcd{gap:.6rem}
+html[data-pro="1"][data-layout=standard] .w-clock .secs{font-size:clamp(1.6rem,calc(min(calc(100cqh - 13rem),12.6cqw) * .383),3.7rem)}
+
+
+/* session-times preview (Kar Page, Dec 15, t4941u): LONDON, FRANKFURT / HONG KONG corner tags show the LA clock time of the upcoming change between the upcoming-state box and the countdown. Same font and size as the tag, coloured like the upcoming-state box but a touch dimmer; the countdown stays the brightest. The thin chain line moves from the countdown onto the time, so the run stays one chain: [OPENS] -- 12:00A -> -5H19M. Sharp corners. */
+.tp-pin-a .tp-pv,.tp-pin-b .tp-pv{display:flex;align-items:center;flex:none;font-style:normal;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--pn,var(--pc)) 50%,#fff);margin-left:-.45rem;padding:.16rem 0 .13rem .8rem;background:linear-gradient(color-mix(in srgb,var(--pn,var(--pc)) 75%,transparent),color-mix(in srgb,var(--pn,var(--pc)) 75%,transparent)) left center / .8rem 1px no-repeat}
+.tp-pin-a .tp-pc,.tp-pin-b .tp-pc{margin-left:-.45rem}
+.tp-pin-a[data-po] .tp-pv,.tp-pin-b[data-po] .tp-pv{color:var(--poa);background-image:linear-gradient(var(--poa),var(--poa))}
+
+
+/* clock-temp preview (Kar Page, Dec 15, t4949u): local weather icon + temperature above the amber seconds; sunrise / sunset block moved left to close the gap after the seconds. */
+.lcd-secw{display:contents}
+.lcd-temp{display:none}
+html[data-pro="1"][data-layout=standard] .w-clock .bigclock .lcd .lcd-secw{position:relative;display:block;flex:none;align-self:flex-end}
+html[data-pro="1"][data-layout=standard] .w-clock .bigclock .lcd .lcd-temp{position:absolute;left:50%;bottom:calc(100% + .45rem);transform:translateX(-50%);display:inline-flex;align-items:center;gap:.32rem;white-space:nowrap;font-family:var(--mono);font-size:.86rem;font-weight:600;letter-spacing:.03em;line-height:1;font-variant-numeric:tabular-nums;color:#9fd8c4;pointer-events:none}
+html[data-pro="1"][data-layout=standard] .w-clock .bigclock .lcd .lcd-temp[hidden]{display:none}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-temp[data-t=cold]{color:#6cc4ff}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-temp[data-t=mild]{color:#efe4c8}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-temp[data-t=warm]{color:#f5b544}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-temp .wx-ic{width:1.25em;height:1.25em;flex:none;overflow:visible;color:#cfe3ee}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-temp .wx-ic .wx-sun,html[data-pro="1"][data-layout=standard] .w-clock .lcd-temp .wx-ic .wx-bolt{stroke:#f5b544}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-temp .wx-ic .wx-moon{stroke:#9fb6d6}
+html[data-pro="1"][data-layout=standard] .w-clock .body.city-mode .lcd-temp{display:none}
+/* close the gap: the sunrise block follows the seconds in normal flow instead of being pinned to the right edge */
+html[data-pro="1"][data-layout=standard] .w-clock .bigclock .lcd .lcd-sun{position:relative;right:auto;top:auto;transform:none;align-self:center;margin-left:1.6rem}
+html[data-pro="1"][data-layout=standard] .w-clock .bigclock .lcd .lcd-temp{bottom:calc(100% + .5rem);gap:.38rem;font-size:.8rem}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-temp .lt-v{display:flex;flex-direction:column;align-items:flex-start;gap:.22rem}
+html[data-pro="1"][data-layout=standard] .w-clock .lcd-temp .wx-ic{width:1.7em;height:1.7em}
+
+/* PREVIEW (Kar Page, Dec 15, 2026): desktop LED market bar sparkline after each quote's change, same design as the phone ticker sparkline. Desktop only, sharp corners. */
+@media (min-width: 761px) {
+  .tape .tp-spark{display:block;flex:none;align-self:center;width:3.6rem;height:1.7rem;margin:0 -.3rem 0 -.2rem;overflow:visible;filter:drop-shadow(0 0 .3rem color-mix(in srgb,currentColor 55%,transparent))}
+  .tape .tp-sparkl{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:miter;stroke-linecap:butt;vector-effect:non-scaling-stroke}
+  .tape .tp-sparkb{stroke:currentColor;stroke-opacity:.55;stroke-width:1;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
+}
+
+/* ===== 0.7.40 (Kar Page, Dec 16, 2026) · futures margin warning clock on the FUT strip. Sharp square corners only. =====
+   Light-show escalation: calm blue + green outline (day) -> amber warning (30 min) -> fast red pulse (last 5 min) -> red overnight-margin window
+   -> dim steel daily break -> dim red weekend closed -> gold dashed Sunday pre-open -> green overnight. */
+.tp-gx[data-tone]{transition:none}
+.tp-gx[data-tone=day]{--fc:#62c4ff;outline:1px solid #2dff7a;outline-offset:1px;box-shadow:0 0 .35rem rgba(45,255,122,.45);border-style:solid}
+.tp-gx[data-tone=overnight]{--fc:#2dff7a;border-color:color-mix(in srgb,#2dff7a 60%,#000);box-shadow:0 0 .35rem rgba(45,255,122,.35);outline:0;border-style:solid}
+.tp-gx[data-tone=overnight] .tf-cd{color:#d8ffe6}
+.tp-gx[data-tone=overnight] .tf-tag{color:#04140a;background:#2dff7a}
+.tp-gx[data-tone=warn]{--fc:#ffc23a;outline:1px solid #ffc23a;outline-offset:1px;border-color:#ffc23a;border-style:solid;box-shadow:0 0 .45rem rgba(255,194,58,.6),0 0 1rem rgba(255,194,58,.25);animation:fm-amber 1.8s ease-in-out infinite}
+.tp-gx[data-tone=warn] .tf-tag{color:#1a1000;background:#ffc23a}
+.tp-gx[data-tone=warn] .tf-st{color:#ffd35c;text-shadow:0 0 .35rem rgba(255,194,58,.6)}
+.tp-gx[data-tone=warn] .tf-hr{color:#ffe2a0}
+.tp-gx[data-tone=warn] .tf-cd{color:#fff3d6}
+.tp-gx[data-tone=final]{--fc:#ff4a3d;outline:1px solid #ff4a3d;outline-offset:1px;border-color:#ff4a3d;border-style:solid;animation:fm-red .5s steps(2,jump-none) infinite}
+.tp-gx[data-tone=final] .tf-tag{color:#fff;background:#ff3b30}
+.tp-gx[data-tone=final] .tf-st{color:#ff6a5e;text-shadow:0 0 .4rem rgba(255,74,61,.8)}
+.tp-gx[data-tone=final] .tf-cd{color:#fff}
+.tp-gx[data-tone=margin]{--fc:#ff5a4e;outline:1px solid #ff5a4e;outline-offset:1px;border-color:#c8584e;border-style:solid;box-shadow:0 0 .5rem rgba(255,74,61,.55)}
+.tp-gx[data-tone=margin] .tf-tag{color:#fff;background:#c8403a}
+.tp-gx[data-tone=margin] .tf-st{color:#ff7a70}
+.tp-gx[data-tone=margin] .tf-hr{color:#f0b0aa}
+.tp-gx[data-tone=margin] .tf-cd{color:#ffe3e0}
+.tp-gx[data-tone=break]{--fc:#8fb4d6;outline:0;border-style:dashed;border-color:#6f8fb0;box-shadow:none}
+.tp-gx[data-tone=break] .tf-cd{color:#d6e6f4}
+.tp-gx[data-tone=closed]{--fc:#c8584e;outline:0;border-style:solid;border-color:color-mix(in srgb,#c8584e 70%,#000);box-shadow:none}
+.tp-gx[data-tone=closed] .tf-tag{color:#1a0605;background:#c8584e}
+.tp-gx[data-tone=closed] .tf-cd{color:#e8b4ae}
+.tp-gx[data-tone=preopen]{--fc:#e8c478;outline:0;border-style:dashed;border-color:#e8c478;box-shadow:0 0 .35rem rgba(232,196,120,.35)}
+.tp-gx[data-tone=preopen] .tf-tag{color:#1a1204;background:#e8c478}
+.tp-gx[data-tone=preopen] .tf-cd{color:#fbe9c4}
+.tp-gx .tf-hr[hidden]{display:none}
+@keyframes fm-amber{0%,100%{box-shadow:0 0 .35rem rgba(255,194,58,.45),0 0 .8rem rgba(255,194,58,.15)}50%{box-shadow:0 0 .7rem rgba(255,194,58,.85),0 0 1.4rem rgba(255,194,58,.4)}}
+@keyframes fm-red{0%{box-shadow:0 0 .25rem rgba(255,59,48,.4);background:#010403}100%{box-shadow:0 0 .9rem rgba(255,59,48,.95),0 0 1.8rem rgba(255,59,48,.5);background:#2a0503}}
+@keyframes fm-flip{0%{filter:brightness(2.2)}100%{filter:brightness(1)}}
+.tp-gx.fm-flip{animation:fm-flip 220ms ease-out}
+@media (prefers-reduced-motion:reduce){
+  .tp-gx[data-tone=warn]{animation:none;box-shadow:0 0 .6rem rgba(255,194,58,.75)}
+  .tp-gx[data-tone=final]{animation:none;background:#2a0503;box-shadow:0 0 .9rem rgba(255,59,48,.9)}
+  .tp-gx.fm-flip{animation:none}
+}
+/* phones: the longer margin labels stay on one line where they fit; allow wrap instead of overflow on very narrow screens */
+html[data-layout=mobile] .tape>.tp-gx[data-tone]{left:4px;max-width:calc(100% - 8px);height:auto;min-height:1.05rem;flex-wrap:wrap;row-gap:.05rem;padding:.04rem .4rem .06rem 0}
+html[data-layout=mobile] .tape>.tp-gx[data-tone] .tf-hr{display:inline}
+html[data-layout=mobile] .tape>.tp-gx[data-tone] .tf-tag{align-self:stretch}
+/* ticker market-status glass (Kar Page, Dec 26, 2026): NYSE, FUTURES, LONDON/FRANKFURT and HONG KONG badges
+   were filled with opaque #010403, and the tape behind them was opaque #010403 too, so the dot-grid
+   background could not show through. Clear those fills, keep each badge outline by masking its
+   coloured ::before down to a 1.5px rim, and let the tape background show only across the middle
+   so the quote lane stays the dark LED bar. */
+html[data-pro="1"][data-layout=standard] .grid>.tape{background:transparent}
+html[data-pro="1"][data-layout=standard] .tape::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0 15rem,#010403 15rem 66.67%,transparent 66.67%)}
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m::after,
+html[data-pro="1"][data-layout=standard] .tape :is(.tp-pin-a,.tp-pin-b)::after{background:transparent}
+html[data-pro="1"][data-layout=standard] .tape :is(.tp-pin-a,.tp-pin-b){background:transparent}
+html[data-pro="1"][data-layout=standard] .tape>.tp-gx{background:transparent}
+html[data-pro="1"][data-layout=standard] .tape :is(.tp-pin-m,.tp-pin-a,.tp-pin-b)::before{padding:1.5px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude}
+
+/* overnight polish (Dec 27, 2026): keep transparent FUTURES tab clear of the tape bottom border, and keep FX world-clock weather rows unclipped */
+html[data-pro="1"][data-layout=standard] .tape>.tp-gx{transform:translateY(100%)}
+html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx){padding-top:.28rem;padding-bottom:.32rem}
+html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx) .w-r{padding-top:.08rem;padding-bottom:.08rem}
+html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx) .wtime{font-size:2.75rem}
+html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx) .wfx{margin:.06rem 0 .04rem;font-size:.94rem}
+html[data-pro="1"][data-layout=standard] .wtile:has(> .wfx) > .wwx{margin-top:.04rem}
+/* polish pass 2 (Dec 27, 2026): give non-FX world clock weather lines (New York, Austin) 2-3 px more room above the tile bottom at 2560x1440 */
+html[data-pro="1"][data-layout=standard] .w-world .wtile:not(:has(> .wfx)) > .wwx{transform:translateY(-4px)}
+
+/* Dec 30, 2026 (Kar Page): the after-hours / pre-market NYSE countdown kept a solid #010403 backing and a matching spread shadow, so the panel interior read black. Clear the backing so the board shows through; keep the dark glyph outline. */
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m.tp-tr .tp-pc{background:transparent;box-shadow:none}
+
+/* Dec 30, 2026 (Kar Page): solid session blocks. One rectangle for London/Frankfurt + Hong Kong,
+   and a solid NYSE block, both filling the tape edge to edge with no gaps around or between.
+   Jade notched corner brackets, thin traces into the board. Square corners. */
+html[data-pro="1"][data-layout=standard] .tape .tp-sess{
+  position:absolute;top:0;right:0;bottom:0;z-index:6;
+  width:26.4rem;display:flex;flex-direction:column;
+  box-sizing:border-box;background:#071210;
+  border:1px solid #1c4a3c;
+  pointer-events:none;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess::before,
+html[data-pro="1"][data-layout=standard] .tape .tp-sess::after,
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m::before{
+  /* corner brackets drawn separately below */
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess::before,
+html[data-pro="1"][data-layout=standard] .tape .tp-sess::after{
+  content:"";position:absolute;width:9px;height:9px;pointer-events:none;z-index:2;
+  border:1.5px solid #3fe0a4;background:transparent;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-a,
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-b{
+  position:relative;left:auto;right:auto;top:auto;bottom:auto;
+  flex:1 1 0;width:auto;height:auto;min-height:0;
+  margin:0;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:flex-start;
+  gap:.55rem;padding:0 .85rem;
+  background:#071210;
+  font-size:.74rem;letter-spacing:.08em;
+  pointer-events:auto;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-a{border-bottom:0}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-b{border-top:0}
+
+/* shorter divider between the two rows, not a gap */
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-b::after{
+  content:"";position:absolute;left:18%;right:18%;top:0;height:1px;inset:auto;
+  background:rgba(63,224,164,.38);z-index:2;pointer-events:none;
+  clip-path:none;
+}
+
+/* status rim inside each row */
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b)::before{
+  content:"";position:absolute;inset:3px;z-index:0;pointer-events:none;
+  padding:1.5px;clip-path:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  box-shadow:none;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-a::after{
+  content:none;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) > *{position:relative;z-index:1}
+
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pl{font-size:.78rem;letter-spacing:.1em}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-sn,.tp-sv,.tp-pv,.tp-pc){font-size:.72rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-sn{padding:.26rem .42rem .22rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-sv{padding:.2rem .38rem .16rem}
+
+/* NYSE solid block, flush to the tape edges, full height */
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m,
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m.tp-tr{
+  left:0;top:0;bottom:0;right:auto;
+  width:13.6rem;height:auto;
+  box-sizing:border-box;
+  padding:.42rem .85rem .42rem .78rem;
+  background:#071210;
+  border:1px solid #1c4a3c;
+  align-items:center;
+  z-index:6;
+  clip-path:none;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m::after{
+  content:"";position:absolute;inset:3px;z-index:0;pointer-events:none;
+  background:transparent;clip-path:none;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 78%,#000);
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m::before{
+  content:"";position:absolute;top:-1px;left:-1px;width:9px;height:9px;
+  inset:auto;z-index:2;pointer-events:none;
+  padding:0;clip-path:none;-webkit-mask:none;mask:none;
+  background:transparent;
+  border:1.5px solid #3fe0a4;border-right:0;border-bottom:0;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m .tp-pl{font-size:1.62rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m .tp-ps{font-size:.7rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m .tp-pv{font-size:.6rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m .tp-pc{font-size:1.28rem;background:transparent;box-shadow:none}
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m > *{position:relative;z-index:1}
+
+/* bottom-right bracket on NYSE via trace host? use outline corner with box-shadow trick avoided.
+   Draw BR bracket as a child trace is wrong. Use background lines. */
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m{
+  background-image:
+    linear-gradient(#3fe0a4,#3fe0a4),
+    linear-gradient(#3fe0a4,#3fe0a4);
+  background-repeat:no-repeat;
+  background-size:9px 1.5px, 1.5px 9px;
+  background-position:right -0px bottom 0, right 0 bottom 0;
+}
+
+/* thin traces from block edges toward the board lines above and below */
+html[data-pro="1"][data-layout=standard] .tape .tp-trace{
+  position:absolute;width:1px;height:11px;background:#1c5343;pointer-events:none;z-index:7;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-trace-up{top:-11px}
+html[data-pro="1"][data-layout=standard] .tape .tp-trace-dn{bottom:-11px}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-trace{left:50%}
+html[data-pro="1"][data-layout=standard] .tape .tp-pin-m .tp-trace{left:50%}
+html[data-pro="1"][data-layout=standard] .tape .tp-trace::after{
+  content:"";position:absolute;left:-1.5px;width:4px;height:4px;background:#3fe0a4;opacity:0;
+}
+html[data-alive="1"][data-pro="1"][data-layout=standard] .tape .tp-trace-up::after{animation:tp-sig-up 3.6s linear infinite}
+html[data-alive="1"][data-pro="1"][data-layout=standard] .tape .tp-trace-dn::after{animation:tp-sig-dn 3.6s linear infinite}
+@keyframes tp-sig-up{0%{top:100%;opacity:0}12%{opacity:.85}80%{opacity:.7}100%{top:-2px;opacity:0}}
+@keyframes tp-sig-dn{0%{top:-2px;opacity:0}12%{opacity:.85}80%{opacity:.7}100%{top:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  html[data-alive="1"] .tape .tp-trace::after{animation:none;opacity:0}
+}
+
+/* Dec 30, 2026: one block, short divider, status accent as a left bar inside each row. */
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b)::before{
+  inset:0 auto 0 0;width:3px;height:auto;
+  padding:0;clip-path:none;
+  -webkit-mask:none;mask:none;
+  background:var(--pc);
+  animation:none!important;
+  box-shadow:none;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b).tp-tr::before{
+  background:repeating-linear-gradient(135deg,#ffc23a 0 3px,rgba(255,194,58,.25) 3px 6px);
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-b::after{
+  left:32%;right:32%;top:0;height:1px;
+  background:rgba(63,224,164,.55);
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-a::after{content:none}
+
+/* wider block so the longer London countdown stays inside, rows share aligned columns */
+html[data-pro="1"][data-layout=standard] .tape .tp-sess{width:30.2rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-a,
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-b{
+  display:grid;
+  grid-template-columns:11.2rem 8.4rem 5.6rem 1fr;
+  align-items:center;
+  column-gap:.45rem;
+  padding:0 .9rem 0 .85rem;
+  overflow:hidden;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pl{justify-self:start}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-ps{justify-self:start}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pv{justify-self:start;margin-left:0}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pc{justify-self:end;margin-left:0}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pl{font-size:.82rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-sn,.tp-sv,.tp-pv,.tp-pc){font-size:.76rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess{width:33.6rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-a,
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-b{
+  grid-template-columns:max-content max-content max-content 1fr;
+  column-gap:.7rem;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pc{justify-self:end}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-a,
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-b{
+  grid-template-columns:10.8rem 8.8rem 5.8rem minmax(5.2rem, 1fr);
+  column-gap:.55rem;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-a,
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-b{padding-right:1.05rem;padding-left:1rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess{width:34.4rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-a,
+html[data-pro="1"][data-layout=standard] .tape .tp-sess .tp-pin-b{padding-right:.95rem;padding-left:.95rem}
+
+/* Dec 30, 2026: shared columns and flexible leader lines across both session rows. */
+html[data-pro="1"][data-layout=standard] .tape .tp-sess{
+ display:grid;
+ grid-template-columns:max-content max-content max-content max-content max-content 1fr;
+ grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+ column-gap:0;row-gap:0;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b){
+ display:grid;grid-column:1 / -1;
+ grid-template-columns:subgrid;
+ column-gap:0;row-gap:0;
+ padding:0 .95rem;
+ white-space:nowrap;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-ps{display:contents}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pl{grid-column:1;grid-row:1;justify-self:stretch;margin:0 .65rem 0 0}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pd{grid-column:2;grid-row:1;justify-self:center;margin:0 .3rem 0 0}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-sn{grid-column:3;grid-row:1;justify-self:stretch;text-align:center;margin:0}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-sx{grid-column:4;grid-row:1;justify-self:center;margin:0 .3rem}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-sv{grid-column:5;grid-row:1;justify-self:stretch;text-align:center;margin:0}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pw{
+ grid-column:6;grid-row:1;
+ display:flex;align-items:center;justify-self:stretch;
+ min-width:0;margin:0;padding:0;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pv{
+ display:flex;flex:1 1 auto;align-items:center;justify-self:stretch;
+ margin:0;padding-left:0;padding-right:0;background-image:none;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pc{
+ display:flex;flex:1 1 auto;align-items:center;justify-self:stretch;justify-content:flex-end;
+ margin:0;padding-left:0;padding-right:0;background-image:none;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pv::before{
+ content:"";flex:1 1 auto;align-self:center;
+ height:1px;margin:0 .45rem;
+ background:color-mix(in srgb,var(--pn,var(--pc)) 75%,transparent);
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pc::before{
+ flex:1 1 auto;align-self:center;
+ display:block;width:auto;height:auto;text-align:right;
+ margin:0 .3rem 0 .45rem;
+ background:linear-gradient(color-mix(in srgb,var(--pn,var(--pc)) 75%,transparent),color-mix(in srgb,var(--pn,var(--pc)) 75%,transparent)) left center / calc(100% - .55rem) 1px no-repeat;
+}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b)[data-po] .tp-pv::before{background:var(--poa)}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b)[data-po] .tp-pc::before{background-image:linear-gradient(var(--poa),var(--poa))}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pv,html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pc{animation:none}
+html[data-alive="1"][data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) :is(.tp-pv,.tp-pc){animation:none}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pv::before{background-image:linear-gradient(color-mix(in srgb,var(--pn,var(--pc)) 75%,transparent),color-mix(in srgb,var(--pn,var(--pc)) 75%,transparent));background-color:transparent;background-repeat:no-repeat;background-position:left center;background-size:100% 1px}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b)[data-po] .tp-pv::before{background-image:linear-gradient(var(--poa),var(--poa))}
+html[data-alive="1"][data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pv::before{animation:tp-lead-a 2s ease-in-out infinite}
+html[data-alive="1"][data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) .tp-pc::before{animation:tp-lead-b 2s ease-in-out infinite}
+@keyframes tp-lead-a{50%{background-size:calc(100% - .25rem) 1px}}
+@keyframes tp-lead-b{50%{background-size:calc(100% - .8rem) 1px}}
+@media (prefers-reduced-motion:reduce){
+ html[data-alive="1"][data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) :is(.tp-pv,.tp-pc)::before{animation:none!important}
+}
+
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) :is(.tp-pv,.tp-pc){min-width:0}
+html[data-pro="1"][data-layout=standard] .tape .tp-sess :is(.tp-pin-a,.tp-pin-b) :is(.tp-pv,.tp-pc)::before{min-width:0;flex-shrink:1}

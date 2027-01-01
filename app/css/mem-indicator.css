@@ -1,0 +1,35 @@
+/* Deck memory indicator, option 1A (installed Dec 23, 2026). Matches the framed industrial jade panels: square corners, thin frame, mono labels. Calm, no animation. */
+.mm{--mmc:var(--acc);--mmcd:var(--acc-d);position:relative;box-sizing:border-box;font-family:var(--mono);color:var(--ink);background:linear-gradient(180deg,#07110f,#050b0a);border:1px solid var(--line2);border-radius:0}
+.mm[data-st=climbing]{--mmc:#b9d7a0;--mmcd:#5d7a4a}
+.mm[data-st=over]{--mmc:var(--amber);--mmcd:var(--amber-d)}
+.mm[data-st=over]{border-color:color-mix(in srgb,var(--amber) 45%,var(--line2))}
+.mm[data-st=na]{--mmc:var(--mut);--mmcd:var(--line2)}
+.mm .mm-k{letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.mm .mm-lamp{width:.32rem;height:.32rem;background:var(--mmc);flex:none}
+.mm .mm-num{font-family:DSEG7,monospace;font-weight:300;color:var(--mmc);line-height:1}
+.mm .mm-unit{letter-spacing:.14em;color:var(--mut)}
+
+/* ---- option 1: small square in the top-right of 01 CLOCK ---- */
+.mm-sq{position:absolute;z-index:3;top:.55rem;right:.7rem;width:6.1rem;height:6.1rem;padding:.3rem .35rem .25rem;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.mm-sq::before,.mm-sq::after{content:"";position:absolute;width:.28rem;height:.28rem;background:var(--line2)}
+.mm-sq::before{left:.22rem;top:.22rem}.mm-sq::after{right:.22rem;bottom:.22rem}
+.mm-sq .mm-hd{align-self:stretch;display:flex;justify-content:space-between;align-items:center;font-size:.46rem;line-height:1}
+.mm-sq .mm-dial{position:absolute;left:50%;top:1.05rem;transform:translateX(-50%);width:4.35rem!important;height:4.35rem!important}
+.mm-sq .mm-sqv{position:absolute;left:0;right:0;top:2.75rem;display:flex;flex-direction:column;align-items:center;gap:.08rem}
+.mm-sq .mm-sqv .mm-num{font-size:.92rem}
+.mm-sq .mm-unit{font-size:.38rem}
+.mm-sq .mm-state{position:absolute;left:0;right:0;bottom:.28rem;text-align:center;font-size:.44rem;letter-spacing:.16em;color:var(--mmc)}
+/* dial */
+.mm-dial{display:block;overflow:visible}
+.mm-ring-out{fill:none;stroke:var(--line2);stroke-width:.8}
+.mm-ring-in{fill:#030807;stroke:var(--line);stroke-width:.6}
+.mm-tick{stroke:var(--mut2);stroke-width:.6}
+.mm-tick.maj{stroke:var(--mut);stroke-width:.9}
+.mm-track{fill:none;stroke:#10241d;stroke-width:3.2}
+.mm-val{fill:none;stroke:var(--mmc);stroke-width:3.2}
+.mm-lim{stroke:var(--amber);stroke-width:1.1;opacity:.85}
+.mm-limtx{font-family:var(--mono);font-size:5px;fill:var(--amber);opacity:.8;letter-spacing:.05em}
+.mm-needle{stroke:var(--ink);stroke-width:1;opacity:.8}
+.mm-hub{fill:var(--panel2);stroke:var(--ink);stroke-width:.7}
+.mm-sq .mm-sqv{top:2.55rem}
+.mm-sq .mm-sqv .mm-num{font-size:1.0rem}

@@ -1,0 +1,40 @@
+/* OmaKarDeck Linux · 0.7.34 phone layout only (Kar Page, Dec 15, 2026): the approved phone LED market ticker under the OMAKARDECK title.
+   Base ticker rules copied from the live web css/mobile.css (0.7.5 mobile finance ticker), then the live web 0.7.34 LED ticker block, verbatim.
+   The ticker element is built by js/mobile-ticker.js (the ticker part of the live web js/mobile.js). Loaded after mobile-0733.css. Desktop never shows .m-tk. */
+/* 0.7.5 · mobile finance ticker: one thin line right under the header, scrolls on its own, swipeable (js/mobile.js). Phone only. */
+.m-tk{display:none}
+@media (max-width: 760px) {
+  html[data-layout] .m-tk{display:block;height:1.5rem;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,#000);margin:0 0 .4rem;white-space:nowrap}
+  html[data-layout] .m-tk::-webkit-scrollbar{display:none}
+  html[data-layout] .m-tk-in{display:inline-flex;height:100%;align-items:center}
+  html[data-layout] .m-tk-row{display:inline-flex;align-items:center}
+  html[data-layout] .m-tk-q{display:inline-flex;align-items:baseline;gap:.35rem;padding:0 .8rem;border-right:1px solid var(--line);font-family:var(--tape);font-size:.72rem;line-height:1.5rem;font-variant-numeric:tabular-nums}
+  html[data-layout] .m-tk-q b{font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.12em;color:var(--amber)}
+  html[data-layout] .m-tk-p{color:var(--ink)}
+  html[data-layout] .m-tk-c{color:var(--mut)}
+  html[data-layout] .m-tk-q[data-dir=up] .m-tk-c{color:#2dff7a}
+  html[data-layout] .m-tk-q[data-dir=dn] .m-tk-c{color:#ff3b30}
+}
+
+/* ===== 0.7.34 (Kar Page, Dec 15, 2026): phone layout only. The finance ticker under the OMAKARDECK title gets the Linux LED market-tape look
+   (near-black glass, inset frame, dot-matrix overlay, amber stencil names, glowing DSEG digits, ▲/▼ and glowing amber squares), a little thicker,
+   and scrolls slowly on its own via transform (js/mobile.js). Reduced motion: still, manually swipeable as before. Desktop never shows .m-tk. ===== */
+@media (max-width: 760px) {
+  html[data-layout] .m-tk{position:relative;height:2.05rem;margin:0 0 .45rem;background-color:#010403;
+    background-image:repeating-linear-gradient(90deg,transparent 0 .17rem,rgba(1,3,2,.42) .19rem .22rem),repeating-linear-gradient(0deg,transparent 0 .18rem,rgba(1,3,2,.42) .18rem .22rem);
+    border:1px solid var(--line2);border-top-color:var(--line2);border-bottom-color:var(--line2);border-radius:0;
+    box-shadow:inset 0 0 0 2px #030807,inset 0 0 0 3px var(--line),inset 0 0 1rem rgba(0,0,0,.9);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 .9rem,#000 calc(100% - .9rem),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 .9rem,#000 calc(100% - .9rem),transparent 100%)}
+  html[data-layout] .m-tk:not(.m-tk-man){overflow-x:auto}
+  html[data-layout] .m-tk-in{height:100%;align-items:center;will-change:transform}
+  html[data-layout] .m-tk-row{align-items:center;height:100%}
+  html[data-layout] .m-tk-q{align-items:center;gap:.42rem;padding:0 0 0 .7rem;border-right:0;font-size:.9rem;line-height:1}
+  html[data-layout] .m-tk-q b{font-family:BSS,var(--sans);font-size:.86rem;font-weight:700;letter-spacing:.12em;color:var(--amber);text-shadow:0 0 .45rem rgba(245,181,68,.55)}
+  html[data-layout] .m-tk-p{font-size:.92rem;letter-spacing:.04em;color:#fff;text-shadow:0 0 .25rem rgba(255,255,255,.8),0 0 .7rem rgba(200,255,235,.5)}
+  html[data-layout] .m-tk-c{display:inline-flex;align-items:center;gap:.26rem;font-size:.78rem;letter-spacing:.03em;text-shadow:0 0 .35rem color-mix(in srgb,currentColor 65%,transparent),0 0 .8rem color-mix(in srgb,currentColor 35%,transparent)}
+  html[data-layout] .m-tk-q[data-dir=up] .m-tk-c{color:#2dff7a}
+  html[data-layout] .m-tk-q[data-dir=dn] .m-tk-c{color:#ff3b30}
+  html[data-layout] .m-tk-tri{display:block;width:.5rem;height:.42rem;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 0 .25rem currentColor)}
+  html[data-layout] .m-tk-q[data-dir=dn] .m-tk-tri{clip-path:polygon(0 0,100% 0,50% 100%)}
+  html[data-layout] .m-tk-sep{display:block;flex:none;width:.3rem;height:.3rem;margin:0 .35rem 0 .75rem;background:var(--amber);box-shadow:0 0 .4rem rgba(245,181,68,.7)}
+}

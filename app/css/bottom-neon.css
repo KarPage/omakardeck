@@ -1,0 +1,54 @@
+/* Dec 30, 2026 (Kar Page): 05 TIMER and 06 WORLD RADIO title bars.
+   1) The hazard mark in front of the titles becomes a readable yellow/black hazard-tape segment, about the title cap
+      height tall and 3.5x as wide, crisp 45-degree stripes, square corners. Same in CALM and ALIVE; bar height and
+      title baseline unchanged (the mark is a flex item centred in the bar).
+   2) In ALIVE the titles, TMR-0005, RAD-0006 and the OFF | STANDBY pill get the header's glass-tube neon, drawn by
+      js/bottom-neon.js in a fixed overlay. The printed words stay in place underneath, unseen while the tubes are lit. */
+
+.w-timer > .ph::before,
+.w-radio > .ph::before {
+  width: 2.8em;
+  height: .78em;
+  max-height: calc(100% - 4px);
+  box-sizing: border-box;
+  border: 1px solid var(--amber-d);
+  border-radius: 0;
+  background: repeating-linear-gradient(-45deg, var(--amber) 0 .2em, #0b0a07 .2em .4em);
+  opacity: .92;
+}
+
+/* ALIVE: printed words hidden only once the tubes are drawn (data-bn-tubes), so a failure leaves the plain look */
+html[data-alive="1"][data-bn-tubes="1"] :is(.w-timer, .w-radio) > .ph :is(.ix, .ttl, .ser) { opacity: 0; }
+html[data-alive="1"][data-bn-tubes="1"] .w-radio > .ph .chip-st,
+html[data-alive="1"][data-bn-tubes="1"] .w-radio > .ph .chip-st::before { color: transparent !important; }
+
+.bn-fx { position: fixed; inset: 0; z-index: 39; pointer-events: none; overflow: hidden; }
+.bn-fx[hidden] { display: none; }
+.bn-bar { position: absolute; left: 0; top: 0; overflow: visible; }
+.bn-bar > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bn-bar path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bn-bar .cast { filter: blur(.8px); }
+/* header recipe: far blur 3.4px at the path opacity .5, near blur 1.1px at .7. Do not multiply them down. */
+.bn-bar .far { filter: blur(3.4px); }
+.bn-bar .near { filter: blur(1.1px); }
+.bn-bar .gw { stroke: var(--nt-gw, #33564b); }
+.bn-bar .gi { stroke: var(--nt-gi, #0c1a16); }
+.bn-bar .gh { stroke: var(--nt-gh, #bfe6d8); }
+.bn-bar :is(.bloom, .far, .near).h-white { stroke: var(--nw-h, #7dffe0); }
+.bn-bar .te.h-white { stroke: var(--nw-e, #8fe9d0); }
+.bn-bar .tb.h-white { stroke: var(--nw-b, #d9fff3); }
+.bn-bar .tc.h-white { stroke: var(--nw-c, #ffffff); }
+.bn-bar :is(.bloom, .far, .near).h-amber { stroke: var(--na-h, #ff9d1c); }
+.bn-bar .te.h-amber { stroke: var(--na-e, #c9780e); }
+.bn-bar .tb.h-amber { stroke: var(--na-b, #ffb52e); }
+.bn-bar .tc.h-amber { stroke: var(--na-c, #fff6da); }
+.bn-bar .haze { stroke: none; }
+.bn-bar .haze.am { fill: rgba(255, 168, 40, .34); filter: blur(1.4px); }
+.bn-bar .pool { position: absolute; top: 1px; bottom: 1px; pointer-events: none;
+  background: radial-gradient(58% 78% at 38% 52%, var(--nt-pool1, rgba(150, 255, 226, .2)), transparent 72%); }
+.bn-bar .pool.am { background: radial-gradient(62% 80% at 55% 50%, var(--nt-poolw, rgba(255, 157, 28, .2)), transparent 74%); }
+/* ALIVE: the printed pill outline would read as an empty box under the tube, so hide only that border */
+html[data-alive="1"][data-bn-tubes="1"] .w-radio > .ph .chip-st { border-color: transparent !important; }
+.bn-bar .sign { animation: bn-hum 4.1s linear infinite; }
+@keyframes bn-hum { 0%, 100% { opacity: 1; } 14% { opacity: .97; } 29% { opacity: .995; } 43% { opacity: .96; } 58% { opacity: .99; } 73% { opacity: .975; } 88% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bn-bar .sign { animation: none; } }

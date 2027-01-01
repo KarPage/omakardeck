@@ -1,0 +1,453 @@
+/* OmaKarDeck Linux: CALM / ALIVE master mode (Dec 26, 2026). CALM adds nothing but the header switch.
+   Everything animated lives in one fixed overlay (.alv-fx, pointer-events none), so no panel can ever shift. */
+.alv-sw{display:none}
+html[data-pro="1"][data-layout=standard] .alv-sw{
+  --a:#5dffd2;flex:none;display:flex;align-items:center;gap:.5rem;height:2.1rem;margin:0;padding:.2rem .5rem .2rem .22rem;box-sizing:border-box;
+  position:relative;border:1px solid var(--acc-d);border-radius:0;background:#050c0a;color:var(--mut);cursor:pointer;
+  font-family:var(--mono);font-size:.55rem;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase;user-select:none;transition:border-color .25s,box-shadow .35s}
+html[data-pro="1"][data-layout=standard] .hd.hd-news{gap:1.2rem}
+html[data-pro="1"][data-layout=standard] .hd .alv-sw + .menu-btn{margin-left:-.5rem}
+.alv-sw:hover{border-color:var(--acc)}
+.alv-sw:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
+.alv-well{display:flex;height:100%;padding:1px;box-sizing:border-box;background:#010302;box-shadow:inset 0 0 0 1px #15251f,0 1px 0 rgba(200,255,232,.07)}
+.alv-k{position:relative;display:flex;align-items:center;justify-content:center;height:100%;width:3.35rem;box-sizing:border-box;padding:0 0 .16rem .14em;
+  background:linear-gradient(180deg,#2b3a35 0,#1c2925 48%,#121c19 100%);box-shadow:inset 0 1px 0 rgba(214,255,240,.3),inset 1px 0 0 rgba(214,255,240,.08),inset 0 -2px 0 #070d0b;transition:box-shadow .09s,background .09s,color .2s}
+.alv-k + .alv-k{margin-left:1px}
+.alv-k > b{font-weight:700;transition:transform .09s}
+/* the half that is thrown sits down in the well; its body stays dark metal, only its light says it is on */
+.alv-sw[aria-checked=false] .alv-k.c,.alv-sw[aria-checked=true] .alv-k.a{background:linear-gradient(180deg,#060b0a 0,#0d1614 60%,#13201c 100%);box-shadow:inset 0 3px 5px #000,inset 2px 0 3px rgba(0,0,0,.7),inset 0 -1px 0 rgba(214,255,240,.1)}
+.alv-sw[aria-checked=false] .alv-k.c > b,.alv-sw[aria-checked=true] .alv-k.a > b{transform:translateY(1px)}
+.alv-k::after{content:"";position:absolute;left:18%;right:18%;bottom:3px;height:2px;background:#22332d}
+.alv-sw[aria-checked=false] .alv-k.c{color:#a9c9bc}
+.alv-sw[aria-checked=false] .alv-k.c::after{background:#3f9a7c}
+.alv-sw[aria-checked=true] .alv-k.a{color:#eafff8;text-shadow:0 0 7px var(--a)}
+.alv-sw[aria-checked=true] .alv-k.a::after{background:#c9fff0;box-shadow:0 0 4px 1px var(--a),0 -3px 11px 2px rgba(63,255,200,.75)}
+html[data-pro="1"][data-layout=standard] .alv-sw[aria-checked=true]{border-color:var(--a);box-shadow:0 0 0 1px rgba(93,255,210,.22),0 0 16px rgba(63,255,200,.4),inset 0 0 10px rgba(63,255,200,.2)}
+.alv-sw .kc{flex:none}
+.alv-sw:active .alv-well{filter:brightness(1.25)}
+html[data-edit] .alv-sw{opacity:.4;pointer-events:none}
+
+/* ---------- overlay ---------- */
+.alv-fx{position:fixed;inset:0;z-index:38;pointer-events:none;overflow:hidden;contain:strict}
+.alv-fx[hidden]{display:none}
+.alv-fx > *{position:absolute;left:0;top:0;box-sizing:border-box}
+.alv-fr{opacity:0;border:1px solid rgba(93,255,210,.75);box-shadow:inset 0 0 26px rgba(63,255,200,.2),0 0 12px rgba(63,255,200,.28)}
+.alv-fr::before,.alv-fr::after{content:"";position:absolute;width:1.4rem;height:1.4rem;border:2px solid #b9ffea}
+.alv-fr::before{left:-1px;top:-1px;border-right:0;border-bottom:0}.alv-fr::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.alv-w{--c:62,255,176;opacity:0;overflow:visible;border:1px solid rgb(var(--c));
+  background:linear-gradient(180deg,rgba(var(--c),.34),rgba(var(--c),.14) 45%,rgba(var(--c),.3));box-shadow:inset 0 0 22px rgba(var(--c),.55),0 0 15px rgba(var(--c),.5)}
+.alv-w[data-c=dn]{--c:255,112,82}.alv-w[data-c=cy]{--c:88,214,255}.alv-w[data-c=am]{--c:255,184,72}
+.alv-w[data-s=soft]{background:linear-gradient(180deg,rgba(var(--c),.16),rgba(var(--c),.06) 50%,rgba(var(--c),.14))}
+.alv-w[data-s=ring]{background:none;box-shadow:0 0 12px rgba(var(--c),.6)}
+.alv-w[data-s=surge]{border-width:2px;background:linear-gradient(0deg,rgba(var(--c),.62),rgba(var(--c),.2) 55%,rgba(var(--c),.1));box-shadow:inset 0 -14px 30px rgba(var(--c),.6),0 0 24px rgba(var(--c),.7)}
+.alv-w[data-s=surge][data-c=dn]{background:linear-gradient(180deg,rgba(var(--c),.62),rgba(var(--c),.2) 55%,rgba(var(--c),.1));box-shadow:inset 0 14px 30px rgba(var(--c),.6),0 0 24px rgba(var(--c),.7)}
+.alv-w > u{display:none;position:absolute;inset:0;overflow:hidden}
+.alv-w[data-s=surge] > u{display:block}
+.alv-w > u > i{position:absolute;top:-20%;bottom:-20%;left:0;width:38%;background:linear-gradient(90deg,transparent,rgba(var(--c),.25) 25%,rgba(240,255,250,.5) 50%,rgba(var(--c),.25) 75%,transparent);transform:translateX(-160%) skewX(-24deg)}
+.alv-secs{display:flex;gap:3px}
+.alv-secs > i{flex:1 1 0;min-width:0;height:100%;background:rgba(63,216,164,.15)}
+.alv-secs > i.on{background:#35c795;box-shadow:0 0 5px rgba(63,255,190,.42)}
+.alv-secs > i.on:nth-child(5n){background:#7dffd9}
+.alv-secs > i.hd,.alv-secs > i.hd:nth-child(5n){background:#f2fffb;box-shadow:0 0 9px 2px rgba(93,255,210,.95)}
+.alv-wave{width:100%;height:30vh;opacity:0;background:linear-gradient(180deg,transparent,rgba(63,255,200,.05) 40%,rgba(63,255,200,.26) 96%,rgba(160,255,232,.5));border-bottom:2px solid #d9fff5;box-shadow:0 5px 26px 4px rgba(93,255,210,.75)}
+.alv-wave::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,8,6,.34) 0 1px,transparent 1px 4px)}
+.alv-veil{width:100%;height:100%;opacity:0;background:#010403}
+
+/* ---------- standing ALIVE dressing on the deck itself (paint only, no geometry) ---------- */
+html[data-alive="1"] .w-markets .chip-st[data-st=live] .lamp,html[data-alive="1"] .sqm-lamp{animation:alv-lamp 1.9s ease-in-out infinite}
+html[data-alive="1"] .w-markets .chip-st[data-st=live]{text-shadow:0 0 8px rgba(93,255,210,.6)}
+html[data-alive="1"] .w-markets .chip-st[data-st=live] .lamp{box-shadow:0 0 8px 2px rgba(93,255,210,.85)}
+html[data-alive="1"] .sqm-lamp{box-shadow:0 0 7px 2px color-mix(in srgb,var(--mc) 75%,transparent)}
+.lsq-row .sqm-g > .alv-heat{display:none}
+@keyframes alv-lamp{0%,100%{opacity:.45}50%{opacity:1}}
+html[data-alive="1"] .wtime .live .colon{--cglow:rgba(93,255,210,.9)}
+html[data-alive="1"] .sqm-fan[data-st=pre],html[data-alive="1"] .sqm-temp[data-st=pre]{--mc:#ffb63e}
+html[data-alive="1"] .sqm-fan[data-st=attn],html[data-alive="1"] .sqm-temp[data-st=attn]{--mc:#ff8f42}
+html[data-alive="1"] .sqm-fan[data-st=warn],html[data-alive="1"] .sqm-temp[data-st=warn]{--mc:#ff5a48}
+html[data-alive="1"] :is(.sqm-fan,.sqm-temp):is([data-st=pre],[data-st=attn],[data-st=warn]) .sqm-g{background:radial-gradient(closest-side,color-mix(in srgb,var(--mc) 42%,transparent),transparent)}
+html[data-alive="1"] .sqm-fan:is([data-st=pre],[data-st=attn],[data-st=warn]) :is(.imp-blade,.imp-shroud,.ring){stroke:var(--mc)}
+html[data-alive="1"] :is(.sqm-fan,.sqm-temp):is([data-st=pre],[data-st=attn],[data-st=warn]) .sqm-g > .alv-heat{display:block;position:absolute;left:0;right:0;bottom:0;top:-4%;width:100%;height:104%;overflow:hidden}
+.alv-heat path{fill:none;stroke:var(--mc);stroke-width:1.5;stroke-linecap:round;opacity:0;animation:alv-heat 2.1s linear infinite}
+.sqm[data-st=attn] .alv-heat path{animation-duration:1.6s}.sqm[data-st=warn] .alv-heat path{animation-duration:1.15s;stroke-width:1.9}
+.alv-heat path:nth-child(2){animation-delay:-.7s}.alv-heat path:nth-child(3){animation-delay:-1.4s}.alv-heat path:nth-child(4){animation-delay:-.35s}.alv-heat path:nth-child(5){animation-delay:-1.05s}.alv-heat path:nth-child(6){animation-delay:-1.75s}
+@keyframes alv-heat{0%{opacity:0;transform:translateY(9px)}30%{opacity:.95}70%{opacity:.55}100%{opacity:0;transform:translateY(-9px)}}
+
+/* ---------- bottom rack: backlit display glass (05 TIMER + 06 WORLD RADIO) ----------
+   Only the inside of the glass is lit: one soft warm envelope per window, z-index -1, below every scale, needle and digit.
+   Bezels, borders and shadows stay exactly as in CALM; nothing amber is drawn on an edge or outside the glass. */
+html[data-alive="1"] .w-radio .hf,html[data-alive="1"] .w-timer .twm{--lv:.8}
+html[data-alive="1"] .w-radio .hf:not([data-st=standby],[data-st=paused],[data-st=error],[data-st=off]),html[data-alive="1"] .w-timer .twm[data-run="1"]{--lv:1}
+html[data-alive="1"] .w-radio :is(.hf-face,.hf-glass),html[data-alive="1"] .w-timer .tw-read{isolation:isolate}
+html[data-alive="1"] .w-timer .tw-read{position:relative}
+html[data-alive="1"] .w-radio :is(.hf-face,.hf-glass)::before,html[data-alive="1"] .w-timer .tw-read::before{content:"";position:absolute;inset:1px;z-index:-1;pointer-events:none;opacity:var(--lv);transition:opacity .5s;animation:alv-lampb 11.3s linear infinite;
+  background:radial-gradient(74% 118% at 50% 66%,rgba(255,150,52,.25) 0,rgba(255,148,50,.215) 25%,rgba(255,146,48,.155) 50%,rgba(255,144,46,.095) 75%,rgba(255,142,44,.055) 100%)}
+html[data-alive="1"] .w-radio .hf-face::before{background:radial-gradient(92% 122% at 50% 92%,rgba(255,156,56,.5) 0,rgba(255,152,52,.4) 22%,rgba(255,148,48,.27) 48%,rgba(255,146,46,.15) 74%,rgba(255,144,44,.07) 100%)}
+/* the lamp holds steady, then once per cycle dips 5 to 8 % for a moment; each window has its own period so they never dip together */
+@keyframes alv-lampb{0%,61%,65.6%,100%{opacity:var(--lv)}61.9%{opacity:calc(var(--lv)*.93)}62.7%{opacity:calc(var(--lv)*.985)}63.5%{opacity:calc(var(--lv)*.95)}}
+html[data-alive="1"] .w-timer .tw-read::before{animation-duration:13.7s;animation-delay:-3s}
+html[data-alive="1"] .w-radio .hf-mtr .hf-face::before{animation-duration:9.4s;animation-delay:-5s}
+html[data-alive="1"] .w-radio .hf-glass ~ .hf-mtr .hf-face::before{animation-duration:12.1s;animation-delay:-1s}
+html[data-alive="1"] .vu-svg .num,html[data-alive="1"] .vu-svg .vlab{fill:#fff3d6}
+html[data-alive="1"] .vu-svg .vc{fill:#a9f0bd}
+html[data-alive="1"] .vu-svg .ndl .nb{stroke:#ff5f3a}
+html[data-alive="1"] .w-radio .rd-dsrc{color:#ffd79a}
+@media (prefers-reduced-motion:reduce){html[data-alive="1"] .w-radio :is(.hf-face,.hf-glass)::before,html[data-alive="1"] .w-timer .tw-read::before{animation:none!important}}
+/* date: a slow light passes through the dot matrix */
+html[data-alive="1"] .w-clock .dm{color:transparent;background:linear-gradient(104deg,var(--acc) 43%,#eafff8 50%,var(--acc) 57%) 125% 0/260% 100%;-webkit-background-clip:text;background-clip:text;animation:alv-date 7s linear infinite}
+@keyframes alv-date{0%{background-position:125% 0;opacity:1}30%{opacity:.8}62%{background-position:-25% 0;opacity:1}82%{opacity:.8}100%{background-position:-25% 0;opacity:1}}
+@media (prefers-reduced-motion:reduce){html[data-alive="1"] .w-clock .dm{animation:none}}
+/* ---------- financial ticker ----------
+   ::before is the backlit frame, ::after the wash. Both sit behind the text and inside the scrolling strip. */
+.alv-rail{display:none}
+html[data-alive="1"] .tape :is(.tp-q,.tp-cell){position:relative;isolation:isolate}
+html[data-alive="1"] .tape .tp-q{--e:93,255,210;outline:0}
+html[data-alive="1"] .tape .tp-q[data-dir=up]{--e:45,255,122}
+html[data-alive="1"] .tape .tp-q[data-dir=dn]{--e:255,92,72}
+html[data-alive="1"] .tape .tp-q::before{content:"";position:absolute;inset:-.34rem -.5rem;z-index:-1;pointer-events:none;border:1px solid rgba(var(--e),.42);border-left:2px solid rgba(var(--e),.95);
+  background:linear-gradient(180deg,rgba(var(--e),.13),rgba(var(--e),.02) 42%,rgba(var(--e),.1));box-shadow:inset 0 0 12px rgba(var(--e),.12)}
+html[data-alive="1"] .tape :is(.tp-q,.tp-cell)::after{content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;opacity:0;border:1px solid rgb(var(--aw,88,214,255));
+  background:linear-gradient(180deg,rgba(var(--aw,88,214,255),.44),rgba(var(--aw,88,214,255),.16) 48%,rgba(var(--aw,88,214,255),.38));box-shadow:inset 0 0 14px rgba(var(--aw,88,214,255),.5),0 0 9px rgba(var(--aw,88,214,255),.55)}
+html[data-alive="1"] .tape .tp-q::after{inset:-.34rem -.5rem}
+html[data-alive="1"] .tape .tp-cell{--e:93,255,210;border-color:rgba(var(--e),.4);background:linear-gradient(180deg,rgba(var(--e),.12),rgba(6,16,12,.72) 46%,rgba(var(--e),.08));box-shadow:inset 0 1px 0 rgba(var(--e),.34)}
+html[data-alive="1"] .tape .tp-cell[data-tone=up]{--e:45,255,122}
+html[data-alive="1"] .tape .tp-cell[data-tone=dn]{--e:255,92,72}
+html[data-alive="1"] .tape .tp-cell:is([data-tone=warn],[data-tone=hot]){--e:255,190,72}
+html[data-alive="1"] .tape .tp-cell .tp-cl{color:#b4cdc2}
+html[data-alive="1"] .tape .tp-cell[data-tone=dim] .tp-cv{color:#d3e8de}
+/* big movers: solid edge on the side the price is heading, plus a slow diagonal sheen */
+html[data-alive="1"] .tape .tp-q[data-big="1"]::before{border-color:rgba(var(--e),.85);
+  background:linear-gradient(112deg,transparent 42%,rgba(var(--e),.38) 50%,transparent 58%) 130% 0/260% 100% no-repeat,linear-gradient(0deg,rgba(var(--e),.4),rgba(var(--e),.05) 62%);box-shadow:inset 0 -3px 0 rgb(var(--e)),0 0 10px rgba(var(--e),.5);animation:alv-sheen 3.4s linear infinite}
+html[data-alive="1"] .tape .tp-q[data-big="1"][data-dir=dn]::before{background:linear-gradient(112deg,transparent 42%,rgba(var(--e),.38) 50%,transparent 58%) 130% 0/260% 100% no-repeat,linear-gradient(180deg,rgba(var(--e),.4),rgba(var(--e),.05) 62%);box-shadow:inset 0 3px 0 rgb(var(--e)),0 0 10px rgba(var(--e),.5)}
+@keyframes alv-sheen{0%{background-position:130% 0,0 0}70%,100%{background-position:-30% 0,0 0}}
+/* session rails: a runner in the rail's own state colour */
+html[data-alive="1"] .tape .tp-fs{--rc:var(--fm);box-shadow:0 0 .75rem 1px color-mix(in srgb,var(--rc) 78%,transparent)}
+html[data-alive="1"] .tape .tp-fs[data-s=a]{--rc:var(--fa)}html[data-alive="1"] .tape .tp-fs[data-s=b]{--rc:var(--fb)}
+html[data-alive="1"] .tape .alv-rail{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.alv-rail > i{position:absolute;left:0;top:0;width:24%;height:100%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--rc) 45%,#fff) 72%,#fff 92%,transparent);animation:alv-runx 3.4s linear infinite}
+.tp-fs[data-s=a] .alv-rail > i{animation-delay:-1.1s}.tp-fs[data-s=b] .alv-rail > i{animation-delay:-2.2s}
+:is(.tp-fs-m-l,.tp-fs-a-r,.tp-fs-b-r) .alv-rail > i{width:100%;height:55%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--rc) 45%,#fff) 72%,#fff 92%,transparent);animation-name:alv-runy}
+@keyframes alv-runx{from{transform:translateX(-100%)}to{transform:translateX(417%)}}
+@keyframes alv-runy{from{transform:translateY(-100%)}to{transform:translateY(182%)}}
+html[data-alive="1"] .tape :is(.tp-pin .tp-sn,.tp-pin-m .tp-ps,.tp-gx .tf-tag){animation:alv-pill 2.6s ease-in-out infinite}
+html[data-alive="1"] .tape :is(.tp-pin .tp-sv,.tp-gx .tf-st){animation:alv-pill 2.6s ease-in-out -1.3s infinite}
+html[data-alive="1"] .tape .tp-pin .tp-sn{box-shadow:0 0 9px 1px color-mix(in srgb,var(--pc) 75%,transparent)}
+@keyframes alv-pill{50%{opacity:.66}}
+html[data-alive="1"] .tape .tp-sx{animation:alv-arrow 1.3s ease-in-out infinite}
+@keyframes alv-arrow{0%,100%{translate:-1px 0;opacity:.55}50%{translate:1.5px 0;opacity:1}}
+html[data-alive="1"] .tape :is(.tp-pin-a,.tp-pin-b) :is(.tp-pv,.tp-pc){animation:alv-link 2s ease-in-out infinite}
+@keyframes alv-link{50%{background-size:.55rem 1px}}
+@media (prefers-reduced-motion:reduce){html[data-alive="1"] .tape .tp-q::before,html[data-alive="1"] .tape :is(.tp-sn,.tp-sv,.tp-ps,.tf-tag,.tf-st,.tp-sx,.tp-pv,.tp-pc),.alv-rail > i{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.alv-heat path,html[data-alive="1"] .sqm-lamp,html[data-alive="1"] .w-markets .chip-st[data-st=live] .lamp{animation:none!important}.alv-heat path{opacity:.6}}
+
+/* ---------- 02 world clocks: box in box in box ----------
+   ::before is the standing recessed frame, ::after the flash. Both are out of flow and behind the text, so nothing moves. */
+html[data-alive="1"][data-layout=standard] .w-world,html[data-alive="1"][data-layout=standard] .w-world :is(.w-r,.wfx,.wwx),html[data-alive="1"][data-layout=standard] .w-world .wtile{isolation:isolate}
+html[data-alive="1"][data-layout=standard] .w-world :is(.w-r,.wfx,.wwx){position:relative;inset:auto}
+html[data-alive="1"][data-layout=standard] .w-world :is(.w-r,.wfx,.wwx)::before,html[data-alive="1"][data-layout=standard] .w-world :is(.w-r,.wfx,.wwx,.wtile)::after,html[data-alive="1"][data-layout=standard] .w-world::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;box-sizing:border-box}
+html[data-alive="1"][data-layout=standard] .w-world .wfx::before,html[data-alive="1"][data-layout=standard] .w-world .wfx::after{inset:-.2rem 0}
+html[data-alive="1"][data-layout=standard] .w-world .wwx::before,html[data-alive="1"][data-layout=standard] .w-world .wwx::after{inset:-.2rem -.7rem}
+html[data-alive="1"][data-layout=standard] .w-world :is(.wfx,.wwx)::before{border:1px solid #2c4a40;background:linear-gradient(180deg,#02070a,#06120f);box-shadow:inset 0 1px 5px rgba(0,0,0,.9),0 1px 0 rgba(200,255,232,.06)}
+html[data-alive="1"][data-layout=standard] .w-world .w-r::before{opacity:.5;border:1px solid rgba(93,255,210,.5);box-shadow:inset 0 0 9px rgba(63,255,200,.2)}
+html[data-alive="1"][data-layout=standard] .w-world :is(.w-r,.wfx,.wwx,.wtile)::after,html[data-alive="1"][data-layout=standard] .w-world::after{--b:var(--bw,93,255,210);opacity:0}
+html[data-alive="1"][data-layout=standard] .w-world :is(.w-r,.wfx,.wwx)::after{border:1px solid rgb(var(--b));
+  background:linear-gradient(112deg,transparent 45%,rgba(240,255,250,.55) 50%,transparent 55%) 125% 0/260% 100% no-repeat,linear-gradient(180deg,rgba(var(--b),.5),rgba(var(--b),.2) 42%,rgba(var(--b),.2) 58%,rgba(var(--b),.46));
+  box-shadow:inset 0 0 10px rgba(var(--b),.5),0 0 9px 1px rgba(var(--b),.7)}
+html[data-alive="1"][data-layout=standard] .w-world .wtile::after{background:linear-gradient(180deg,rgba(var(--b),.2),rgba(var(--b),.1) 50%,rgba(var(--b),.2));box-shadow:inset 0 0 20px rgba(var(--b),.3)}
+html[data-alive="1"][data-layout=standard] .w-world::after{background:rgba(var(--b),.13)}
+.alv-w[data-s=rim]{background:none;box-shadow:0 0 9px rgba(var(--c),.5)}
+.alv-w[data-s=unit]{background:none;border-width:2px;box-shadow:0 0 22px 2px rgba(var(--c),.6),inset 0 0 12px rgba(var(--c),.35)}
+.alv-w[data-c=mint]{--c:93,255,210}
+/* time: the light runs along the frame and leaves the middle dark, so unlit segments never show up against it */
+html[data-alive="1"][data-layout=standard] .w-world .w-r::after{background:linear-gradient(180deg,rgba(var(--b),.42),rgba(var(--b),.07) 26%,rgba(var(--b),.07) 74%,rgba(var(--b),.42));box-shadow:inset 0 0 9px rgba(var(--b),.55),0 0 10px 1px rgba(var(--b),.75)}
+
+/* ---------- 01 system squares: gauge zone and readout zone are two separate boxes; every square has its own standing motion ---------- */
+.lsq-row :is(.alv-sq,.alv-eq){display:none}
+html[data-alive="1"] .lsq-row :is(.alv-sq,.alv-eq){display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html[data-alive="1"] .lsq-row :is(.sqm-g,.sqm-val){isolation:isolate}
+html[data-alive="1"] .lsq-row :is(.sqm-g,.sqm-val)::after{--b:var(--bw,93,255,210);content:"";position:absolute;inset:-1px -3px;z-index:-1;pointer-events:none;opacity:0;border:1px solid rgb(var(--b));background:linear-gradient(180deg,rgba(var(--b),.4),rgba(var(--b),.1) 34%,rgba(var(--b),.1) 66%,rgba(var(--b),.36));box-shadow:inset 0 0 7px rgba(var(--b),.45),0 0 7px rgba(var(--b),.6)}
+html[data-alive="1"] .lsq-row .sqm-num{text-shadow:0 0 6px color-mix(in srgb,var(--mc) 55%,transparent)}
+/* temp */
+html[data-alive="1"] .lsq-row .sqm-temp .arc-v{stroke-width:5.6;filter:drop-shadow(0 0 2px var(--mc));animation:alv-glow 2.8s ease-in-out infinite}
+html[data-alive="1"] .lsq-row .sqm-temp .tk{stroke:#5f8c7b}html[data-alive="1"] .lsq-row .sqm-temp .tk.maj{stroke:#c4e8da}
+.alv-sq .zd{opacity:.42}.alv-sq .zd.on{opacity:1;filter:drop-shadow(0 0 1.3px currentColor)}
+.alv-sq .z0{fill:#5dffd2;color:#5dffd2}.alv-sq .z1{fill:#d8f08a;color:#d8f08a}.alv-sq .z2{fill:#ffb63e;color:#ffb63e}.alv-sq .z3{fill:#ff5a48;color:#ff5a48}
+html[data-alive="1"] .lsq-row .sqm-temp .ndl{stroke:#fff;stroke-width:1.7}
+.alv-sq .tip{stroke:#ffb35c;stroke-width:2.1;stroke-linecap:round;filter:drop-shadow(0 0 1.8px #ff9a3c)}
+html[data-alive="1"] .lsq-row .sqm-temp :is(.ndl,.tip){transform-origin:38px 35px;animation:alv-tremor 1.7s linear infinite}
+@keyframes alv-tremor{0%,100%{transform:rotate(0)}13%{transform:rotate(.35deg)}27%{transform:rotate(-.2deg)}41%{transform:rotate(.5deg)}58%{transform:rotate(-.5deg)}72%{transform:rotate(.15deg)}86%{transform:rotate(-.35deg)}}
+@keyframes alv-glow{50%{opacity:.8}}
+/* fan */
+.alv-sq .air{fill:none;stroke:#d9fff2;stroke-width:1.9;stroke-linecap:round;opacity:.75;transform-origin:32px 32px;animation:alv-spin 2.3s linear infinite}
+.alv-sq .hub{fill:var(--mc);filter:drop-shadow(0 0 3px var(--mc));animation:alv-glow 1.9s ease-in-out infinite}
+html[data-alive="1"] .lsq-row .sqm-fan .arc-v{filter:drop-shadow(0 0 1.6px var(--mc))}
+@keyframes alv-spin{to{transform:rotate(360deg)}}
+/* disk */
+html[data-alive="1"] .lsq-row .sqm-disk .rk.on{filter:drop-shadow(0 0 1.4px rgba(63,255,190,.7))}
+/* load: the wave replaces the 2 s step bars while ALIVE */
+html[data-alive="1"] .lsq-row .sqm-load .mx-fill{opacity:0}
+.alv-eq{color:var(--mc)}
+/* battery: light climbs the lit cells to the present level; quick and bright while charging, slow while held on AC */
+html[data-alive="1"] .lsq-row .sqm-batt:is([data-pwr=ac],[data-pwr=chg]) .bat-cell.on{--t:2.6s;animation:alv-flow var(--t) linear infinite;animation-delay:calc(var(--i)*var(--t)*.075 - var(--t))}
+html[data-alive="1"] .lsq-row .sqm-batt[data-pwr=chg] .bat-cell.on{--t:1.35s}
+html[data-alive="1"] .lsq-row .sqm-batt[data-pwr=chg] .bat-cell.alv-last{filter:drop-shadow(0 0 3px #7dffd9)}
+@keyframes alv-flow{0%,34%,100%{fill:#2fb98b}10%{fill:#eafff8}20%{fill:#6dffd0}}
+.alv-sq :is(.nub,.bolt){display:none}
+html[data-alive="1"] .lsq-row .sqm-batt:is([data-pwr=ac],[data-pwr=chg]) :is(.nub,.bolt){display:block}
+.alv-sq .nub{fill:#7dffd9;filter:drop-shadow(0 0 3px #5dffd2);animation:alv-glow 1.6s ease-in-out infinite}
+.alv-sq .bolt{fill:#fff6d8;stroke:#04100c;stroke-width:1.8;paint-order:stroke;stroke-linejoin:round}
+html[data-alive="1"] .lsq-row .sqm-batt:is([data-pwr=ac],[data-pwr=chg]) .sqm-st{color:#a8ffe4;text-shadow:0 0 6px rgba(93,255,210,.8)}
+/* memory */
+html[data-alive="1"] .lsq-row .sqm-mem .seg.on{filter:drop-shadow(0 0 1.5px rgba(63,255,190,.75));animation:alv-seg 4.8s linear infinite;animation-delay:calc(var(--i)*.09s - 4.8s)}
+@keyframes alv-seg{0%,16%,100%{stroke:var(--mc)}7%{stroke:#c9fff0}}
+@media (prefers-reduced-motion:reduce){html[data-alive="1"] .lsq-row :is(.arc-v,.ndl,.tip,.air,.hub,.nub,.bat-cell.on,.seg.on){animation:none!important}html[data-alive="1"] .lsq-row .alv-eq{display:none}html[data-alive="1"] .lsq-row .sqm-load .mx-fill{opacity:1}}
+
+/* ---------- 01 date header: TODAY (mint) and YEAR (gold) tracks. The plain line underneath keeps its place, only unseen while the tracks show ---------- */
+html[data-alive="1"][data-alv-day="1"][data-layout=standard] .w-clock .dmeta{opacity:0}
+.alv-day{display:flex;flex-direction:column;justify-content:space-between;font:600 .66rem/1 var(--mono);letter-spacing:.07em;white-space:nowrap;text-transform:uppercase}
+.alv-day .row{--k:93,255,210;--hot:#f2fffb;display:grid;grid-template-columns:11.7rem minmax(0,1fr) 6rem;align-items:center;gap:.7rem;height:calc(50% - 1px)}
+.alv-day .row.y{--k:255,184,62;--hot:#fff8e2}
+.alv-day b{font-weight:600}
+.alv-day .l{color:#d6e8df}.alv-day .y .l{color:#f3d48c}
+.alv-day .v{text-align:right;color:rgb(var(--k))}
+.alv-day em{font-style:normal;font-weight:700;color:var(--hot);text-shadow:0 0 6px rgba(var(--k),.8)}
+.alv-day .t{display:flex;gap:1px;height:100%;max-height:.8rem;box-sizing:border-box;padding:2px;text-decoration:none;background:#020706;border:1px solid rgba(var(--k),.5);box-shadow:inset 0 1px 3px #000,0 0 5px rgba(var(--k),.16)}
+.alv-day .t > i{flex:1 1 0;min-width:0;background:rgba(var(--k),.13)}
+.alv-day .t > i.on{background:rgba(var(--k),.82)}
+.alv-day .t > i.tip{background:var(--hot);box-shadow:0 0 6px 2px rgba(var(--k),.95);animation:alv-glow 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.alv-day .t > i.tip{animation:none}}
+
+/* ---------- top bar: tube-lit strip and glass neon. The printed words stay in place underneath, unseen while the tubes are lit ---------- */
+html[data-alive="1"][data-alv-top="1"][data-layout=standard] .hd :is(.brand,.stamp){opacity:0}
+html[data-alive="1"][data-alv-top="1"][data-layout=standard] .hd{border-color:rgba(93,255,210,.45);box-shadow:inset 0 .8rem .9rem -.75rem rgba(93,255,210,.42),inset 0 -.8rem .9rem -.75rem rgba(93,255,210,.32),0 0 1.3rem rgba(63,255,200,.2)}
+html[data-alive="1"][data-alv-top="1"][data-layout=standard] .hd .nitem{color:#ffc65c;text-shadow:none}
+.alv-top{overflow:visible}
+.alv-top > *{position:absolute}
+.alv-top > svg{inset:0;width:100%;height:100%;overflow:visible}
+.alv-top path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.alv-top .edge{left:0;right:0;height:2px;background:linear-gradient(90deg,#fff,#a8ffe6 12%,#5dffd2 50%,#a8ffe6 88%,#fff);box-shadow:0 0 4px rgba(93,255,210,.85),0 0 12px 1px rgba(63,255,200,.3)}
+.alv-top .edge.t{top:-1px}.alv-top .edge.b{bottom:-1px}
+.alv-top .pool{top:2px;bottom:2px;background:radial-gradient(50% 58% at 34% 54%,rgba(150,255,226,.2),transparent),radial-gradient(42% 58% at 78% 54%,rgba(18,245,154,.2),transparent)}
+.alv-top .pool.am{background:radial-gradient(50% 60% at 50% 50%,rgba(255,157,28,.2),transparent)}
+.alv-top .rail{fill:#3d5a50}.alv-top .rail-s{fill:#000;opacity:.75}
+.alv-top .cast{filter:blur(.8px)}
+.alv-top .far{filter:blur(3.4px)}.alv-top .near{filter:blur(1.1px)}
+.alv-top .trim .far,.alv-top .trim .near,.alv-top .news .far{opacity:.3}
+.alv-top .sign{animation:alv-hum 3.7s linear infinite}
+@keyframes alv-hum{0%,100%{opacity:1}11%{opacity:.965}23%{opacity:.995}38%{opacity:.955}52%{opacity:.99}67%{opacity:.97}81%{opacity:1}90%{opacity:.96}}
+.alv-top .room{inset:0;overflow:hidden}
+.alv-top .room > i{position:absolute;inset:0;opacity:0}
+.alv-top .dark{background:#000403}
+.alv-top .flash{background:linear-gradient(180deg,rgba(230,255,247,.75),rgba(120,255,218,.28) 45%,rgba(230,255,247,.6))}
+.alv-top .room > .beam{right:auto;width:22%;background:linear-gradient(90deg,transparent,rgba(160,255,232,.28) 40%,rgba(245,255,252,.75) 52%,rgba(160,255,232,.28) 62%,transparent);transform:translateX(-120%)}
+@media (prefers-reduced-motion:reduce){.alv-top .sign{animation:none}}
+
+/* ===================================================================================================================
+   Dec 26, 2026 - theme-aware ALIVE + theme palette polish (Kar Page: neon stays mint when the theme changes; orange washed out,
+   red bleeding, other themes lagging). Paint only: no geometry changes, CALM / ALIVE stay 0 px apart.
+   ALIVE colours are tokens; every theme re-points them, so a theme switch recolours the neon, rails and tracks instantly.
+   Market up / down colours (green / red) are semantic and never follow the theme.
+   =================================================================================================================== */
+html{
+  --alv-rgb:93,255,210;        /* theme accent light used by neutral ALIVE flashes, rails and tracks */
+  --alv-lit:#5dffd2; --alv-lit2:#7dffd9; --alv-hot:#f2fffb; --alv-peak:#d9fff2;
+  --alv-rail-off:rgba(63,216,164,.15); --alv-rail-on:#35c795; --alv-rail-on5:#7dffd9;
+  --alv-day-rgb:93,255,210; --alv-day-hot:#f2fffb;
+  --alv-year-rgb:255,184,62; --alv-year-hot:#fff8e2; --alv-year-l:#f3d48c;
+  --alv-fr:rgba(93,255,210,.75); --alv-fr-in:rgba(63,255,200,.2); --alv-fr-out:rgba(63,255,200,.28); --alv-fr-tick:#b9ffea;
+  --alv-wf-line:#2c4a40; --alv-wf-a:#02070a; --alv-wf-b:#06120f; --alv-wr-line:rgba(93,255,210,.5); --alv-wr-in:rgba(63,255,200,.2);
+  --alv-hd-line:rgba(93,255,210,.45); --alv-hd-in1:rgba(93,255,210,.42); --alv-hd-in2:rgba(93,255,210,.32); --alv-hd-out:rgba(63,255,200,.2);
+  --alv-sw:#5dffd2; --alv-sw-rgb:93,255,210; --alv-sw-glow:63,255,200; --alv-sw-txt:#eafff8; --alv-sw-bar:#c9fff0;
+  --alv-wave-rgb:63,255,200; --alv-wave-soft:160,255,232; --alv-wave-edge:#d9fff5;
+  --nt-edge-t:#fff; --nt-edge-m:#a8ffe6; --nt-edge-c:#5dffd2; --nt-edge-glow:93,255,210; --nt-edge-far:63,255,200;
+  --nt-pool1:rgba(150,255,226,.2); --nt-pool2:rgba(18,245,154,.2); --nt-poolw:rgba(255,157,28,.2);
+  --nt-rail:#3d5a50; --nt-gw:#33564b; --nt-gi:#0c1a16; --nt-gh:#bfe6d8;
+  --nt-flash:linear-gradient(180deg,rgba(230,255,247,.75),rgba(120,255,218,.28) 45%,rgba(230,255,247,.6));
+  --nt-beam:linear-gradient(90deg,transparent,rgba(160,255,232,.28) 40%,rgba(245,255,252,.75) 52%,rgba(160,255,232,.28) 62%,transparent);
+  --nt-run-a:#ffb52e; --nt-run-b:#5dffd2;
+  --nw-e:#8fe9d0; --nw-b:#d9fff3; --nw-c:#ffffff; --nw-h:#7dffe0;   /* OMAKAR */
+  --ng-e:#14cf86; --ng-b:#2bffac; --ng-c:#e2fff1; --ng-h:#12f59a;   /* DECK (the <em> half) */
+  --na-e:#c9780e; --na-b:#ffb52e; --na-c:#fff6da; --na-h:#ff9d1c;   /* NEWS FEED + hazard bracket */
+  --nm-e:#1b9d7a; --nm-b:#5dffd2; --nm-c:#f0fffa; --nm-h:#3fffc8;   /* trim rails + control rings */
+  --sq-flow1:#2fb98b; --sq-flow2:#eafff8; --sq-flow3:#6dffd0; --sq-nub:#7dffd9; --sq-nub-g:#5dffd2; --sq-chg:#a8ffe4; --sq-chg-g:rgba(93,255,210,.8);
+  --sq-seg:#c9fff0; --sq-air:#d9fff2; --sq-tk:#5f8c7b; --sq-tkm:#c4e8da; --sq-z0:#5dffd2; --sq-disk:rgba(63,255,190,.7); --sq-mem:rgba(63,255,190,.75);
+  --tp-e:93,255,210; --tp-cl:#b4cdc2; --tp-cv:#d3e8de;
+}
+/* CLEAR / WHITE: crisp ice-white and cool-silver tubes */
+html[data-theme=clear]{
+  --alv-rgb:226,238,244; --alv-lit:#e6f0f5; --alv-lit2:#d6e6ee; --alv-hot:#ffffff; --alv-peak:#f4f9fb;
+  --alv-rail-off:rgba(214,230,238,.14); --alv-rail-on:#c3d6df; --alv-rail-on5:#eef6fa;
+  --alv-day-rgb:222,236,243; --alv-day-hot:#ffffff;
+  --alv-fr:rgba(222,236,243,.75); --alv-fr-in:rgba(200,224,236,.16); --alv-fr-out:rgba(200,224,236,.24); --alv-fr-tick:#f4fbff;
+  --alv-wf-line:#34424a; --alv-wf-a:#030608; --alv-wf-b:#081014; --alv-wr-line:rgba(222,236,243,.5); --alv-wr-in:rgba(200,224,236,.16);
+  --alv-hd-line:rgba(222,236,243,.45); --alv-hd-in1:rgba(222,236,243,.36); --alv-hd-in2:rgba(222,236,243,.26); --alv-hd-out:rgba(200,224,236,.18);
+  --alv-sw:#e6f0f5; --alv-sw-rgb:226,238,244; --alv-sw-glow:200,224,236; --alv-sw-txt:#ffffff; --alv-sw-bar:#f4fbff;
+  --alv-wave-rgb:200,224,236; --alv-wave-soft:226,240,248; --alv-wave-edge:#f4fbff;
+  --nt-edge-t:#fff; --nt-edge-m:#dceaf1; --nt-edge-c:#bcd3de; --nt-edge-glow:214,232,240; --nt-edge-far:190,214,226;
+  --nt-pool1:rgba(226,240,248,.2); --nt-pool2:rgba(190,214,226,.18);
+  --nt-rail:#4a5960; --nt-gw:#46545b; --nt-gi:#0d1214; --nt-gh:#d6e4ea;
+  --nt-flash:linear-gradient(180deg,rgba(255,255,255,.75),rgba(206,228,238,.28) 45%,rgba(255,255,255,.6));
+  --nt-beam:linear-gradient(90deg,transparent,rgba(214,232,240,.28) 40%,rgba(255,255,255,.8) 52%,rgba(214,232,240,.28) 62%,transparent);
+  --nt-run-b:#cfe2ea;
+  --nw-e:#a9c3cf; --nw-b:#e3eef3; --nw-c:#ffffff; --nw-h:#cfe4ee;
+  --ng-e:#7f9dab; --ng-b:#c4d9e2; --ng-c:#f6fbfd; --ng-h:#a9c9d8;
+  --nm-e:#8fabb8; --nm-b:#d2e3ea; --nm-c:#ffffff; --nm-h:#b9d4e0;
+  --sq-flow1:#8aa3ae; --sq-flow2:#ffffff; --sq-flow3:#d2e4ec; --sq-nub:#d6e6ee; --sq-nub-g:#bcd3de; --sq-chg:#e6f0f5; --sq-chg-g:rgba(214,232,240,.8);
+  --sq-seg:#f4fbff; --sq-air:#eef6fa; --sq-tk:#6b7c84; --sq-tkm:#d6e4ea; --sq-z0:#cfe2ea; --sq-disk:rgba(200,224,236,.7); --sq-mem:rgba(200,224,236,.75);
+  --tp-e:214,232,240; --tp-cl:#bcc9ce; --tp-cv:#e2eaee;
+}
+/* ORANGE: blazing amber-orange tubes; NEWS FEED turns warm ivory-gold so it stays separate from the orange sign */
+html[data-theme=amber]{
+  --alv-rgb:255,154,46; --alv-lit:#ff9a2e; --alv-lit2:#ffb45c; --alv-hot:#fff4e2; --alv-peak:#ffe6c4;
+  --alv-rail-off:rgba(255,140,26,.16); --alv-rail-on:#ff8a14; --alv-rail-on5:#ffb454;
+  --alv-day-rgb:255,146,32; --alv-day-hot:#fff3de;
+  --alv-year-rgb:255,214,130; --alv-year-hot:#fffaf0; --alv-year-l:#ffe3ad;
+  --alv-fr:rgba(255,150,40,.78); --alv-fr-in:rgba(255,130,20,.2); --alv-fr-out:rgba(255,130,20,.3); --alv-fr-tick:#ffd9a6;
+  --alv-wf-line:#4a3522; --alv-wf-a:#070503; --alv-wf-b:#120b05; --alv-wr-line:rgba(255,150,40,.52); --alv-wr-in:rgba(255,130,20,.2);
+  --alv-hd-line:rgba(255,150,40,.5); --alv-hd-in1:rgba(255,140,26,.4); --alv-hd-in2:rgba(255,140,26,.3); --alv-hd-out:rgba(255,130,20,.22);
+  --alv-sw:#ff9a2e; --alv-sw-rgb:255,154,46; --alv-sw-glow:255,130,20; --alv-sw-txt:#fff4e2; --alv-sw-bar:#ffe2b8;
+  --alv-wave-rgb:255,130,20; --alv-wave-soft:255,184,100; --alv-wave-edge:#ffe6c4;
+  --nt-edge-t:#fff6ea; --nt-edge-m:#ffc27a; --nt-edge-c:#ff9418; --nt-edge-glow:255,146,32; --nt-edge-far:255,120,10;
+  --nt-pool1:rgba(255,160,60,.22); --nt-pool2:rgba(255,120,10,.2); --nt-poolw:rgba(255,226,170,.2);
+  --nt-rail:#5e4630; --nt-gw:#5a4634; --nt-gi:#160f09; --nt-gh:#e8d3ba;
+  --nt-flash:linear-gradient(180deg,rgba(255,244,226,.75),rgba(255,160,60,.3) 45%,rgba(255,244,226,.6));
+  --nt-beam:linear-gradient(90deg,transparent,rgba(255,170,70,.3) 40%,rgba(255,248,236,.8) 52%,rgba(255,170,70,.3) 62%,transparent);
+  --nt-run-a:#ffe2b0; --nt-run-b:#ff9418;
+  --nw-e:#e0640a; --nw-b:#ff8f1a; --nw-c:#fff1dc; --nw-h:#ff7a0a;
+  --ng-e:#ff9a22; --ng-b:#ffc060; --ng-c:#fffaf0; --ng-h:#ffa32e;
+  --na-e:#d9a64a; --na-b:#ffe3a8; --na-c:#fffdf6; --na-h:#ffd27e;
+  --nm-e:#d8700e; --nm-b:#ffa033; --nm-c:#fff3e0; --nm-h:#ff8a14;
+  --sq-flow1:#c96a10; --sq-flow2:#fff4e2; --sq-flow3:#ffb45c; --sq-nub:#ffb45c; --sq-nub-g:#ff9418; --sq-chg:#ffd2a0; --sq-chg-g:rgba(255,146,32,.8);
+  --sq-seg:#ffe2b8; --sq-air:#ffe6c4; --sq-tk:#8a6a48; --sq-tkm:#f0d6b4; --sq-z0:#ffb454; --sq-disk:rgba(255,150,40,.7); --sq-mem:rgba(255,150,40,.75);
+  --tp-e:255,154,46; --tp-cl:#cdbfae; --tp-cv:#ece0d2;
+}
+/* RED: razor-sharp ruby tubes, tight glow; NEWS FEED in warm gold so red never stacks on red */
+html[data-theme=red]{
+  --alv-rgb:255,70,58; --alv-lit:#ff463a; --alv-lit2:#ff6a5c; --alv-hot:#fff0ee; --alv-peak:#ffd2cc;
+  --alv-rail-off:rgba(255,60,48,.16); --alv-rail-on:#f0342a; --alv-rail-on5:#ff7568;
+  --alv-day-rgb:255,64,52; --alv-day-hot:#fff0ee;
+  --alv-year-rgb:255,200,96; --alv-year-hot:#fff8e6; --alv-year-l:#f6d79a;
+  --alv-fr:rgba(255,64,52,.78); --alv-fr-in:rgba(255,48,36,.16); --alv-fr-out:rgba(255,48,36,.26); --alv-fr-tick:#ffb8b0;
+  --alv-wf-line:#46302e; --alv-wf-a:#070404; --alv-wf-b:#110807; --alv-wr-line:rgba(255,64,52,.52); --alv-wr-in:rgba(255,48,36,.16);
+  --alv-hd-line:rgba(255,64,52,.5); --alv-hd-in1:rgba(255,52,40,.36); --alv-hd-in2:rgba(255,52,40,.26); --alv-hd-out:rgba(255,48,36,.2);
+  --alv-sw:#ff463a; --alv-sw-rgb:255,70,58; --alv-sw-glow:255,48,36; --alv-sw-txt:#fff0ee; --alv-sw-bar:#ffc8c2;
+  --alv-wave-rgb:255,48,36; --alv-wave-soft:255,120,106; --alv-wave-edge:#ffd6d0;
+  --nt-edge-t:#fff2f0; --nt-edge-m:#ff8a7e; --nt-edge-c:#ff3a2e; --nt-edge-glow:255,58,46; --nt-edge-far:255,36,26;
+  --nt-pool1:rgba(255,80,66,.2); --nt-pool2:rgba(255,40,30,.18); --nt-poolw:rgba(255,206,120,.18);
+  --nt-rail:#5c3c38; --nt-gw:#583e3b; --nt-gi:#150b0a; --nt-gh:#e6cfcc;
+  --nt-flash:linear-gradient(180deg,rgba(255,240,238,.72),rgba(255,80,66,.28) 45%,rgba(255,240,238,.58));
+  --nt-beam:linear-gradient(90deg,transparent,rgba(255,110,96,.28) 40%,rgba(255,246,244,.8) 52%,rgba(255,110,96,.28) 62%,transparent);
+  --nt-run-a:#ffd68a; --nt-run-b:#ff3a2e;
+  --nw-e:#d81f18; --nw-b:#ff3b2f; --nw-c:#fff0ee; --nw-h:#ff2a20;
+  --ng-e:#ff4a3c; --ng-b:#ff8478; --ng-c:#ffffff; --ng-h:#ff5246;
+  --na-e:#d4a03c; --na-b:#ffd98a; --na-c:#fffdf4; --na-h:#ffcc66;
+  --nm-e:#c8241c; --nm-b:#ff4a3c; --nm-c:#fff0ee; --nm-h:#ff3026;
+  --sq-flow1:#b8261e; --sq-flow2:#fff0ee; --sq-flow3:#ff7568; --sq-nub:#ff7568; --sq-nub-g:#ff3a2e; --sq-chg:#ffb8b0; --sq-chg-g:rgba(255,64,52,.8);
+  --sq-seg:#ffc8c2; --sq-air:#ffd6d0; --sq-tk:#8a5e58; --sq-tkm:#f0d0cc; --sq-z0:#ff7568; --sq-disk:rgba(255,70,58,.7); --sq-mem:rgba(255,70,58,.75);
+  --tp-e:255,70,58; --tp-cl:#ccbcba; --tp-cv:#ecdedc;
+}
+/* PURPLE: electric violet tubes; NEWS FEED stays warm amber */
+html[data-theme=purple]{
+  --alv-rgb:184,146,255; --alv-lit:#b892ff; --alv-lit2:#c9aaff; --alv-hot:#f6f0ff; --alv-peak:#e6d9ff;
+  --alv-rail-off:rgba(170,130,255,.16); --alv-rail-on:#9d6cff; --alv-rail-on5:#c9aaff;
+  --alv-day-rgb:178,138,255; --alv-day-hot:#f6f0ff;
+  --alv-fr:rgba(178,138,255,.78); --alv-fr-in:rgba(160,116,255,.2); --alv-fr-out:rgba(160,116,255,.28); --alv-fr-tick:#e0d0ff;
+  --alv-wf-line:#3a3152; --alv-wf-a:#050407; --alv-wf-b:#0c0914; --alv-wr-line:rgba(178,138,255,.52); --alv-wr-in:rgba(160,116,255,.2);
+  --alv-hd-line:rgba(178,138,255,.5); --alv-hd-in1:rgba(166,124,255,.38); --alv-hd-in2:rgba(166,124,255,.28); --alv-hd-out:rgba(160,116,255,.22);
+  --alv-sw:#b892ff; --alv-sw-rgb:184,146,255; --alv-sw-glow:160,116,255; --alv-sw-txt:#f6f0ff; --alv-sw-bar:#e0d0ff;
+  --alv-wave-rgb:160,116,255; --alv-wave-soft:200,170,255; --alv-wave-edge:#ece2ff;
+  --nt-edge-t:#fff; --nt-edge-m:#d2bcff; --nt-edge-c:#a878ff; --nt-edge-glow:178,138,255; --nt-edge-far:150,100,255;
+  --nt-pool1:rgba(200,170,255,.2); --nt-pool2:rgba(150,100,255,.2);
+  --nt-rail:#4c4266; --nt-gw:#4a4260; --nt-gi:#0f0c16; --nt-gh:#ddd2f0;
+  --nt-flash:linear-gradient(180deg,rgba(246,240,255,.75),rgba(184,146,255,.3) 45%,rgba(246,240,255,.6));
+  --nt-beam:linear-gradient(90deg,transparent,rgba(196,164,255,.3) 40%,rgba(250,246,255,.8) 52%,rgba(196,164,255,.3) 62%,transparent);
+  --nt-run-b:#a878ff;
+  --nw-e:#7a45f0; --nw-b:#a878ff; --nw-c:#f8f3ff; --nw-h:#9457ff;
+  --ng-e:#9a6cff; --ng-b:#c7a8ff; --ng-c:#ffffff; --ng-h:#a87cff;
+  --nm-e:#7440e6; --nm-b:#a878ff; --nm-c:#f6f0ff; --nm-h:#9050ff;
+  --sq-flow1:#6f45c9; --sq-flow2:#f6f0ff; --sq-flow3:#c9aaff; --sq-nub:#c9aaff; --sq-nub-g:#a878ff; --sq-chg:#dccaff; --sq-chg-g:rgba(178,138,255,.8);
+  --sq-seg:#e0d0ff; --sq-air:#e6d9ff; --sq-tk:#756a94; --sq-tkm:#ddd2f0; --sq-z0:#c9aaff; --sq-disk:rgba(178,138,255,.7); --sq-mem:rgba(178,138,255,.75);
+  --tp-e:184,146,255; --tp-cl:#c2bcd0; --tp-cv:#e4deee;
+}
+
+/* ---------- ALIVE surfaces read the tokens ---------- */
+html[data-pro="1"][data-layout=standard] .alv-sw{--a:var(--alv-sw)}
+.alv-sw[aria-checked=true] .alv-k.a{color:var(--alv-sw-txt)}
+.alv-sw[aria-checked=true] .alv-k.a::after{background:var(--alv-sw-bar);box-shadow:0 0 4px 1px var(--a),0 -3px 11px 2px rgba(var(--alv-sw-glow),.75)}
+html[data-pro="1"][data-layout=standard] .alv-sw[aria-checked=true]{box-shadow:0 0 0 1px rgba(var(--alv-sw-rgb),.22),0 0 16px rgba(var(--alv-sw-glow),.4),inset 0 0 10px rgba(var(--alv-sw-glow),.2)}
+.alv-fr{border-color:var(--alv-fr);box-shadow:inset 0 0 26px var(--alv-fr-in),0 0 12px var(--alv-fr-out)}
+.alv-fr::before,.alv-fr::after{border-color:var(--alv-fr-tick)}
+.alv-secs > i{background:var(--alv-rail-off)}
+.alv-secs > i.on{background:var(--alv-rail-on);box-shadow:0 0 5px rgba(var(--alv-rgb),.42)}
+.alv-secs > i.on:nth-child(5n){background:var(--alv-rail-on5)}
+.alv-secs > i.hd,.alv-secs > i.hd:nth-child(5n){background:var(--alv-hot);box-shadow:0 0 9px 2px rgba(var(--alv-rgb),.95)}
+.alv-wave{background:linear-gradient(180deg,transparent,rgba(var(--alv-wave-rgb),.05) 40%,rgba(var(--alv-wave-rgb),.26) 96%,rgba(var(--alv-wave-soft),.5));border-bottom-color:var(--alv-wave-edge);box-shadow:0 5px 26px 4px rgba(var(--alv-rgb),.75)}
+html[data-alive="1"] .w-markets .chip-st[data-st=live]{text-shadow:0 0 8px rgba(var(--alv-rgb),.6)}
+html[data-alive="1"] .w-markets .chip-st[data-st=live] .lamp{box-shadow:0 0 8px 2px rgba(var(--alv-rgb),.85)}
+html[data-alive="1"] .wtime .live .colon{--cglow:rgba(var(--alv-rgb),.9)}
+html[data-alive="1"] .tape .tp-q{--e:var(--tp-e)}
+html[data-alive="1"] .tape .tp-cell{--e:var(--tp-e)}
+html[data-alive="1"] .tape .tp-cell .tp-cl{color:var(--tp-cl)}
+html[data-alive="1"] .tape .tp-cell[data-tone=dim] .tp-cv{color:var(--tp-cv)}
+html[data-alive="1"][data-layout=standard] .w-world :is(.wfx,.wwx)::before{border-color:var(--alv-wf-line);background:linear-gradient(180deg,var(--alv-wf-a),var(--alv-wf-b))}
+html[data-alive="1"][data-layout=standard] .w-world .w-r::before{border-color:var(--alv-wr-line);box-shadow:inset 0 0 9px var(--alv-wr-in)}
+html[data-alive="1"][data-layout=standard] .w-world :is(.w-r,.wfx,.wwx,.wtile)::after,html[data-alive="1"][data-layout=standard] .w-world::after{--b:var(--bw,var(--alv-rgb))}
+html[data-alive="1"] .lsq-row :is(.sqm-g,.sqm-val)::after{--b:var(--bw,var(--alv-rgb))}
+.alv-w[data-c=mint]{--c:var(--alv-rgb)}
+html[data-alive="1"] .lsq-row .sqm-temp .tk{stroke:var(--sq-tk)}html[data-alive="1"] .lsq-row .sqm-temp .tk.maj{stroke:var(--sq-tkm)}
+.alv-sq .z0{fill:var(--sq-z0);color:var(--sq-z0)}
+.alv-sq .air{stroke:var(--sq-air)}
+html[data-alive="1"] .lsq-row .sqm-disk .rk.on{filter:drop-shadow(0 0 1.4px var(--sq-disk))}
+html[data-alive="1"] .lsq-row .sqm-batt[data-pwr=chg] .bat-cell.alv-last{filter:drop-shadow(0 0 3px var(--sq-nub))}
+@keyframes alv-flow{0%,34%,100%{fill:var(--sq-flow1)}10%{fill:var(--sq-flow2)}20%{fill:var(--sq-flow3)}}
+.alv-sq .nub{fill:var(--sq-nub);filter:drop-shadow(0 0 3px var(--sq-nub-g))}
+html[data-alive="1"] .lsq-row .sqm-batt:is([data-pwr=ac],[data-pwr=chg]) .sqm-st{color:var(--sq-chg);text-shadow:0 0 6px var(--sq-chg-g)}
+html[data-alive="1"] .lsq-row .sqm-mem .seg.on{filter:drop-shadow(0 0 1.5px var(--sq-mem))}
+@keyframes alv-seg{0%,16%,100%{stroke:var(--mc)}7%{stroke:var(--sq-seg)}}
+.alv-day .row{--k:var(--alv-day-rgb);--hot:var(--alv-day-hot)}
+.alv-day .row.y{--k:var(--alv-year-rgb);--hot:var(--alv-year-hot)}
+.alv-day .y .l{color:var(--alv-year-l)}
+html[data-alive="1"][data-alv-top="1"][data-layout=standard] .hd{border-color:var(--alv-hd-line);box-shadow:inset 0 .8rem .9rem -.75rem var(--alv-hd-in1),inset 0 -.8rem .9rem -.75rem var(--alv-hd-in2),0 0 1.3rem var(--alv-hd-out)}
+.alv-top .edge{background:linear-gradient(90deg,var(--nt-edge-t),var(--nt-edge-m) 12%,var(--nt-edge-c) 50%,var(--nt-edge-m) 88%,var(--nt-edge-t));box-shadow:0 0 4px rgba(var(--nt-edge-glow),.85),0 0 12px 1px rgba(var(--nt-edge-far),.3)}
+.alv-top .pool{background:radial-gradient(50% 58% at 34% 54%,var(--nt-pool1),transparent),radial-gradient(42% 58% at 78% 54%,var(--nt-pool2),transparent)}
+.alv-top .pool.am{background:radial-gradient(50% 60% at 50% 50%,var(--nt-poolw),transparent)}
+.alv-top .rail{fill:var(--nt-rail)}
+.alv-top .flash{background:var(--nt-flash)}
+.alv-top .room > .beam{background:var(--nt-beam)}
+/* glass tubes: presentation colours become theme tokens (CSS beats presentation attributes) */
+.alv-top .gw{stroke:var(--nt-gw)}.alv-top .gi{stroke:var(--nt-gi)}.alv-top .gh{stroke:var(--nt-gh)}
+.alv-top :is(.far,.near).h-white{stroke:var(--nw-h)}.alv-top .te.h-white{stroke:var(--nw-e)}.alv-top .tb.h-white{stroke:var(--nw-b)}.alv-top .tc.h-white{stroke:var(--nw-c)}
+.alv-top :is(.far,.near).h-green{stroke:var(--ng-h)}.alv-top .te.h-green{stroke:var(--ng-e)}.alv-top .tb.h-green{stroke:var(--ng-b)}.alv-top .tc.h-green{stroke:var(--ng-c)}
+.alv-top :is(.far,.near).h-amber{stroke:var(--na-h)}.alv-top .te.h-amber{stroke:var(--na-e)}.alv-top .tb.h-amber{stroke:var(--na-b)}.alv-top .tc.h-amber{stroke:var(--na-c)}
+.alv-top :is(.far,.near).h-mint{stroke:var(--nm-h)}.alv-top .te.h-mint{stroke:var(--nm-e)}.alv-top .tb.h-mint{stroke:var(--nm-b)}.alv-top .tc.h-mint{stroke:var(--nm-c)}
+.alv-top stop.sa{stop-color:var(--nt-run-a)}.alv-top stop.sm{stop-color:var(--nt-run-b)}
+/* red: keep the tube halo tight so the sign stays razor sharp instead of bleeding */
+html[data-theme=red] .alv-top .far{filter:blur(2.4px)}
+html[data-theme=red] .alv-top .sign .far,html[data-theme=red] .alv-top .trim .far{opacity:.72}
+
+/* ---------- palette polish, CALM and ALIVE ----------
+   Orange / red / purple digits were a gradient that started 30% white, which washed orange to peach and pushed red to salmon. */
+html[data-theme=amber]{--acc:#ff9418;--acc-d:#a8500a;--acc-dd:#331a06;--acc-glow:rgba(255,138,20,.42);--line:#3d2c1b;--line2:#5a4026}
+html[data-theme=red]{--acc:#ff3b30;--acc-d:#9c221c;--acc-dd:#300d0a;--acc-glow:rgba(255,52,40,.3);--line:#3a2624;--line2:#553230}
+html[data-theme=purple]{--acc:#b08cff;--acc-d:#5a4296;--acc-dd:#1f1740;--acc-glow:rgba(168,124,255,.36);--line:#2e2840;--line2:#443a5e}
+html[data-theme=amber] :is(.seg7 .live,.wtime .live){
+  background:linear-gradient(180deg,#ffc46e 0%,#ff9a1c 34%,#ff8a0a 70%,#f57c00 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 0 .14rem rgba(255,130,16,.6)) drop-shadow(0 0 .45rem rgba(255,120,10,.28))}
+html[data-theme=red] :is(.seg7 .live,.wtime .live){
+  background:linear-gradient(180deg,#ff7a6c 0%,#ff3b30 38%,#f42c22 72%,#e0241b 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 0 .1rem rgba(255,48,36,.55))}
+html[data-theme=purple] :is(.seg7 .live,.wtime .live){
+  background:linear-gradient(180deg,#d6c2ff 0%,#b28eff 38%,#a479ff 72%,#9466f5 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 0 .16rem rgba(168,124,255,.55)) drop-shadow(0 0 .45rem rgba(150,100,255,.22))}
+html[data-theme=amber] :is(.seg7,.wtime) .ghost{color:#1c1006}
+html[data-theme=red] :is(.seg7,.wtime) .ghost{color:#170807}
+html[data-theme=purple] :is(.seg7,.wtime) .ghost{color:#100c1c}
+/* glass behind the digits stays dark and neutral, so no tinted haze builds up around red */
+html[data-theme=red] .bigclock .lcd{background:linear-gradient(180deg,#040404,#080606)}
+html[data-theme=amber] .bigclock .lcd{background:linear-gradient(180deg,#050403,#0b0805)}
+html[data-theme=amber] .p{border-color:#3d2c1b}
+html[data-theme=red] .p{border-color:#3a2624}
+html[data-theme=purple] .p{border-color:#2e2840}
+

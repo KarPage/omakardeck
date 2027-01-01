@@ -1,0 +1,285 @@
+
+/* Dec 31, 2026: only the financial ticker spans the whole window. */
+.tp-fullbleed{display:none}
+
+/* Text edge switch: none = hard cut at the window edge.
+   For a short fade, change this one value to: linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent) */
+:root{--tp-text-edge:none}
+
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed]{
+ box-sizing:border-box;
+ margin-left:calc(-1 * var(--fb-left))!important;
+ margin-right:calc(-1 * var(--fb-right))!important;
+ width:var(--fb-width)!important;min-width:0!important;max-width:none!important;
+ position:relative;left:auto!important;right:auto!important;
+ border-left:0!important;border-right:0!important;
+ border-top:1px solid var(--line2, #2c4038);
+ border-bottom:1px solid var(--line2, #2c4038);
+ border-radius:0!important;overflow:visible!important;
+ background:#010403!important;
+ box-shadow:inset 0 .14rem 0 #030807,inset 0 -.14rem 0 #030807!important;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] > .tp-track{
+ overflow:hidden!important;clip-path:inset(0)!important;border-radius:0!important;
+ -webkit-mask-image:var(--tp-text-edge)!important;mask-image:var(--tp-text-edge)!important;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed]::before,
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed]::after{
+ left:0!important;right:0!important;border:0!important;border-radius:0!important;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame{
+ left:0!important;right:0!important;border:0!important;
+}
+
+/* Keep all four corner tabs where they were before the ticker expanded. */
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-gx){
+ left:var(--fb-left)!important;right:auto!important;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-a,.tp-pin-b){
+ right:var(--fb-right)!important;left:auto!important;
+}
+
+/* Straight connectors meet the inner ends of the tabs, beside the outer frame caps. */
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-gx)::after,
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-pin-m.tp-tr::after{
+ width:1px!important;left:calc(100% - 1rem)!important;right:auto!important;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-a,.tp-pin-b)::after,
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-pin-a.tp-tr::after,
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-pin-b.tp-tr::after{
+ width:1px!important;left:1rem!important;right:auto!important;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a)::after{
+ top:calc(100% + 1px)!important;bottom:auto!important;height:calc(var(--ct-clear) + 1px)!important;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-b,.tp-gx)::after{
+ bottom:calc(100% + 1px)!important;top:auto!important;height:calc(var(--ct-clear) + 1px)!important;
+}
+
+/* CALM: two plain, continuous jade lines. */
+html[data-pro="1"][data-layout=standard]:not([data-alive="1"]) .app > .grid > .tape.tape[data-fullbleed]{
+ border-color:#285144!important;
+}
+html[data-pro="1"][data-layout=standard]:not([data-alive="1"]) .app > .grid > .tape.tape[data-fullbleed] .tp-frame :is(.tp-fs-m-t,.tp-fs-a-t,.tp-fs-m-b,.tp-fs-b-b){
+ opacity:0!important;box-shadow:none!important;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame :is(.tp-fs-m-l,.tp-fs-a-r,.tp-fs-b-r){
+ display:none!important;
+}
+
+/* ALIVE: reuse the existing gas tubes, breathing and flickers on top and bottom only. */
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed]{
+ border-color:transparent!important;box-shadow:none!important;
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-lights{
+ inset:-1px 0!important;
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-lights :is(.tp-base-left,.tp-base-right,.tp-half.v,.cl-br){
+ display:none!important;
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-gx) .cl-con{
+ left:calc(100% - 1rem)!important;right:auto!important;
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-a,.tp-pin-b) .cl-con{
+ left:1rem!important;right:auto!important;
+}
+
+/* The deck's outer jade frame ends at the ticker with square caps. */
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] > .tp-fullbleed{
+ display:block;position:absolute;inset:-1px 0;pointer-events:none;z-index:9;overflow:visible;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] > .tp-fullbleed[hidden]{display:none}
+.tp-fullbleed > i{position:absolute;display:block;box-sizing:border-box;border:0;border-radius:0;pointer-events:none;background:#1c6e56}
+.tp-fullbleed > i[hidden]{display:none}
+.tp-fullbleed > .tp-fb-cap{background:#3fd8a4}
+
+/* Keep decorative lighting from extending the page beyond the window. */
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame :is(.tp-lights,.tp-fs){
+ overflow-x:clip;overflow-y:visible;
+}
+
+/* Dec 31, 2026: shared quarter frame for CALM and ALIVE. */
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed]{border-color:transparent!important;box-shadow:none!important}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-lights{display:none!important}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-fs,html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-fs::before,html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-fs::after{
+ opacity:0!important;animation:none!important;transition:none!important;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters{
+ display:block!important;position:absolute;inset:-1px 0;z-index:1;pointer-events:none;
+ overflow-x:clip!important;overflow-y:visible!important;border:0;border-radius:0;
+ --tq-left:linear-gradient(to right,rgba(0,0,0,1.000) 0.00%,rgba(0,0,0,1.000) 6.25%,rgba(0,0,0,1.000) 12.50%,rgba(0,0,0,0.982) 18.75%,rgba(0,0,0,0.936) 25.00%,rgba(0,0,0,0.867) 31.25%,rgba(0,0,0,0.779) 37.50%,rgba(0,0,0,0.679) 43.75%,rgba(0,0,0,0.571) 50.00%,rgba(0,0,0,0.460) 56.25%,rgba(0,0,0,0.350) 62.50%,rgba(0,0,0,0.247) 68.75%,rgba(0,0,0,0.156) 75.00%,rgba(0,0,0,0.082) 81.25%,rgba(0,0,0,0.029) 87.50%,rgba(0,0,0,0.002) 93.75%,rgba(0,0,0,0.000) 100.00%);
+ --tq-right:linear-gradient(to left,rgba(0,0,0,1.000) 0.00%,rgba(0,0,0,1.000) 6.25%,rgba(0,0,0,1.000) 12.50%,rgba(0,0,0,0.982) 18.75%,rgba(0,0,0,0.936) 25.00%,rgba(0,0,0,0.867) 31.25%,rgba(0,0,0,0.779) 37.50%,rgba(0,0,0,0.679) 43.75%,rgba(0,0,0,0.571) 50.00%,rgba(0,0,0,0.460) 56.25%,rgba(0,0,0,0.350) 62.50%,rgba(0,0,0,0.247) 68.75%,rgba(0,0,0,0.156) 75.00%,rgba(0,0,0,0.082) 81.25%,rgba(0,0,0,0.029) 87.50%,rgba(0,0,0,0.002) 93.75%,rgba(0,0,0,0.000) 100.00%);
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq{
+ display:block;position:absolute;width:50%;height:50px;margin:0;padding:0;border:0;
+ pointer-events:none;border-radius:0;--q:var(--rust,#e07a62);
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq-tl{top:-24px;left:0;--tq-fade:var(--tq-left)}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq-tr{top:-24px;left:50%;--tq-fade:var(--tq-right)}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq-bl{bottom:-24px;left:0;--tq-fade:var(--tq-left)}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq-br{bottom:-24px;left:50%;--tq-fade:var(--tq-right)}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq[data-q=closed]{--q:var(--rust,#e07a62)}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq[data-q=open]{--q:#2dff7a}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq:is([data-q=pre],[data-q=after]){--q:#ffc23a}
+
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-body,html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-base,html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-core,html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-glow{
+ display:block;position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;pointer-events:none;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-base::before,html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-core::before,html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-glow::after{
+ content:"";position:absolute;left:0;right:0;height:2px;border-radius:0;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > :is(.tq-bl,.tq-br) > .tq-base::before{bottom:24px}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > :is(.tq-bl,.tq-br) .tq-core::before{bottom:24px}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > :is(.tq-bl,.tq-br) .tq-glow::after{bottom:24px}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > :is(.tq-tl,.tq-tr) > .tq-base::before{top:24px}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > :is(.tq-tl,.tq-tr) .tq-core::before{top:24px}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > :is(.tq-tl,.tq-tr) .tq-glow::after{top:24px}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters :is(.tq-base,.tq-core,.tq-glow){contain:paint}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters :is(.tq-core,.tq-glow){
+ -webkit-mask-image:var(--tq-fade);mask-image:var(--tq-fade);
+ -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+
+/* CALM: static, even color with a very subtle glow. */
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-base::before{background:#315f51}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-core::before{
+ background:var(--q);
+ box-shadow:0 0 3px color-mix(in srgb,var(--q) 30%,transparent);
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq:is([data-q=pre],[data-q=after]) .tq-core::before{
+ background:repeating-linear-gradient(-45deg,#ffc23a 0 4px,#0b0a07 4px 8px)!important;
+ box-shadow:0 0 2px rgba(255,194,58,.22)!important;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-glow{display:none}
+
+/* ALIVE: the same quarters, with gas-tube neon and independent breathing. */
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-base::before{
+ background:#347d66;box-shadow:0 0 4px rgba(52,180,140,.45),0 0 10px rgba(52,180,140,.22);
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-core::before{
+ background:color-mix(in srgb,var(--q) 68%,#fff);
+ box-shadow:0 0 1px var(--q),0 0 3px color-mix(in srgb,var(--q) 80%,transparent),0 0 5px color-mix(in srgb,var(--q) 50%,transparent);
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-glow{display:block;opacity:.8}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-glow::after{
+ background:var(--q);
+ box-shadow:0 0 3px var(--q),0 0 7px color-mix(in srgb,var(--q) 80%,transparent),
+ 0 0 15px color-mix(in srgb,var(--q) 52%,transparent),0 0 24px color-mix(in srgb,var(--q) 25%,transparent);
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq:is([data-q=pre],[data-q=after]) .tq-glow::after{
+ background:repeating-linear-gradient(-45deg,#ffc23a 0 4px,#0b0a07 4px 8px);
+ box-shadow:0 0 3px rgba(255,194,58,.7),0 0 9px rgba(255,194,58,.4),0 0 18px rgba(255,194,58,.18);
+}
+
+/* Tabs and connectors carry the same color as their quarter. */
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx)[data-q=closed]{--q:var(--rust,#e07a62)}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx)[data-q=open]{--q:#2dff7a}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]){--q:#ffc23a}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx){
+ border-color:var(--q)!important;border-radius:0!important;box-shadow:none!important;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] > .tp-gx[data-q]{outline:0!important}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):focus-visible{outline:1px solid var(--amber)!important;outline-offset:2px}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx)::after{
+ content:""!important;position:absolute;background:var(--q)!important;
+ box-shadow:0 0 2px color-mix(in srgb,var(--q) 30%,transparent)!important;
+ border-radius:0;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx)[data-q=closed] :is(.tp-ps,.tp-sn,.tf-primary){background-color:var(--q)!important}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx) > .cl-tab{
+ --c:var(--q);--cl-core:color-mix(in srgb,var(--q) 68%,#fff);
+ --cl-near:color-mix(in srgb,var(--q) 80%,transparent);
+ --cl-far:color-mix(in srgb,var(--q) 52%,transparent);
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx) > .cl-tab .cl-con{background:var(--q)!important}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx) > .cl-tab > .cl-tab-core{border-color:var(--q)}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx)::after{content:none!important}
+
+@media (prefers-reduced-motion:no-preference){
+ html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-glow{
+   animation:cl-breathe var(--cl-period,8s) linear var(--cl-delay,0s) infinite;
+   will-change:opacity;
+ }
+ html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-body.cl-f2{animation:cl-flicker2 420ms linear 1}
+ html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters .tq-body.cl-f3{animation:cl-flicker3 560ms linear 1}
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed][data-cl-hidden] .tp-quarters *{animation-play-state:paused!important}
+
+
+/* Hazard tabs share the tape quarter's data-q state. */
+.thz{display:none}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .thz{
+ display:block;position:absolute;inset:-1px;margin:0;padding:0;border:0;border-radius:0;
+ pointer-events:none;z-index:4;overflow:visible;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .thz > span{
+ display:block;position:absolute;margin:0;padding:0;border:0;border-radius:0;box-sizing:border-box;pointer-events:none;
+ --thz-stripe:repeating-linear-gradient(-45deg,#ffc23a 0 4px,#0b0a07 4px 8px);
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .thz > .thz-core{
+ inset:0;padding:2px;background:var(--thz-stripe);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ mask-composite:exclude;
+}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .thz > .thz-glow{display:none}
+html[data-pro="1"][data-layout=standard]:not([data-alive="1"]) .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after])::after{
+ background:repeating-linear-gradient(180deg,#ffc23a 0 3px,#0b0a07 3px 5px)!important;
+ box-shadow:none!important;
+}
+
+/* Hazard stripes hold a longer full-strength run before fading to jade. */
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > :is(.tq-tl,.tq-bl):is([data-q=pre],[data-q=after]){--tq-fade:linear-gradient(to right,rgba(0,0,0,1.000) 0%,rgba(0,0,0,1.000) 5%,rgba(0,0,0,1.000) 10%,rgba(0,0,0,1.000) 15%,rgba(0,0,0,1.000) 20%,rgba(0,0,0,1.000) 25%,rgba(0,0,0,1.000) 30%,rgba(0,0,0,1.000) 35%,rgba(0,0,0,1.000) 40%,rgba(0,0,0,1.000) 45%,rgba(0,0,0,0.976) 50%,rgba(0,0,0,0.905) 55%,rgba(0,0,0,0.794) 60%,rgba(0,0,0,0.655) 65%,rgba(0,0,0,0.500) 70%,rgba(0,0,0,0.345) 75%,rgba(0,0,0,0.206) 80%,rgba(0,0,0,0.095) 85%,rgba(0,0,0,0.024) 90%,rgba(0,0,0,0.000) 95%,rgba(0,0,0,0.000) 100%);}
+html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > :is(.tq-tr,.tq-br):is([data-q=pre],[data-q=after]){--tq-fade:linear-gradient(to left,rgba(0,0,0,1.000) 0%,rgba(0,0,0,1.000) 5%,rgba(0,0,0,1.000) 10%,rgba(0,0,0,1.000) 15%,rgba(0,0,0,1.000) 20%,rgba(0,0,0,1.000) 25%,rgba(0,0,0,1.000) 30%,rgba(0,0,0,1.000) 35%,rgba(0,0,0,1.000) 40%,rgba(0,0,0,1.000) 45%,rgba(0,0,0,0.976) 50%,rgba(0,0,0,0.905) 55%,rgba(0,0,0,0.794) 60%,rgba(0,0,0,0.655) 65%,rgba(0,0,0,0.500) 70%,rgba(0,0,0,0.345) 75%,rgba(0,0,0,0.206) 80%,rgba(0,0,0,0.095) 85%,rgba(0,0,0,0.024) 90%,rgba(0,0,0,0.000) 95%,rgba(0,0,0,0.000) 100%);}
+
+/* ALIVE hazard: crisp stripes beside the existing solid gas-tube neon. */
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .cl-tab > :is(.cl-tab-core,.cl-tab-hot),
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .cl-tab .cl-tab-halo{display:block!important}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .cl-tab > span.cl-tab-br{display:block!important}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .cl-tab > .cl-tab-core{
+ inset:-2px;border:2px solid var(--c);border-radius:0;
+ box-shadow:0 0 1px var(--c),0 0 3px var(--cl-near);
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .cl-tab > .cl-tab-hot{
+ inset:-1.5px;border:1px solid var(--cl-core);border-radius:0;box-shadow:none;
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .cl-tab .cl-tab-space > .cl-tab-halo{
+ inset:-2px;border:2px solid var(--c);border-radius:0;
+ box-shadow:0 0 3px var(--cl-near),0 0 5px var(--cl-far);
+}
+
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq:is([data-q=pre],[data-q=after]) .tq-glow::after{
+ height:2px;
+ background:color-mix(in srgb,var(--q) 62%,#fff);
+ box-shadow:0 0 1px var(--q),0 0 3px color-mix(in srgb,var(--q) 80%,transparent),
+ 0 0 5px color-mix(in srgb,var(--q) 52%,transparent);
+}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > :is(.tq-tl,.tq-tr):is([data-q=pre],[data-q=after]) .tq-glow::after{top:22px}
+html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > :is(.tq-bl,.tq-br):is([data-q=pre],[data-q=after]) .tq-glow::after{bottom:22px}
+
+@keyframes thz-soft-dip{
+ 0%{opacity:1;animation-timing-function:ease-in-out}
+ 35%{opacity:.72;animation-timing-function:ease-in-out}
+ 100%{opacity:1}
+}
+@media (prefers-reduced-motion:no-preference){
+ html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .thz:is(.cl-f2,.cl-f3),
+ html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] :is(.tp-pin-m,.tp-pin-a,.tp-pin-b,.tp-gx):is([data-q=pre],[data-q=after]) > .cl-tab:is(.cl-f2,.cl-f3),
+ html[data-pro="1"][data-layout=standard][data-alive="1"] .app > .grid > .tape.tape[data-fullbleed] .tp-frame .tp-quarters > .tq:is([data-q=pre],[data-q=after]) > .tq-body:is(.cl-f2,.cl-f3){
+  animation:thz-soft-dip 1.2s ease-in-out 1;
+ }
+}
+@media (prefers-reduced-motion:reduce){
+ html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .thz,html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .thz *{animation:none!important;transition:none!important;will-change:auto!important}
+}
+
+/* CALM has no decorative animation; the ticker itself still scrolls. */
+html[data-pro="1"][data-layout=standard]:not([data-alive="1"]) .app > .grid > .tape.tape[data-fullbleed],html[data-pro="1"][data-layout=standard]:not([data-alive="1"]) .app > .grid > .tape.tape[data-fullbleed] *,html[data-pro="1"][data-layout=standard]:not([data-alive="1"]) .app > .grid > .tape.tape[data-fullbleed] *::before,html[data-pro="1"][data-layout=standard]:not([data-alive="1"]) .app > .grid > .tape.tape[data-fullbleed] *::after{
+ animation:none!important;transition:none!important;will-change:auto!important;
+}
+@media (prefers-reduced-motion:reduce){
+ html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .tp-quarters *,html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .cl-tab,html[data-pro="1"][data-layout=standard] .app > .grid > .tape.tape[data-fullbleed] .cl-tab *{
+   animation:none!important;transition:none!important;will-change:auto!important;
+ }
+}

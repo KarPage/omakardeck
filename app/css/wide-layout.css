@@ -1,0 +1,137 @@
+/* WIDE LAYOUT (Dec 23, 2026): wide-window layout B for OmaKarDeck. Applies only when the window is wider than the beside-X shape. */
+@media (min-aspect-ratio: 3/2) {
+html[data-pro="1"][data-layout=standard][data-xwin] .grid{
+  grid-template-columns:repeat(24,minmax(0,1fr)) 0!important;
+  grid-template-rows:repeat(4,minmax(0,1.34fr)) calc(4.6rem + 2 * var(--ct-extra, 0rem)) repeat(5,minmax(0,.98fr)) repeat(3,minmax(0,.98fr))!important;
+  grid-template-areas:
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld wld mkt mkt mkt mkt mkt xh"
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld wld mkt mkt mkt mkt mkt xh"
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld wld mkt mkt mkt mkt mkt xh"
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld wld mkt mkt mkt mkt mkt xh"
+    "tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt xh"
+    "tmr tmr tmr tmr tmr tmr tmr tmr tmr rad rad rad rad rad rad rad rad rad rad rad rad rad rad rad xh"
+    "tmr tmr tmr tmr tmr tmr tmr tmr tmr rad rad rad rad rad rad rad rad rad rad rad rad rad rad rad xh"
+    "tmr tmr tmr tmr tmr tmr tmr tmr tmr rad rad rad rad rad rad rad rad rad rad rad rad rad rad rad xh"!important;
+}
+/* markets column keeps its usual 4 / 3 / 1 tile rows at their normal height; spare height stays as plain panel below */
+html[data-pro="1"][data-layout=standard] .grid .w-markets .body.mk-dense{
+  grid-template-rows:minmax(6.4rem,11.5rem) auto repeat(var(--mrows,3),minmax(6.15rem,9rem)) minmax(0,1fr)!important;
+  align-content:start}
+}
+
+/* WIDE LAYOUT (Dec 23, 2026): 04 MARKETS restyled for the tall right column of wide-window layout B.
+   All eight symbols become the same chart card as the top crypto cards, two per row, four rows, so the lower
+   part of the column is used. Each sparkline keeps the natural 100:30 shape of its drawing (no stretching). */
+@media (min-aspect-ratio: 3/2) {
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense{
+  display:flex!important;flex-wrap:wrap;align-content:stretch;align-items:stretch;
+  gap:.3rem!important;grid-template-rows:none!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense>.tile:not(.addtile){
+  flex:0 0 calc(50% - .15rem);height:calc((100% - 1.3rem - .9rem) / 4);min-height:0;order:1}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense>.tile.mk-row{order:3}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense>.msum:not([hidden]){
+  flex:0 0 100%;height:1.3rem;order:2;margin:0!important}
+/* stock tiles: same chart-card layout as the crypto cards */
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-row:not(.addtile):not(.x){
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto minmax(0,1fr) auto!important;align-items:center!important;align-content:stretch!important;
+  justify-content:stretch!important;row-gap:.14rem!important;column-gap:0!important;padding:.38rem .5rem .3rem .55rem!important;
+  border:1px solid var(--line)!important;border-left:.2rem solid var(--tc,var(--acc-d))!important;background:var(--panel2)!important;box-shadow:none!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-row:not(.addtile):not(.x)::before{display:none!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-row .t-top{grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-row .t-top .sym{font-size:clamp(11px,.95rem,18px)!important;letter-spacing:.01em!important;color:#fff!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-row .price{grid-column:1!important;grid-row:2!important;justify-self:start!important;font-size:clamp(14px,1.3rem,23px)!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-row .price::after{display:none!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-row .chg{
+  grid-column:1!important;grid-row:3!important;justify-self:start!important;margin:.05rem 0 0!important;width:auto!important;min-width:0!important;
+  padding:.12rem .4rem .1rem!important;font-size:max(10.5px,.7rem)!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-row .sw{
+  grid-column:1!important;grid-row:4!important;display:block!important;position:relative;min-height:0}
+/* crypto cards: same rows, sparkline row holds a natural-shape chart */
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-big:not(.addtile):not(.x){
+  grid-template-rows:auto auto auto minmax(0,1fr) auto!important;row-gap:.14rem!important;padding:.38rem .5rem .3rem .55rem!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-big .t-top .sym{font-size:clamp(11px,.95rem,18px)!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-big .price{font-size:clamp(14px,1.3rem,23px)!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile.mk-big .hl{display:flex!important}
+/* sparkline: natural 100:30 proportions, centred in the free row, never taller or wider than the card allows */
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile:not(.addtile):not(.x) .sw{
+  align-self:center!important;justify-self:stretch;width:100%;height:auto!important;aspect-ratio:100/30;max-height:100%;
+  margin:.1rem 0 0!important;container-type:size}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense .tile:not(.addtile):not(.x) .sw .spark{
+  position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important}
+}
+html[data-xwin][data-pro="1"][data-layout=standard] .grid .w-markets .body.mk-dense .tile.mk-row .hl{display:flex!important}
+html[data-xwin][data-pro="1"][data-layout=standard] .grid .w-markets .body.mk-dense .tile.mk-row .hl .hlf{display:none}
+html[data-xwin][data-pro="1"][data-layout=standard] .grid .w-markets .body.mk-dense .tile.mk-row .hl .hlc{display:inline}
+html[data-xwin][data-pro="1"][data-layout=standard] .grid .w-markets .body.mk-dense .tile.mk-row .sw .sdot{display:block!important}
+
+/* WIDE LAYOUT (Dec 23, 2026): bottom option 1. 04 MARKETS continues down through the bottom row;
+   06 WORLD RADIO goes back to the left, between 05 TIMER and the markets column. */
+@media (min-aspect-ratio: 3/2) {
+html[data-pro="1"][data-layout=standard][data-xwin] .grid{
+  grid-template-areas:
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld wld mkt mkt mkt mkt mkt xh"
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld wld mkt mkt mkt mkt mkt xh"
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld wld mkt mkt mkt mkt mkt xh"
+    "clk clk clk clk clk clk clk clk wld wld wld wld wld wld wld wld wld wld wld mkt mkt mkt mkt mkt xh"
+    "tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe tpe mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt xh"
+    "cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht cht mkt mkt mkt mkt mkt xh"
+    "tmr tmr tmr tmr tmr tmr tmr tmr rad rad rad rad rad rad rad rad rad rad rad mkt mkt mkt mkt mkt xh"
+    "tmr tmr tmr tmr tmr tmr tmr tmr rad rad rad rad rad rad rad rad rad rad rad mkt mkt mkt mkt mkt xh"
+    "tmr tmr tmr tmr tmr tmr tmr tmr rad rad rad rad rad rad rad rad rad rad rad mkt mkt mkt mkt mkt xh"!important;
+}
+}
+
+
+/* WIDE LAYOUT: option 1 puts the radio back beside the timer, so its panel is narrower, but on wide windows the
+   root font (and every rem-sized radio part) is large. Draw the radio face at the beside-X scale and zoom it to
+   fill the panel, so the station display and all keys keep their beside-X proportions. */
+@media (min-aspect-ratio: 3/2) {
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-radio .body{container-type:size}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-radio .hf{
+  zoom:tan(atan2(100cqw, 70.55rem));width:70.55rem!important;height:calc(100cqh / tan(atan2(100cqw, 70.55rem)))!important}
+}
+
+/* WIDE LAYOUT: with the markets column running to the bottom, the eight cards would grow ~30% taller.
+   Keep each card at the approved near-square shape (height follows its width) and share the extra height
+   evenly between the rows instead. Sparklines keep their natural 100:30 shape. */
+@media (min-aspect-ratio: 3/2) {
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense{align-content:space-evenly}
+/* bottom row = 3 tracks of .98fr + gaps; the column grew by that plus one gap */
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense>.tile:not(.addtile){
+  height:calc((100% - 18.02vh - 1.3rem - .9rem) / 4)}
+}
+@media (min-aspect-ratio: 3/2) and (max-aspect-ratio: 3/2) {
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body.mk-dense>.tile:not(.addtile){
+  height:calc((100% - 18.52vh - 1.3rem - .9rem) / 4)}
+}
+
+/* WIDE LAYOUT (Dec 23, 2026): Kar Page revision of option 1. Bottom row: 05 TIMER one grid column narrower (9 -> 8),
+   that column goes to 06 WORLD RADIO (10 -> 11). 04 MARKETS still runs all the way down. */
+/* WIDE LAYOUT: the narrower timer would trip the timer's key-wrap fit (keys drop onto two rows). Draw the timer face at
+   its option 1 size (43rem body width) and zoom it down to the narrower panel, so it keeps the same one-row face. */
+@media (min-aspect-ratio: 3/2) {
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-timer .body{container-type:size}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-timer .body > .tw{
+  zoom:tan(atan2(100cqw, 43rem));width:43rem!important;height:calc(100cqh / tan(atan2(100cqw, 43rem)))!important}
+}
+
+/* WIDE LAYOUT (Dec 23, 2026): Kar Page revision + ticker. The financial ticker band continues to the right edge,
+   straight across the 04 MARKETS column at the same height, splitting it into 4 cards above and 6 below. */
+@media (min-aspect-ratio: 3/2) {
+html[data-pro="1"][data-layout=standard][data-xwin] .grid > .tape{
+  grid-column:1 / 25!important;grid-row:5!important;z-index:3}
+}
+@media (min-aspect-ratio: 3/2) {
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body[data-pv-split] > .msum{display:none!important}
+html[data-pro="1"][data-layout=standard][data-xwin] .grid .w-markets .body{position:relative}
+}

@@ -1,0 +1,3 @@
+/* OmaKarDeck single center tile stage (local Linux only): margins around the scaled deck use the deck background. */
+html,body{margin:0;height:100%;overflow:hidden;background:#060a0c}
+iframe{position:absolute;border:0;width:1553px;height:1291px;transform-origin:0 0}
