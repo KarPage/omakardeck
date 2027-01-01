@@ -117,3 +117,10 @@ html:not([data-alive="1"]) .wm-layer.wm-hero.wm-inner[data-mood=snow][data-inten
 html:not([data-alive="1"]) .wm-layer,html:not([data-alive="1"]) .wm-layer *,html:not([data-alive="1"]) .wm-layer::before,html:not([data-alive="1"]) .wm-layer::after{
  animation:none!important;transition:none!important;will-change:auto!important;
 }
+
+/* Rain and heavy rain begin at the weather label and spread behind the clock content. */
+.wm-layer.wm-hero .wm-rain{position:absolute;inset:0;display:block;pointer-events:none;border-radius:0;
+ background-repeat:no-repeat;background-size:100% 100%;animation:none;transition:none}
+html.wm-hidden .wm-layer,html.wm-hidden .wm-layer *,html.wm-hidden .wm-layer::before,html.wm-hidden .wm-layer::after{
+ animation-play-state:paused!important;
+}

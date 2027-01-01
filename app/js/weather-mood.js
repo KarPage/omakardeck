@@ -59,7 +59,104 @@ function resolve(w) {
   return weatherMood(w);
 }
 
-// One static micro layer per notable city; only the hero gets a moving layer.
+// Pre-rendered rain: a static image drawn only when the weather or clock size changes.
+const RAIN = {
+  drizzle:{ step:48, len:8,  width:1,   opacity:.55 },
+  light:  { step:35, len:12, width:1.1, opacity:.68 },
+  medium: { step:27, len:16, width:1.2, opacity:.76 },
+  heavy:  { step:19, len:22, width:1.35,opacity:.85 }
+};
+let rainObserver = null;
+const observedRain = new Map();
+
+function rainSvg(W,H,sx,sy,sw,level,scale) {
+  const c=RAIN[level] || RAIN.medium;
+  let seed=173;
+  const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+  const paths=new Map();
+  const slope=.446;
+  function add(x,y,len,alpha) {
+    const dx=-slope*len;
+    if(x+dx<0 || x>W || y+len>H || y<sy)return;
+    const a=Math.max(.05,Math.round(alpha*20)/20);
+    if(!paths.has(a))paths.set(a,[]);
+    paths.get(a).push('M'+x.toFixed(1)+' '+y.toFixed(1)+'l'+dx.toFixed(1)+' '+len.toFixed(1));
+  }
+  const starts={drizzle:2,light:3,medium:4,heavy:6}[level] || 4;
+  for(let i=0;i<starts;i++) {
+    const x=sx+sw*((i+.5)/starts-.5)*.9;
+    add(x,sy+(1+rnd()*4)*scale,c.len*scale*(.55+rnd()*.2),c.opacity);
+  }
+  const step=c.step*scale;
+  for(let gy=sy;gy<H;gy+=step*.8) {
+    for(let gx=-step;gx<W+step;gx+=step) {
+      const x=gx+rnd()*step,y=gy+rnd()*step*.8;
+      const dy=y-sy;
+      if(dy<8*scale)continue;
+      // Widen along the existing down-left direction, spreading across the card.
+      const center=sx-slope*dy;
+      const offset=x-center;
+      const spread=sw*.65+20*scale+dy*(offset<0 ? 1.6 : .65);
+      const lateral=offset/spread;
+      const distance=Math.hypot((x-sx)/(W*.8),dy/H);
+      const density=Math.exp(-.5*lateral*lateral)*(.18+.82*Math.exp(-1.15*distance));
+      if(rnd()>density)continue;
+      const len=c.len*scale*(.7+rnd()*.4);
+      add(x,y,len,c.opacity*(.35+.65*Math.exp(-.8*distance)));
+    }
+  }
+  let body='';
+  for(const [a,d] of paths)body+="<path d='"+d.join(' ')+"' stroke-opacity='"+a+"'/>";
+  return "<svg xmlns='http://www.w3.org/2000/svg' width='"+W+"' height='"+H+"' viewBox='0 0 "+W+" "+H+"'><g fill='none' stroke='#b4def7' stroke-width='"+(c.width*scale).toFixed(2)+"' stroke-linecap='round'>"+body+"</g></svg>";
+}
+
+export function syncWeatherRain(host) {
+  const rec=hosts.get(host);
+  if(!rec || !rec.rain || !host.isConnected)return;
+  const r=rec.rain,b=r.layer.getBoundingClientRect();
+  if(!b.width || !b.height)return;
+  const label=host.querySelector('.dateline > .wm-selected');
+  const l=label?.getBoundingClientRect();
+  const W=Math.round(b.width),H=Math.round(b.height);
+  const sx=l && l.width ? l.left+l.width/2-b.left : W*.91;
+  const sy=l && l.width ? l.bottom-b.top+1 : H*.04;
+  const sw=l && l.width ? l.width : W*.12;
+  const scale=Math.max(.75,Math.min(1.8,(parseFloat(getComputedStyle(root).fontSize)||16)/15));
+  const key=[W,H,Math.round(sx),Math.round(sy),Math.round(sw),scale.toFixed(2)].join('|');
+  if(label && r.label!==label) {
+    if(r.label)unobserveRain(r.label,rec);
+    r.label=label;
+    observeRain(label,rec);
+  }
+  if(r.key===key)return;
+  r.key=key;
+  r.art.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(rainSvg(W,H,sx,sy,sw,r.level,scale))+'")';
+}
+function observeRain(e,rec) {
+  if(!rainObserver)rainObserver=new ResizeObserver(entries=>{
+    const seen=new Set();
+    for(const en of entries)for(const rec of observedRain.get(en.target)||[])seen.add(rec);
+    for(const rec of seen)syncWeatherRain(rec.host);
+  });
+  let set=observedRain.get(e);
+  if(!set){set=new Set();observedRain.set(e,set);rainObserver.observe(e);}
+  set.add(rec);
+}
+function unobserveRain(e,rec) {
+  const set=observedRain.get(e);
+  if(!set)return;
+  set.delete(rec);
+  if(!set.size){observedRain.delete(e);rainObserver?.unobserve(e);}
+}
+function removeRain(rec) {
+  const r=rec.rain;
+  if(!r)return;
+  unobserveRain(r.target,rec);
+  if(r.label)unobserveRain(r.label,rec);
+  rec.rain=null;
+}
+
+// One static micro layer per notable city; hero rain is a single static background image.
 export function paintWeatherMood(host, w, kind) {
   let rec = hosts.get(host);
   if (!rec) { rec = { w, kind, key:null, layers:[] }; hosts.set(host,rec); }
@@ -69,6 +166,7 @@ export function paintWeatherMood(host, w, kind) {
   const key = m ? [kind,m.id,m.label,m.thunder,m.intensity].join('|') : '';
   if (rec.key === key) return m;
   rec.key = key;
+  removeRain(rec);
   for (const e of rec.layers) e.remove();
   rec.layers = [];
   host.classList.remove('wm-active');
@@ -83,7 +181,16 @@ export function paintWeatherMood(host, w, kind) {
     layer.dataset.intensity = m.intensity;
     layer.style.setProperty('--wm',WEATHER_MOODS[m.id].rgb);
     if (kind === 'hero') {
-      layer.append(node('i','wm-pattern'));
+      if (!extra && (m.id === 'rain' || m.id === 'storm')) {
+        const art=node('i','wm-rain');
+        const level=m.label.includes('DRIZZLE') ? 'drizzle' : m.intensity;
+        art.dataset.level=level;
+        layer.append(art);
+        rec.host=host;
+        rec.rain={layer,art,target,level,key:null,label:null};
+        observeRain(target,rec);
+        requestAnimationFrame(()=>{ if(rec.rain?.layer===layer)syncWeatherRain(host); });
+      } else layer.append(node('i','wm-pattern'));
       if (m.thunder && !extra) layer.append(node('i','wm-flash'));
     }
     target.prepend(layer);
@@ -94,7 +201,7 @@ export function paintWeatherMood(host, w, kind) {
     const body = host.querySelector(':scope > .body');
     make(body || host,'');
     const lcd = host.querySelector('.lcd');
-    if (lcd) make(lcd,'wm-inner');
+    if (lcd && m.id !== 'rain' && m.id !== 'storm') make(lcd,'wm-inner');
   } else {
     // Faint static tint and cue outside the world clock's opaque digit display.
     make(host,'');
@@ -103,7 +210,7 @@ export function paintWeatherMood(host, w, kind) {
 }
 
 export function clearWeatherMoodHosts(container) {
-  for (const host of hosts.keys()) if (host === container || container.contains(host)) hosts.delete(host);
+  for (const [host,rec] of hosts) if (host === container || container.contains(host)) { removeRain(rec); hosts.delete(host); }
 }
 
 const refresh = () => {
@@ -122,3 +229,7 @@ addEventListener('weather-mood:override',e => {
   refresh();
 });
 new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['data-pro','data-layout']});
+
+const syncVisibility = () => root.classList.toggle('wm-hidden',document.hidden);
+document.addEventListener('visibilitychange',syncVisibility);
+syncVisibility();
